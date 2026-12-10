@@ -1,0 +1,273 @@
+
+<section class="explore-page explore-clean" id="explore-page">
+
+  <!-- NEWSROOM HEADER -->
+  <header class="ex-news-header">
+    <div class="ex-news-brand">
+      <div class="ex-news-brand-mark">S</div>
+      <div>
+        <span class="ex-news-brand-kicker">SMARTBOOK • KNOWLEDGE NETWORK</span>
+        <h1>Explore <span>Today</span></h1>
+        <p>Thế giới thông tin trong tầm tay bạn.</p>
+      </div>
+    </div>
+    <div class="ex-news-header-right">
+      <div class="ex-news-date">
+        <span class="ex-live-dot"></span>
+        <span>SMARTBOOK NEWSROOM</span>
+      </div>
+      <button type="button" class="ex-refresh-btn" id="ex-ai-refresh">
+        <span aria-hidden="true">↻</span> Làm mới
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN NAVIGATION -->
+  <nav class="explore-clean-nav" aria-label="Các mục Explore">
+    <button type="button" class="active" data-ex-section="ai-today">
+      <span aria-hidden="true">▤</span> News
+    </button>
+    
+<button type="button" data-ex-section="smart-tv">
+  <span aria-hidden="true">▣</span> SmarTV
+</button>
+
+<button type="button" data-ex-section="smart-radio">
+  <span aria-hidden="true">♫</span> Radio
+</button>
+
+    <button type="button" data-ex-section="my-links">
+      <span aria-hidden="true">▣</span> My Link
+    </button>
+    <button type="button" data-ex-section="external-links">
+      <span aria-hidden="true">↗</span> social net
+    </button>
+  </nav>
+
+  <!-- AI TODAY NEWSROOM -->
+  <section class="explore-clean-section ex-news-section" id="ex-ai-today-section">
+
+    <div class="ex-news-intro">
+      <div>
+        <span class="ex-news-overline">YOUR DAILY INTELLIGENCE</span>
+        <h2>Tin tức <span>&</span> Tri thức</h2>
+        <p>Cập nhật những thông tin đáng chú ý từ các nguồn tin trong nước và quốc tế.</p>
+      </div>
+      <div class="ex-news-edition">
+        <span class="ex-news-edition-label">ẤN BẢN</span>
+        <strong>DAILY</strong>
+        <small>SMARTBOOK AI TODAY</small>
+      </div>
+    </div>
+
+    <!-- CATEGORY NAV -->
+    <div class="ex-ai-category-shell">
+      <div class="ex-ai-category-heading">
+        <span>CHUYÊN MỤC</span>
+        <span class="ex-ai-category-hint">Chọn chủ đề để khám phá</span>
+      </div>
+      <div class="ex-ai-category-tabs" role="tablist" aria-label="Chuyên mục AI Today">
+        <button type="button" class="active" data-ai-category="trending" role="tab" aria-selected="true">
+          <span class="ex-category-icon">✦</span> Tin nổi bật hôm nay
+        </button>
+        <button type="button" data-ai-category="vietnam" role="tab" aria-selected="false">
+          <span class="ex-category-icon">◈</span> Việt Nam
+        </button>
+        <button type="button" data-ai-category="latest" role="tab" aria-selected="false">
+          <span class="ex-category-icon">◎</span> Thế giới
+        </button>
+        <button type="button" data-ai-category="discover" role="tab" aria-selected="false">
+          <span class="ex-category-icon">⌘</span> Khoa học – Công nghệ
+        </button>
+        <button type="button" data-ai-category="video" role="tab" aria-selected="false">
+          <span class="ex-category-icon">▶</span> Video đáng chú ý
+        </button>
+      </div>
+    </div>
+
+    <!-- FEED RENDERED BY JAVASCRIPT -->
+    <div class="ex-ai-feed" id="ex-ai-feed" aria-live="polite" aria-busy="false">
+      <div class="ex-news-loading">
+        <div class="ex-news-loader"></div>
+        <strong>Đang cập nhật bản tin</strong>
+        <span>Smartbook AI Today</span>
+      </div>
+    </div>
+
+    <footer class="ex-news-footer">
+      <span>SMARTBOOK AI TODAY</span>
+      <span>Thông tin được tổng hợp từ các nguồn xuất bản gốc.</span>
+    </footer>
+  </section>
+
+<!-- SMARTBOOK TV -->
+<section class="explore-clean-section ex-tv-section" id="ex-smart-tv-section" hidden>
+  <div class="ex-tv-categories" role="tablist" aria-label="Nhóm kênh truyền hình">
+    <button type="button" class="active" data-tv-category="vietnam">🇻🇳 Việt Nam</button>
+    <button type="button" data-tv-category="world">🌍 Quốc tế</button>
+    <button type="button" data-tv-category="business">📈 Kinh tế – Tài chính</button>
+    <button type="button" data-tv-category="science">🔬 Khoa học – Công nghệ</button>
+  </div>
+
+  <div class="ex-tv-layout">
+    <div class="ex-tv-channel-column">
+      <div class="ex-tv-list-heading">
+        <div>
+          <span class="ex-news-overline">CHANNEL DIRECTORY</span>
+          <h3>Danh sách kênh</h3>
+        </div>
+        <span id="ex-tv-channel-count">0 kênh</span>
+      </div>
+      <div id="ex-tv-channel-list" class="ex-tv-channel-list"></div>
+    </div>
+
+    <div class="ex-tv-detail" id="ex-tv-detail" aria-live="polite">
+      <div class="ex-tv-player-placeholder">
+        <span class="ex-tv-screen-icon">▶</span>
+        <h3>Chọn một kênh truyền hình</h3>
+        <p>Smartbook sẽ đưa anh đến nguồn phát chính thức của nhà đài.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ex-tv-notice">
+    <span>ⓘ</span>
+    <p>Khả năng phát trực tiếp, xem lại và lịch chương trình phụ thuộc nguồn cung cấp, khu vực và quyền truy cập của từng nhà đài. Smartbook không lưu trữ hoặc phát lại luồng truyền hình của bên thứ ba.</p>
+  </div>
+</section>
+
+<!-- SMARTBOOK RADIO -->
+<section class="explore-clean-section ex-radio-section"
+         id="ex-smart-radio-section" hidden>
+
+  <div class="ex-radio-heading">
+    <div>
+      <span class="ex-news-overline">SMARTBOOK AUDIO</span>
+      <h2>Smartbook <span>Radio</span></h2>
+      <p>Không gian nghe phát thanh trong nước và quốc tế.</p>
+    </div>
+    <div class="ex-radio-live-label">
+      <span class="ex-live-dot"></span>
+      RADIO DIRECTORY
+    </div>
+  </div>
+
+  <div class="ex-radio-categories" role="tablist"
+       aria-label="Nhóm đài phát thanh">
+    <button type="button" class="active"
+            data-radio-category="vietnam">🇻🇳 Việt Nam</button>
+    <button type="button"
+            data-radio-category="international">🌍 Quốc tế</button>
+  </div>
+
+  <div class="ex-radio-layout">
+    <div class="ex-radio-station-column">
+      <div class="ex-radio-list-heading">
+        <div>
+          <span class="ex-news-overline">STATION DIRECTORY</span>
+          <h3>Danh sách đài</h3>
+        </div>
+        <span id="ex-radio-count">0 đài</span>
+      </div>
+      <div id="ex-radio-station-list" class="ex-radio-station-list"></div>
+    </div>
+
+    <div class="ex-radio-detail" id="ex-radio-detail"
+         aria-live="polite">
+      <div class="ex-radio-empty">
+        <span>♫</span>
+        <h3>Chọn một đài phát thanh</h3>
+        <p>Chọn đài để xem thông tin và mở nguồn nghe chính thức.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ex-radio-notice">
+    <span>ⓘ</span>
+    <p>Smartbook ưu tiên nguồn phát chính thức của từng đài. Khả năng nghe trực tiếp phụ thuộc vào đường truyền, khu vực và quyền phát của nhà cung cấp.</p>
+  </div>
+</section>
+
+  <!-- MY LINKS -->
+  <section class="explore-clean-section" id="ex-my-links-section" hidden>
+    <div class="explore-clean-heading ex-links-header">
+      <div>
+        <span class="explore-kicker">MY PERSONAL LINKS</span>
+        <h2>Liên kết của tôi</h2>
+        <p>Lưu trữ, sắp xếp và mở nhanh các website cá nhân.</p>
+      </div>
+      <button type="button" class="explore-btn explore-btn-primary" id="ex-link-new-folder">
+        ＋ Tạo thư mục
+      </button>
+    </div>
+
+    <div class="ex-links-toolbar">
+      <input id="ex-link-search" type="search" placeholder="Tìm tên, địa chỉ hoặc mô tả liên kết..." autocomplete="off">
+      <button type="button" data-ex-link-view="all" class="active">Tất cả</button>
+      <button type="button" data-ex-link-view="favorite">♥ Yêu thích</button>
+      <button type="button" data-ex-link-view="recent">◷ Mở gần đây</button>
+    </div>
+
+    <div class="ex-links-add">
+      <h3>＋ Thêm liên kết mới</h3>
+      <form id="ex-link-form">
+        <input id="ex-link-title" maxlength="120" placeholder="Tên liên kết (VD: Google Drive)" required>
+        <input id="ex-link-url" type="url" maxlength="2048" placeholder="https://..." required>
+        <input id="ex-link-description" maxlength="500" placeholder="Mô tả ngắn (không bắt buộc)">
+        <select id="ex-link-folder">
+          <option value="">Kho liên kết gốc</option>
+        </select>
+        <button type="submit" class="explore-btn explore-btn-primary">Lưu liên kết</button>
+      </form>
+    </div>
+
+    <div class="ex-links-workspace ex-links-workspace-inline">
+      <div class="ex-links-folders">
+        <div class="ex-links-folder-heading">
+          <div>
+            <div class="ex-links-section-title">THƯ MỤC CỦA TÔI</div>
+            <span id="ex-link-breadcrumb" class="explore-kicker">MY LINKS</span>
+            <h3 id="ex-link-current-title">Liên kết của tôi</h3>
+          </div>
+          <span id="ex-link-count">0 / 0 liên kết</span>
+        </div>
+        <div id="ex-link-folder-tree">
+          <div class="ex-feed-loading">Đang tải kho liên kết...</div>
+        </div>
+        <div id="ex-link-list" class="ex-link-list" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXTERNAL LINKS -->
+  <section class="explore-clean-section" id="ex-external-links-section" hidden>
+    <div class="explore-clean-heading">
+      <div>
+        <span class="explore-kicker">CONNECT OUTSIDE SMARTBOOK</span>
+        <h2>Liên kết bên ngoài</h2>
+        <p>Truy cập nhanh các nền tảng và cộng đồng phổ biến.</p>
+      </div>
+    </div>
+
+    <div class="ex-external-grid">
+      <a class="ex-external-card ex-facebook" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">
+        <span class="ex-external-icon">f</span>
+        <span><strong>Facebook</strong><small>facebook.com</small></span><b>↗</b>
+      </a>
+      <a class="ex-external-card ex-youtube" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">
+        <span class="ex-external-icon">▶</span>
+        <span><strong>YouTube</strong><small>youtube.com</small></span><b>↗</b>
+      </a>
+      <a class="ex-external-card ex-instagram" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
+        <span class="ex-external-icon">◎</span>
+        <span><strong>Instagram</strong><small>instagram.com</small></span><b>↗</b>
+      </a>
+      <a class="ex-external-card ex-tiktok" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">
+        <span class="ex-external-icon">♪</span>
+        <span><strong>TikTok</strong><small>tiktok.com</small></span><b>↗</b>
+      </a>
+    </div>
+  </section>
+
+  <div class="ex-toast" id="ex-toast" role="status" aria-live="polite"></div>
+</section>

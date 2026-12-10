@@ -1,0 +1,1257 @@
+/* =========================================================
+   SMARTBOOK - CSS GIAO DIỆN TỔNG THỂ
+   ========================================================= */
+
+/* 1. BIẾN MÀU VÀ THIẾT LẬP CHUNG */
+:root {
+  --sb-orange: #F28C28;
+  --sb-purple: #7651B5;
+  --sb-blue: #3196C8;
+  --sb-bg: #F7F7FB;
+  --sb-surface: #FFFFFF;
+  --sb-text: #292638;
+  --sb-muted: #777487;
+  --sb-border: #E9E6F0;
+  --sb-success: #16A34A;
+  --sb-warning: #D58A16;
+  --sb-danger: #DC2626;
+  --sb-shadow: 0 14px 40px rgba(49, 34, 79, .09);
+  --sb-radius: 20px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; margin: 0; }
+body { color: var(--sb-text); background: var(--sb-bg); }
+button, input { font: inherit; }
+button { cursor: pointer; }
+.is-hidden { display: none !important; }
+
+/* 2. BUTTON DÙNG CHUNG */
+.btn {
+  min-height: 44px; padding: 11px 20px; border: 1px solid transparent;
+  border-radius: 12px; font-weight: 700; transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 7px 18px rgba(118, 81, 181, .2); }
+.btn:disabled { opacity: .55; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn-primary { color: #fff; background: var(--sb-purple); }
+.btn-outline { color: var(--sb-purple); background: #fff; border-color: #D8CBEA; }
+.btn-full { width: 100%; margin-top: 18px; }
+
+/* 3. MÀN HÌNH BÌA */
+.cover-screen {
+  min-height: 100svh; display: grid; place-items: center; padding: 28px 18px;
+  position: relative; overflow: hidden;
+  background: radial-gradient(circle at 18% 18%, rgba(242,140,40,.18), transparent 28%),
+              radial-gradient(circle at 82% 78%, rgba(49,150,200,.17), transparent 30%),
+              linear-gradient(135deg, #F8F5FC, #FFF9F1 55%, #F2F8FC);
+}
+.cover-card {
+  width: min(100%, 440px); padding: 48px 34px; text-align: center;
+  background: rgba(255,255,255,.88); border: 1px solid rgba(255,255,255,.9);
+  border-radius: 30px; box-shadow: var(--sb-shadow); backdrop-filter: blur(12px);
+}
+.cover-mark, .brand-icon {
+  display: grid; place-items: center; color: #fff; font-weight: 900;
+  background: linear-gradient(135deg, var(--sb-orange), var(--sb-purple));
+}
+.cover-mark { width: 76px; height: 76px; margin: 0 auto 22px; border-radius: 24px; font-size: 25px; }
+.eyebrow, .book-kicker { color: var(--sb-orange); font-size: 10px; letter-spacing: .2em; font-weight: 800; }
+.cover-card h1 { margin: 12px 0; font-size: clamp(42px, 10vw, 58px); letter-spacing: -.06em; }
+.cover-card h1 span { color: var(--sb-purple); }
+.cover-description { color: var(--sb-muted); line-height: 1.6; }
+.cover-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 30px; }
+.cover-footer { position: absolute; bottom: 18px; color: #9893A5; font-size: 10px; letter-spacing: .18em; }
+
+/* 4. KHUNG ỨNG DỤNG VÀ HEADER */
+.app-shell { min-height: 100svh; }
+.topbar {
+  height: 70px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 28px; background: #fff; border-bottom: 1px solid var(--sb-border);
+}
+.brand-button { display: flex; align-items: center; gap: 12px; border: 0; background: transparent; color: var(--sb-text); font-weight: 850; letter-spacing: .08em; }
+.brand-icon { width: 38px; height: 38px; border-radius: 12px; font-size: 13px; }
+.topbar-user { display: flex; align-items: center; gap: 12px; color: var(--sb-muted); font-size: 13px; }
+.avatar { display: grid; place-items: center; flex: 0 0 auto; color: #fff; background: linear-gradient(135deg, var(--sb-blue), var(--sb-purple)); border-radius: 50%; font-weight: 800; }
+.avatar-small { width: 38px; height: 38px; }
+.workspace { display: grid; grid-template-columns: 230px minmax(0, 1fr); min-height: calc(100svh - 70px); }
+
+/* 5. MENU DESKTOP - PC KHÔNG LẬT SÁCH */
+.desktop-sidebar { padding: 26px 15px; background: #fff; border-right: 1px solid var(--sb-border); }
+.sidebar-caption { padding: 0 12px; color: #A09BAE; font-size: 10px; letter-spacing: .14em; font-weight: 800; }
+.desktop-nav { display: grid; gap: 6px; margin-top: 18px; }
+.nav-item {
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 13px;
+  color: #666174; background: transparent; border: 0; border-radius: 12px; text-align: left; font-weight: 650;
+}
+.nav-item:hover { background: #F7F3FC; color: var(--sb-purple); }
+.nav-item.active { color: var(--sb-purple); background: #F0EAF8; }
+.nav-symbol { width: 22px; text-align: center; font-size: 17px; }
+
+/* 6. VÙNG NỘI DUNG DÙNG CHUNG */
+.main-area { min-width: 0; padding: 30px clamp(18px, 4vw, 54px); }
+.mobile-book-heading, .mobile-page-controls, .mobile-nav { display: none; }
+.page-stage { width: 100%; max-width: 1180px; margin: 0 auto; }
+.content-page {
+  min-height: 560px; padding: clamp(24px, 4vw, 44px); background: var(--sb-surface);
+  border: 1px solid var(--sb-border); border-radius: var(--sb-radius); box-shadow: var(--sb-shadow);
+  animation: page-enter .24s ease both;
+}
+@keyframes page-enter { from { opacity: .65; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+.page-overline { color: var(--sb-orange); font-size: 11px; font-weight: 850; letter-spacing: .18em; }
+.page-title { margin: 8px 0 10px; font-size: clamp(25px, 3vw, 36px); letter-spacing: -.04em; }
+.page-lead { max-width: 720px; color: var(--sb-muted); line-height: 1.7; }
+.content-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-top: 28px; }
+.info-card { padding: 20px; border: 1px solid var(--sb-border); border-radius: 16px; background: #fff; }
+.info-card-icon { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 14px; border-radius: 13px; color: var(--sb-purple); background: #F0EAF8; font-size: 20px; }
+.info-card h3 { margin: 0 0 7px; font-size: 15px; }
+.info-card p { margin: 0; color: var(--sb-muted); font-size: 13px; line-height: 1.55; }
+.toc-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-top: 25px; }
+.toc-item {
+  display: flex; align-items: center; gap: 12px; padding: 15px; text-align: left;
+  color: var(--sb-text); background: #fff; border: 1px solid var(--sb-border); border-radius: 15px;
+}
+.toc-item:hover { border-color: #CBB9E2; background: #FBF9FE; }
+.toc-number { display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 auto; border-radius: 11px; color: #fff; background: var(--sb-purple); font-size: 12px; font-weight: 800; }
+.toc-label { font-weight: 750; font-size: 13px; }
+.toc-hint { display: block; margin-top: 3px; color: var(--sb-muted); font-size: 11px; font-weight: 400; }
+
+/* 7. MODAL DÙNG CHUNG */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 18px;
+  background: rgba(31, 25, 43, .48); backdrop-filter: blur(5px);
+}
+.modal-card {
+  position: relative; width: min(100%, 460px); max-height: min(88svh, 760px); overflow: auto;
+  padding: 30px; background: #fff; border-radius: 22px; box-shadow: 0 24px 70px rgba(20,15,35,.24);
+}
+.auth-card h2 { margin: 8px 0 22px; font-size: 27px; }
+.modal-close { position: absolute; top: 13px; right: 16px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: #F3F1F6; color: #615B6F; font-size: 23px; }
+.auth-card label { display: block; margin: 14px 0 7px; font-size: 13px; font-weight: 700; }
+.auth-card input { width: 100%; height: 46px; padding: 0 13px; border: 1px solid var(--sb-border); border-radius: 11px; outline: none; }
+.auth-card input:focus { border-color: var(--sb-purple); box-shadow: 0 0 0 3px rgba(118,81,181,.1); }
+.auth-switch { margin: 18px 0 0; text-align: center; color: var(--sb-muted); font-size: 13px; }
+.auth-switch button { border: 0; background: transparent; color: var(--sb-purple); font-weight: 800; }
+.auth-note { margin: 14px 0 0; color: #9994A4; font-size: 11px; line-height: 1.5; text-align: center; }
+
+/* 8. TOAST THÔNG BÁO DÙNG CHUNG */
+.toast-region { position: fixed; top: 18px; right: 18px; z-index: 100; display: grid; gap: 10px; width: min(360px, calc(100vw - 36px)); }
+.toast {
+  display: flex; align-items: flex-start; gap: 11px; padding: 14px 16px; border-radius: 14px;
+  color: #fff; background: #373044; box-shadow: 0 12px 30px rgba(20,15,35,.2);
+  animation: toast-in .2s ease both; font-size: 13px;
+}
+.toast strong { display: block; margin-bottom: 3px; }
+.toast.success { border-left: 4px solid #4ADE80; }
+.toast.warning { border-left: 4px solid #FBBF24; }
+.toast.error { border-left: 4px solid #F87171; }
+.toast.info { border-left: 4px solid #60A5FA; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* 9. RESPONSIVE - MOBILE LẬT TỪNG TRANG */
+@media (max-width: 760px) {
+  body { background: #F3EFF8; }
+  .topbar { height: 58px; padding: 0 15px; }
+  .brand-icon { width: 32px; height: 32px; border-radius: 10px; }
+  .brand-name { font-size: 12px; }
+  .topbar-user { gap: 8px; font-size: 11px; }
+  .avatar-small { width: 32px; height: 32px; }
+  .workspace { display: block; min-height: calc(100svh - 58px); }
+  .desktop-sidebar { display: none; }
+  .main-area { padding: 12px 12px calc(92px + env(safe-area-inset-bottom)); }
+  .mobile-book-heading { display: flex; justify-content: space-between; align-items: center; padding: 5px 5px 11px; color: var(--sb-muted); font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+/* VÙNG NHẬN THAO TÁC LẬT TRANG TRÊN MOBILE */
+.page-stage {
+  perspective: 1200px;
+
+  /* Cho phép cuộn dọc tự nhiên, JS xử lý vuốt ngang. */
+  touch-action: pan-y;
+
+  /* Hạn chế hiệu ứng chạm mặc định trên điện thoại. */
+  -webkit-tap-highlight-color: transparent;
+}
+  .content-page {
+    min-height: calc(100svh - 190px); padding: 23px 19px; border-radius: 19px;
+    box-shadow: 0 12px 28px rgba(65,45,91,.11); transform-origin: left center;
+  }
+
+  @keyframes turn-next { from { opacity: .55; transform: rotateY(-9deg) translateX(12px); } to { opacity: 1; transform: rotateY(0) translateX(0); } }
+  @keyframes turn-prev { from { opacity: .55; transform: rotateY(9deg) translateX(-12px); } to { opacity: 1; transform: rotateY(0) translateX(0); } }
+  .content-grid { grid-template-columns: 1fr; gap: 10px; margin-top: 20px; }
+  .info-card { padding: 15px; }
+  .toc-grid { grid-template-columns: 1fr 1fr; gap: 9px; }
+  .toc-item { padding: 11px 9px; gap: 8px; }
+  .toc-number { width: 29px; height: 29px; border-radius: 9px; }
+  .toc-label { font-size: 12px; }
+  .mobile-page-controls { display: flex; justify-content: space-between; align-items: center; margin: 10px 5px 0; color: var(--sb-muted); font-size: 12px; font-weight: 700; }
+  .page-arrow { width: 38px; height: 34px; border: 1px solid #E2D9EC; border-radius: 11px; color: var(--sb-purple); background: #fff; font-size: 25px; line-height: 1; }
+  .mobile-nav {
+    position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; display: flex; gap: 4px;
+    overflow-x: auto; padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+    background: rgba(255,255,255,.96); border-top: 1px solid var(--sb-border); backdrop-filter: blur(12px);
+    scrollbar-width: none;
+  }
+  .mobile-nav::-webkit-scrollbar { display: none; }
+  .mobile-nav .nav-item { min-width: 65px; width: auto; flex: 0 0 auto; display: grid; justify-items: center; gap: 3px; padding: 6px 8px; border-radius: 11px; font-size: 10px; }
+  .mobile-nav .nav-symbol { font-size: 17px; }
+  .modal-card { padding: 27px 21px; }
+  .cover-card { padding: 40px 23px; }
+}
+@media (min-width: 761px) {
+  .mobile-nav { display: none !important; }
+}
+
+.logout-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+  color: #b42318;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.logout-btn:hover {
+  background: #fef2f2;
+  border-color: #fca5a5;
+}
+
+@media (max-width: 480px) {
+  .topbar-user {
+    gap: 8px;
+  }
+
+  .logout-btn {
+    padding: 7px 9px;
+    font-size: 12px;
+  }
+}
+
+/* =========================================================
+   SMARTBOOK SECURITY CENTER - TOPBAR BUTTON
+   ========================================================= */
+
+.security-center-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid rgba(118, 81, 181, 0.25);
+  border-radius: 10px;
+  background: rgba(118, 81, 181, 0.08);
+  color: #7651B5;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.security-center-btn:hover {
+  background: #7651B5;
+  color: #fff;
+}
+
+.security-center-btn span:first-child {
+  font-size: 17px;
+}
+
+@media (max-width: 600px) {
+  .security-center-btn {
+    padding: 8px;
+  }
+
+  .security-center-btn span:last-child {
+    display: none;
+  }
+}
+
+
+/* =========================================================
+   SMARTBOOK SECURITY CENTER
+   ========================================================= */
+
+.security-center {
+  color: #333;
+}
+
+.security-center h2 {
+  margin: 6px 0;
+  color: #7651B5;
+  font-size: 25px;
+}
+
+.security-description {
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.security-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #eadff8;
+  border-radius: 14px;
+  background: #f8f4fc;
+  margin-bottom: 18px;
+}
+
+.security-status-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #7651B5;
+  color: white;
+  font-size: 23px;
+}
+
+.security-status-card strong {
+  display: block;
+}
+
+.security-status-card p {
+  margin: 4px 0 0;
+  color: #888;
+  font-size: 13px;
+}
+
+.security-status-badge {
+  margin-left: auto;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #fff0dc;
+  color: #bd741e;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.security-menu {
+  display: grid;
+  gap: 10px;
+}
+
+.security-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  background: white;
+  color: #444;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.security-menu-item:hover {
+  border-color: #7651B5;
+  background: #faf8fd;
+}
+
+.security-menu-item > span:first-child {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #f1ebf9;
+  color: #7651B5;
+  font-size: 19px;
+}
+
+.security-menu-item > span:nth-child(2) {
+  flex: 1;
+}
+
+.security-menu-item strong,
+.security-menu-item small {
+  display: block;
+}
+
+.security-menu-item small {
+  margin-top: 4px;
+  color: #888;
+  font-size: 12px;
+}
+
+.security-menu-item > span:last-child {
+  color: #aaa;
+  font-size: 22px;
+}
+
+.security-footer {
+  margin-top: 20px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #f3f8fc;
+  color: #648096;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .security-center h2 {
+    font-size: 21px;
+  }
+
+  .security-status-card {
+    padding: 12px;
+  }
+}
+
+
+
+
+/* =========================================================
+   SMARTBOOK - SECURITY CENTER & VAULT UNLOCK
+   Giao diện Trung tâm bảo mật và Mở khóa Smartbook
+   ========================================================= */
+
+:root {
+  --security-orange: #F28C28;
+  --security-purple: #7651B5;
+  --security-blue: #3196C8;
+  --security-text: #253047;
+  --security-muted: #718096;
+  --security-border: #E8ECF3;
+  --security-surface: #FFFFFF;
+}
+
+/* 1. KHUNG MODAL */
+
+#global-modal .modal-card {
+  width: min(560px, calc(100vw - 28px));
+  max-height: min(88vh, 850px);
+  overflow-y: auto;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 24px;
+  background: #FFFFFF;
+  box-shadow: 0 24px 80px rgba(31, 41, 55, .22);
+  animation: securityModalIn .28s ease both;
+}
+
+#global-modal #global-modal-content {
+  padding: 26px;
+}
+
+@keyframes securityModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 2. TRUNG TÂM BẢO MẬT */
+
+.security-center {
+  width: 100%;
+  color: var(--security-text);
+}
+
+.security-center .page-overline {
+  margin: 0 0 8px;
+  color: var(--security-purple);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.security-center h2 {
+  margin: 0;
+  color: #202B40;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -.7px;
+  line-height: 1.25;
+}
+
+.security-description {
+  margin: 10px 0 22px;
+  color: var(--security-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* 3. THẺ TRẠNG THÁI BẢO MẬT */
+
+.security-status-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 20px 0;
+  padding: 20px;
+  overflow: hidden;
+  border: 1px solid #E6E0F5;
+  border-radius: 19px;
+  background:
+    radial-gradient(circle at 100% 0%,
+      rgba(118,81,181,.15), transparent 42%),
+    linear-gradient(135deg, #F8F5FF, #F4FAFF);
+}
+
+.security-status-icon {
+  display: grid;
+  flex: 0 0 54px;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border-radius: 17px;
+  background: linear-gradient(135deg,
+    var(--security-purple), #9676D1);
+  color: white;
+  font-size: 25px;
+  box-shadow: 0 7px 18px rgba(118,81,181,.22);
+}
+
+.security-status-card h3 {
+  margin: 0 0 5px;
+  color: #332653;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.security-status-card p {
+  margin: 0;
+  color: #77718B;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.security-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  padding: 5px 10px;
+  border-radius: 30px;
+  background: #E6F7EF;
+  color: #198754;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* 4. DANH SÁCH CHỨC NĂNG BẢO MẬT */
+
+.security-menu {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.security-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 66px;
+  padding: 13px 15px;
+  border: 1px solid var(--security-border);
+  border-radius: 15px;
+  background: #FFFFFF;
+  color: var(--security-text);
+  text-align: left;
+  transition: .2s ease;
+}
+
+button.security-menu-item {
+  cursor: pointer;
+}
+
+.security-menu-item:hover {
+  transform: translateY(-2px);
+  border-color: #D7C9F2;
+  background: #FBF9FF;
+  box-shadow: 0 7px 20px rgba(62, 45, 100, .07);
+}
+
+.security-menu-item > span:first-child {
+  display: grid;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 12px;
+  background: #F3EEFC;
+  color: var(--security-purple);
+  font-size: 19px;
+}
+
+.security-menu-item strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #303A50;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.security-menu-item small {
+  display: block;
+  color: var(--security-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.security-footer {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid var(--security-border);
+  color: #929BAD;
+  font-size: 11px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* 5. FORM TẠO KÉT BẢO MẬT */
+
+.vault-setup {
+  width: 100%;
+}
+
+.vault-setup-heading {
+  text-align: center;
+}
+
+.vault-setup-icon {
+  display: grid;
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 15px;
+  place-items: center;
+  border-radius: 22px;
+  background: linear-gradient(135deg,
+    #FCE8D3, #F4DDFB);
+  box-shadow: 0 8px 22px rgba(118,81,181,.12);
+}
+
+.vault-setup-icon span {
+  font-size: 32px;
+}
+
+.vault-setup-heading h2 {
+  font-size: 25px;
+}
+
+.vault-security-notice {
+  display: flex;
+  gap: 12px;
+  margin: 20px 0;
+  padding: 15px;
+  border: 1px solid #DCEAF8;
+  border-radius: 15px;
+  background: #F3F9FF;
+}
+
+.vault-notice-icon {
+  flex: 0 0 auto;
+  font-size: 22px;
+}
+
+.vault-security-notice strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #28618D;
+  font-size: 12px;
+}
+
+.vault-security-notice p {
+  margin: 0;
+  color: #617B91;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.vault-create-form {
+  display: grid;
+  gap: 17px;
+}
+
+.vault-form-field,
+.security-form .form-group {
+  display: grid;
+  gap: 8px;
+}
+
+.vault-form-field label,
+.security-form .form-group label {
+  color: #354158;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.vault-form-field input,
+.security-form input[type="password"],
+.security-form input[type="text"] {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid #DDE3ED;
+  border-radius: 12px;
+  outline: none;
+  background: #FAFBFD;
+  color: #253047;
+  font: inherit;
+  font-size: 13px;
+  transition: .2s ease;
+}
+
+.vault-form-field input:focus,
+.security-form input:focus {
+  border-color: var(--security-purple);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(118,81,181,.10);
+}
+
+.vault-form-field small {
+  color: #929BAD;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.vault-create-warning {
+  padding: 14px 15px;
+  border: 1px solid #F4DFB8;
+  border-radius: 13px;
+  background: #FFFAF0;
+}
+
+.vault-create-warning strong {
+  color: #A96A13;
+  font-size: 12px;
+}
+
+.vault-create-warning p {
+  margin: 6px 0 0;
+  color: #8B7658;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+/* 6. NÚT BẢO MẬT */
+
+.vault-primary-button,
+#vault-unlock-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 49px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(110deg,
+    var(--security-purple), #9470CE);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 7px 18px rgba(118,81,181,.22);
+  transition: .2s ease;
+}
+
+.vault-primary-button:hover,
+#vault-unlock-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 23px rgba(118,81,181,.3);
+}
+
+.vault-primary-button:disabled,
+#vault-unlock-submit:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* 7. MÀN HÌNH MỞ KHÓA SMARTBOOK */
+
+.security-form {
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  padding: 8px 0;
+}
+
+.security-form-header {
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.security-form-header::before {
+  content: "🔐";
+  display: grid;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 17px;
+  place-items: center;
+  border: 1px solid #E9DFF8;
+  border-radius: 25px;
+  background: linear-gradient(135deg,
+    #F8EDFF, #EAF5FF);
+  font-size: 36px;
+  box-shadow: 0 10px 25px rgba(118,81,181,.12);
+}
+
+.security-form-header h2 {
+  margin: 0 0 9px;
+  color: #253047;
+  font-size: 25px;
+  font-weight: 850;
+  letter-spacing: -.6px;
+}
+
+.security-form-header p {
+  max-width: 340px;
+  margin: 0 auto;
+  color: var(--security-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.security-form .form-group {
+  margin-bottom: 17px;
+}
+
+#vault-unlock-password {
+  min-height: 52px;
+  letter-spacing: .5px;
+}
+
+#vault-unlock-form {
+  display: grid;
+  gap: 12px;
+}
+
+.security-form-note {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 13px 14px;
+  border: 1px solid #E4EAF4;
+  border-radius: 13px;
+  background: #F7F9FC;
+  color: #748197;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.security-form-note::before {
+  content: "🛡️";
+  flex: 0 0 auto;
+  font-size: 17px;
+}
+
+/* 8. TRẠNG THÁI FORM / THÔNG BÁO */
+
+.security-form input:disabled,
+.vault-form-field input:disabled {
+  opacity: .7;
+  cursor: not-allowed;
+}
+
+.security-form button:focus-visible,
+.vault-primary-button:focus-visible,
+.security-menu-item:focus-visible {
+  outline: 3px solid rgba(49,150,200,.35);
+  outline-offset: 3px;
+}
+
+/* 9. RESPONSIVE - TABLET VÀ MOBILE */
+
+@media (max-width: 600px) {
+  #global-modal .modal-card {
+    width: calc(100vw - 20px);
+    max-height: 90vh;
+    border-radius: 21px;
+  }
+
+  #global-modal #global-modal-content {
+    padding: 20px 17px;
+  }
+
+  .security-center h2,
+  .security-form-header h2 {
+    font-size: 22px;
+  }
+
+  .security-status-card {
+    gap: 12px;
+    padding: 15px;
+  }
+
+  .security-status-icon {
+    flex-basis: 46px;
+    width: 46px;
+    height: 46px;
+    font-size: 22px;
+  }
+
+  .security-menu-item {
+    min-height: 62px;
+    padding: 11px;
+  }
+
+  .vault-setup-icon {
+    width: 60px;
+    height: 60px;
+  }
+
+  .security-form-header::before {
+    width: 66px;
+    height: 66px;
+    font-size: 31px;
+  }
+}
+
+@media (max-width: 380px) {
+  #global-modal #global-modal-content {
+    padding: 17px 13px;
+  }
+
+  .security-center h2,
+  .security-form-header h2 {
+    font-size: 20px;
+  }
+
+  .vault-security-notice,
+  .vault-create-warning {
+    padding: 12px;
+  }
+}
+
+
+/* =========================================================
+   SMARTBOOK SECURITY - KHÔI PHỤC MẬT KHẨU KÉT
+   Áp dụng đúng cấu trúc .security-reset-password
+   ========================================================= */
+
+.security-reset-password {
+  width: min(100% - 32px, 520px);
+  margin: 32px auto;
+  padding: 32px;
+  background: #ffffff;
+  border: 1px solid #e8e3f0;
+  border-radius: 22px;
+  box-shadow: 0 16px 45px rgba(45, 30, 75, 0.10);
+  color: #29243a;
+  box-sizing: border-box;
+}
+
+.security-reset-password * {
+  box-sizing: border-box;
+}
+
+.security-reset-password .eyebrow {
+  margin: 0 0 10px;
+  color: #7651B5;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.security-reset-password h2 {
+  margin: 0 0 12px;
+  color: #302447;
+  font-size: clamp(23px, 4vw, 28px);
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.security-reset-password > p:not(.eyebrow) {
+  margin: 0 0 26px;
+  color: #777184;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+#reset-vault-password-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#reset-vault-password-form label {
+  margin-top: 9px;
+  color: #403650;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+#reset-vault-password-form textarea,
+#reset-vault-password-form input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid #ded8e9;
+  border-radius: 12px;
+  outline: none;
+  background: #faf9fc;
+  color: #30283e;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+#reset-vault-password-form textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+#reset-vault-password-form input {
+  min-height: 48px;
+}
+
+#reset-vault-password-form textarea::placeholder,
+#reset-vault-password-form input::placeholder {
+  color: #aaa3b5;
+}
+
+#reset-vault-password-form textarea:focus,
+#reset-vault-password-form input:focus {
+  border-color: #7651B5;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(118, 81, 181, 0.12);
+}
+
+#reset-vault-password-form .auth-note {
+  margin: 12px 0 10px;
+  padding: 13px 15px;
+  border: 1px solid #dcece5;
+  border-radius: 11px;
+  background: #f2faf6;
+  color: #39745a;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+#reset-vault-password-form button {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.18s, box-shadow 0.18s, filter 0.18s;
+}
+
+#reset-vault-password-form button:hover {
+  transform: translateY(-1px);
+}
+
+#reset-vault-password-form button:active {
+  transform: translateY(0);
+}
+
+#reset-vault-password-form #reset-vault-password-submit {
+  margin-top: 5px;
+  border: none;
+  background: linear-gradient(135deg, #7651B5, #62409D);
+  color: #ffffff;
+  box-shadow: 0 7px 18px rgba(118, 81, 181, 0.22);
+}
+
+#reset-vault-password-form #reset-vault-password-submit:hover {
+  box-shadow: 0 10px 22px rgba(118, 81, 181, 0.30);
+  filter: brightness(1.04);
+}
+
+#reset-vault-password-form #reset-vault-password-back {
+  border: 1px solid #ded8e9;
+  background: #ffffff;
+  color: #62566f;
+}
+
+#reset-vault-password-form #reset-vault-password-back:hover {
+  border-color: #7651B5;
+  background: #f8f5fc;
+  color: #7651B5;
+}
+
+/* Hiển thị tốt trên điện thoại */
+@media (max-width: 600px) {
+  .security-reset-password {
+    width: calc(100% - 24px);
+    margin: 16px auto;
+    padding: 23px 18px;
+    border-radius: 17px;
+  }
+
+  .security-reset-password h2 {
+    font-size: 23px;
+  }
+
+  #reset-vault-password-form textarea,
+  #reset-vault-password-form input {
+    font-size: 16px;
+  }
+}
+
+
+/* =========================================================
+   SMARTBOOK - FORM KHÔI PHỤC MẬT KHẨU VAULT
+   ========================================================= */
+
+.security-recovery-form {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 28px;
+  border: 1px solid rgba(118, 81, 181, 0.18);
+  border-radius: 20px;
+  background: var(--surface, #fff);
+  box-shadow: 0 12px 36px rgba(35, 25, 55, 0.10);
+  animation: recoveryFormIn 0.25s ease;
+}
+
+.security-recovery-form .security-form-header {
+  margin-bottom: 24px;
+}
+
+.security-recovery-form .security-form-header h2 {
+  margin: 8px 0;
+  color: var(--text-primary, #292333);
+  font-size: 24px;
+  font-weight: 750;
+}
+
+.security-recovery-form .security-form-header p {
+  margin: 8px 0 0;
+  color: var(--text-secondary, #777180);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+#vault-recovery-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#vault-recovery-form label {
+  margin-top: 8px;
+  color: var(--text-primary, #393342);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+#vault-recovery-key,
+#vault-recovery-new-password,
+#vault-recovery-confirm-password {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color, #ded9e6);
+  border-radius: 11px;
+  outline: none;
+  background: var(--input-bg, #fff);
+  color: var(--text-primary, #292333);
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+#vault-recovery-key {
+  min-height: 100px;
+  resize: vertical;
+  line-height: 1.55;
+  font-family: monospace;
+}
+
+#vault-recovery-key:focus,
+#vault-recovery-new-password:focus,
+#vault-recovery-confirm-password:focus {
+  border-color: #7651B5;
+  box-shadow: 0 0 0 3px rgba(118, 81, 181, 0.12);
+}
+
+#vault-recovery-form .security-form-note {
+  margin: 8px 0;
+  padding: 12px 14px;
+  border-left: 3px solid #3196C8;
+  border-radius: 8px;
+  background: rgba(49, 150, 200, 0.08);
+  color: var(--text-secondary, #686273);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+#vault-recovery-submit,
+#vault-recovery-back {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 6px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+#vault-recovery-submit {
+  border: none;
+  background: linear-gradient(135deg, #7651B5, #62409B);
+  color: #fff;
+  box-shadow: 0 5px 14px rgba(118, 81, 181, 0.2);
+}
+
+#vault-recovery-back {
+  border: 1px solid var(--border-color, #ded9e6);
+  background: transparent;
+  color: var(--text-primary, #514a5d);
+}
+
+#vault-recovery-submit:hover,
+#vault-recovery-back:hover {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+}
+
+#vault-recovery-submit:disabled,
+#vault-recovery-back:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@keyframes recoveryFormIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 520px) {
+  .security-recovery-form {
+    padding: 22px 18px;
+    border-radius: 16px;
+  }
+
+  .security-recovery-form .security-form-header h2 {
+    font-size: 21px;
+  }
+}

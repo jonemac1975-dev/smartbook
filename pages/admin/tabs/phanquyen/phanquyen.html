@@ -1,0 +1,214 @@
+
+<section class="permission-page">
+
+  <!-- TIÊU ĐỀ -->
+  <div class="permission-page-heading">
+    <div>
+      <h2>Phân quyền thành viên</h2>
+      <p>Quản lý quyền truy cập các trang trong hệ thống Smartbook.</p>
+    </div>
+  </div>
+
+  <!-- THỐNG KÊ -->
+  <div class="permission-stats">
+    <div class="permission-stat-card">
+      <span class="permission-stat-label">Thành viên đã duyệt</span>
+      <strong id="permission-member-count">0</strong>
+    </div>
+
+    <div class="permission-stat-card">
+      <span class="permission-stat-label">Thành viên đang chọn</span>
+      <strong id="permission-selected-name">Chưa chọn</strong>
+    </div>
+  </div>
+
+  <!-- THÔNG BÁO -->
+  <div id="permission-message" class="permission-message" hidden></div>
+
+  <!-- KHU VỰC CHÍNH -->
+  <div class="permission-layout">
+
+    <!-- DANH SÁCH THÀNH VIÊN -->
+    <section class="permission-member-panel">
+
+      <div class="permission-panel-heading">
+        <div>
+          <h3>Danh sách thành viên</h3>
+          <p>Chọn thành viên để thiết lập quyền.</p>
+        </div>
+      </div>
+
+      <div class="permission-search">
+        <input
+          type="search"
+          id="permission-member-search"
+          placeholder="Tìm theo tên hoặc email..."
+          autocomplete="off"
+        >
+      </div>
+
+      <div id="permission-member-list" class="permission-member-list">
+        <div class="permission-empty">
+          Đang tải danh sách thành viên...
+        </div>
+      </div>
+
+    </section>
+
+    <!-- KHU VỰC PHÂN QUYỀN -->
+    <section class="permission-editor-panel">
+
+      <div id="permission-empty-state" class="permission-empty-state">
+        <div class="permission-empty-icon">👤</div>
+        <h3>Chưa chọn thành viên</h3>
+        <p>Vui lòng chọn một thành viên ở danh sách bên trái để xem và thiết lập quyền truy cập.</p>
+      </div>
+
+      <div id="permission-editor" hidden>
+
+        <!-- THÔNG TIN THÀNH VIÊN -->
+        <div class="permission-selected-user">
+          <div class="permission-user-avatar" id="permission-user-avatar">
+            U
+          </div>
+
+          <div class="permission-user-info">
+            <h3 id="permission-user-name">Tên thành viên</h3>
+            <p id="permission-user-email">email@example.com</p>
+          </div>
+        </div>
+
+        <div class="permission-divider"></div>
+
+        <!-- TIÊU ĐỀ QUYỀN -->
+        <div class="permission-section-heading">
+          <div>
+            <h3>Quyền truy cập trang</h3>
+            <p>Đánh dấu những trang mà thành viên được phép sử dụng.</p>
+          </div>
+        </div>
+
+        <!-- THAO TÁC NHANH -->
+        <div class="permission-quick-actions">
+          <button type="button" id="permission-select-all">
+            Chọn tất cả
+          </button>
+
+          <button type="button" id="permission-clear-all">
+            Bỏ chọn tất cả
+          </button>
+        </div>
+
+        <!-- DANH SÁCH QUYỀN -->
+        <div class="permission-list">
+
+          <label class="permission-item">
+            <input type="checkbox" data-permission-key="home">
+            <span class="permission-item-icon">⌂</span>
+            <span class="permission-item-info">
+              <strong>Trang chủ</strong>
+              <small>Truy cập trang chủ Smartbook</small>
+            </span>
+          </label>
+
+          <label class="permission-item">
+            <input type="checkbox" data-permission-key="toc">
+            <span class="permission-item-icon">▤</span>
+            <span class="permission-item-info">
+              <strong>Mục lục</strong>
+              <small>Xem danh sách các trang được cấp quyền</small>
+            </span>
+          </label>
+
+          <label class="permission-item">
+            <input type="checkbox" data-permission-key="chat">
+            <span class="permission-item-icon">☏</span>
+            <span class="permission-item-info">
+              <strong>Trò chuyện</strong>
+              <small>Sử dụng chức năng trò chuyện</small>
+            </span>
+          </label>
+
+          <label class="permission-item">
+            <input type="checkbox" data-permission-key="calendar">
+            <span class="permission-item-icon">▦</span>
+            <span class="permission-item-info">
+              <strong>Lịch</strong>
+              <small>Sử dụng lịch và quản lý lịch cá nhân</small>
+            </span>
+          </label>
+
+          <label class="permission-item">
+            <input type="checkbox" data-permission-key="note">
+            <span class="permission-item-icon">▧</span>
+            <span class="permission-item-info">
+              <strong>Ghi chú</strong>
+              <small>Truy cập chức năng ghi chú</small>
+            </span>
+          </label>
+
+          <label class="permission-item">
+            <input type="checkbox" data-permission-key="work">
+            <span class="permission-item-icon">▣</span>
+            <span class="permission-item-info">
+              <strong>Công việc</strong>
+              <small>Quản lý và theo dõi công việc</small>
+            </span>
+          </label>
+
+          <label class="permission-item">
+            <input type="checkbox" data-permission-key="person">
+            <span class="permission-item-icon">♙</span>
+            <span class="permission-item-info">
+              <strong>Cá nhân</strong>
+              <small>Truy cập khu vực thông tin cá nhân</small>
+            </span>
+          </label>
+
+          <label class="permission-item">
+            <input type="checkbox" data-permission-key="health">
+            <span class="permission-item-icon">♡</span>
+            <span class="permission-item-info">
+              <strong>Sức khỏe</strong>
+              <small>Truy cập chức năng quản lý sức khỏe</small>
+            </span>
+          </label>
+
+          <label class="permission-item">
+            <input type="checkbox" data-permission-key="map">
+            <span class="permission-item-icon">⌖</span>
+            <span class="permission-item-info">
+              <strong>Bản đồ</strong>
+              <small>Truy cập chức năng bản đồ</small>
+            </span>
+          </label>
+
+          <label class="permission-item">
+            <input type="checkbox" data-permission-key="infor">
+            <span class="permission-item-icon">ⓘ</span>
+            <span class="permission-item-info">
+              <strong>Smartbook Explore</strong>
+              <small>Khám phá, sáng tạo và tự quản lý nội dung của chính mình</small>
+            </span>
+          </label>
+
+        </div>
+
+        <!-- LƯU QUYỀN -->
+        <div class="permission-save-area">
+          <p>Nhớ lưu thay đổi sau khi thiết lập quyền.</p>
+
+          <button
+            type="button"
+            id="permission-save-btn"
+            class="permission-save-btn"
+          >
+            Lưu phân quyền
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+</section>

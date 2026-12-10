@@ -1,0 +1,90 @@
+
+<section class="admin-page">
+
+  <!-- HEADER -->
+  <header class="admin-header">
+    <div class="admin-header-brand">
+      <div class="admin-brand-icon">⚙️</div>
+      <div>
+        <h1>Quản trị Smartbook</h1>
+        <p>Trung tâm quản lý hệ thống</p>
+      </div>
+    </div>
+
+    <div class="admin-header-info">
+      <span class="admin-role-label">ADMINISTRATOR</span>
+    </div>
+  </header>
+
+  <!-- MAIN LAYOUT -->
+  <div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+
+      <div class="admin-sidebar-heading">
+        QUẢN TRỊ HỆ THỐNG
+      </div>
+
+      <nav class="admin-nav">
+        <button
+          type="button"
+          class="admin-nav-item active"
+          data-admin-tab="duyethoso"
+        >
+          <span class="admin-nav-icon">👥</span>
+          <span>Duyệt hồ sơ</span>
+          <span class="admin-nav-arrow">›</span>
+        </button>
+	<button
+  	type="button"
+  	class="admin-nav-item"
+  	data-admin-tab="phanquyen"
+	>
+  	<span class="admin-nav-icon">🔐</span>
+  	<span>Phân quyền trang</span>
+  	<span class="admin-nav-arrow">›</span>
+	</button>
+        <button
+          type="button"
+          class="admin-nav-item"
+          data-admin-tab="openrouter"
+        >
+          <span class="admin-nav-icon">🤖</span>
+          <span>Cấu hình AI Today</span>
+          <span class="admin-nav-arrow">›</span>
+        </button>
+      </nav>
+
+
+      <div class="admin-sidebar-footer">
+        SMARTBOOK ADMIN
+      </div>
+
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="admin-main">
+
+      <div class="admin-content-header">
+        <div>
+          <span class="admin-content-eyebrow">ADMINISTRATION</span>
+          <h2 id="admin-current-title">Duyệt hồ sơ</h2>
+          <p id="admin-current-description">
+            Quản lý và xét duyệt tài khoản thành viên.
+          </p>
+        </div>
+      </div>
+
+      <!-- MODULE CONTENT WILL BE LOADED HERE -->
+      <div id="admin-tab-content" class="admin-tab-content">
+        <div class="admin-loading">
+          Đang khởi tạo chức năng quản trị...
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+</section>

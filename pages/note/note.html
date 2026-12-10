@@ -1,0 +1,124 @@
+
+<div class="note-page">
+  <header class="note-header">
+    <div class="note-heading">
+      <h1>Note Everyday</h1>
+      <p>Write down things to remember and keep track of your work each day.</p>
+    </div>
+
+    <button class="note-create-btn" id="note-create-btn" type="button">
+      <span>＋</span> Add note
+    </button>
+  </header>
+
+  <section class="note-workspace">
+    <div class="note-toolbar">
+      <div class="note-search">
+        <span>⌕</span>
+        <input
+          id="note-search"
+          type="search"
+          placeholder="Search note..."
+          autocomplete="off"
+        >
+      </div>
+
+      <div class="note-list-heading">
+        <span>Total: <strong id="note-count">0</strong> note</span>
+      </div>
+    </div>
+
+    <div class="note-list" id="note-list">
+      <div class="note-empty">
+        <span>📝</span>
+        <p>Empty note</p>
+        <small>Click “Add note” get first note </small>
+      </div>
+    </div>
+  </section>
+
+  <div class="note-modal" id="note-modal" aria-hidden="true">
+    <div class="note-modal-backdrop" data-note-modal-close></div>
+
+    <section
+      class="note-modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="note-modal-title"
+    >
+      <header class="note-modal-header">
+        <div>
+         <h2 id="note-modal-title">New note</h2>
+        </div>
+        <button
+          class="note-modal-close"
+          id="note-modal-close"
+          type="button"
+          aria-label="close"
+        >×</button>
+      </header>
+
+<form id="note-form">
+  <label class="note-form-field">
+  <span>Title</span>
+  <input
+    id="note-title"
+    type="text"
+    placeholder="Input note title..."
+    required
+  >
+</label>
+
+<label class="note-form-field">
+  <span>Date</span>
+  <input id="note-date" type="date">
+</label>
+
+<label class="note-form-field">
+  <span>Content</span>
+  <textarea
+    id="note-body"
+    rows="5"
+    placeholder="Input content..."
+  ></textarea>
+</label>
+
+  <label class="note-form-field">
+    <span>Remind</span>
+    <input id="note-reminder" type="datetime-local">
+  </label>
+
+  <label class="note-form-field">
+    <span>Images, clips and file attachment</span>
+
+    <input
+      id="note-attachments"
+      type="file"
+      multiple
+      accept="image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt"
+    >
+
+    <small id="note-attachment-selection">
+      Can choose more images, clips or files.
+    </small>
+
+    <div
+      id="note-attachment-preview"
+      class="note-attachment-preview"
+    ></div>
+  </label>
+
+  <div class="note-form-actions">
+    <button class="note-cancel-btn" id="note-cancel-btn" type="button">
+      Cancel
+    </button>
+
+    <button class="note-save-btn" type="submit" id="note-save-btn">
+      Save
+    </button>
+  </div>
+</form>
+
+    </section>
+  </div>
+</div>

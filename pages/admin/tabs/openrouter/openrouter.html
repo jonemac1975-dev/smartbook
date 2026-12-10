@@ -1,0 +1,92 @@
+<section class="openrouter-page">
+  <div class="openrouter-intro">
+    <div class="openrouter-intro-icon">🤖</div>
+    <div>
+      <h2>OpenRouter API Key</h2>
+      <p>Thiết lập khóa kết nối AI dùng chung cho các chức năng AI Today.</p>
+    </div>
+  </div>
+
+  <div id="openrouter-message" class="openrouter-message" hidden></div>
+
+  <div class="openrouter-grid">
+    <section class="openrouter-card">
+      <div class="openrouter-card-heading">
+        <div>
+          <h3>Thông tin kết nối</h3>
+          <p>Trạng thái cấu hình hiện tại trên Worker.</p>
+        </div>
+        <span id="openrouter-status" class="openrouter-status is-loading">Đang kiểm tra</span>
+      </div>
+
+      <div class="openrouter-info-list">
+        <div class="openrouter-info-row">
+          <span>Nhà cung cấp</span>
+          <strong id="openrouter-provider">OpenRouter</strong>
+        </div>
+        <div class="openrouter-info-row">
+          <span>API Key đang lưu</span>
+          <strong id="openrouter-key-hint">Chưa cấu hình</strong>
+        </div>
+        <div class="openrouter-info-row">
+          <span>Gói tài khoản</span>
+          <strong id="openrouter-tier">—</strong>
+        </div>
+        <div class="openrouter-info-row">
+          <span>Hạn mức</span>
+          <strong id="openrouter-limit">—</strong>
+        </div>
+        <div class="openrouter-info-row">
+          <span>Đã sử dụng</span>
+          <strong id="openrouter-usage">—</strong>
+        </div>
+        <div class="openrouter-info-row">
+          <span>Còn lại</span>
+          <strong id="openrouter-remaining">—</strong>
+        </div>
+        <div class="openrouter-info-row">
+          <span>Xác minh gần nhất</span>
+          <strong id="openrouter-validated-at">—</strong>
+        </div>
+      </div>
+
+      <button type="button" id="openrouter-check-btn" class="openrouter-btn openrouter-btn-secondary">
+        Kiểm tra Key đang lưu
+      </button>
+    </section>
+
+    <section class="openrouter-card">
+      <div class="openrouter-card-heading">
+        <div>
+          <h3>Cập nhật API Key</h3>
+          <p>Key mới sẽ được xác minh trước khi thay thế Key đang dùng.</p>
+        </div>
+      </div>
+
+      <label class="openrouter-label" for="openrouter-api-key">OpenRouter API Key mới</label>
+      <div class="openrouter-input-wrap">
+        <input
+          id="openrouter-api-key"
+          type="password"
+          autocomplete="new-password"
+          spellcheck="false"
+          placeholder="Nhập OpenRouter API Key"
+        >
+        <button type="button" id="openrouter-toggle-key" class="openrouter-toggle-key" aria-label="Hiện hoặc ẩn API Key">Hiện</button>
+      </div>
+
+      <p class="openrouter-help">
+        Key chỉ được gửi đến Worker để xác minh và mã hóa lưu trữ. Giao diện không lưu Key vào bộ nhớ trình duyệt.
+      </p>
+
+      <button type="button" id="openrouter-save-btn" class="openrouter-btn openrouter-btn-primary">
+        Xác minh và cập nhật Key
+      </button>
+
+      <div class="openrouter-security-note">
+        <strong>🔒 Bảo mật</strong>
+        <span>Chỉ Root Admin được gọi API quản lý Key. API Key nguyên bản không được trả về trình duyệt.</span>
+      </div>
+    </section>
+  </div>
+</section>

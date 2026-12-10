@@ -1,0 +1,447 @@
+<section class="person-page">
+
+  <!-- HEADER -->
+  <header class="person-page-header">
+    <div>
+      <span class="person-eyebrow">SMARTBOOK / MY PROFILE</span>
+      <h1>Hồ sơ cá nhân</h1>
+      <p>Quản lý thông tin cá nhân và giấy tờ tùy thân của bạn.</p>
+    </div>
+  </header>
+
+  <!-- TRẠNG THÁI TÀI KHOẢN -->
+  <section class="person-access-card" aria-labelledby="person-access-heading">
+    <div class="person-access-icon">🔐</div>
+
+    <div class="person-access-content">
+      <div class="person-access-heading-row">
+        <h2 id="person-access-heading">Trạng thái tài khoản</h2>
+
+        <span id="person-account-status" class="person-access-status pending">
+          Đang kiểm tra...
+        </span>
+      </div>
+
+      <p id="person-account-message">
+        Đang tải thông tin tài khoản.
+      </p>
+
+      <div class="person-access-meta">
+        <span>Email:</span>
+        <strong id="person-account-email">—</strong>
+      </div>
+
+      <div class="person-access-meta">
+        <span>Vai trò:</span>
+        <strong id="person-account-role">Người dùng</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- THÔNG TIN CÁ NHÂN -->
+  <section class="person-section" aria-labelledby="person-profile-heading">
+
+    <div class="person-section-header">
+      <div>
+        <span class="person-section-kicker">PERSONAL PROFILE</span>
+        <h2 id="person-profile-heading">Thông tin cá nhân</h2>
+        <p>Thông tin cơ bản của bạn được bảo vệ bằng Vault.</p>
+      </div>
+
+      <button
+        id="person-edit-btn"
+        class="person-primary-btn"
+        type="button"
+      >
+        <span>✎</span> Cập nhật
+      </button>
+    </div>
+
+    <!-- THẺ HỒ SƠ -->
+    <div class="person-profile-card">
+
+      <div class="person-profile-top">
+        <div
+          id="person-profile-avatar"
+          class="person-avatar"
+          aria-label="Ảnh đại diện"
+        >
+          <span>👤</span>
+        </div>
+
+        <div class="person-profile-name">
+          <span class="person-status">HỒ SƠ CÁ NHÂN</span>
+
+          <h3 id="person-profile-name">Chưa cập nhật họ tên</h3>
+
+          <p id="person-profile-subtitle">
+            Chưa có thông tin cá nhân
+          </p>
+        </div>
+      </div>
+
+      <!-- THÔNG TIN CƠ BẢN -->
+      <div class="person-info-grid">
+
+        <div class="person-info-item">
+          <span>Giới tính</span>
+          <strong id="person-profile-gender">Chưa cập nhật</strong>
+        </div>
+
+        <div class="person-info-item">
+          <span>Ngày sinh</span>
+          <strong id="person-profile-birth-date">Chưa cập nhật</strong>
+        </div>
+
+        <div class="person-info-item">
+          <span>Nhóm máu</span>
+          <strong id="person-profile-blood-group">Chưa cập nhật</strong>
+        </div>
+
+        <div class="person-info-item person-info-wide">
+          <span>Địa chỉ thường trú</span>
+          <strong id="person-profile-address">Chưa cập nhật</strong>
+        </div>
+
+        <div class="person-info-item person-info-wide">
+          <span>Liên kết VNeID</span>
+          <strong id="person-profile-vnid">Chưa cập nhật</strong>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FORM CHỈNH SỬA HỒ SƠ -->
+  <form id="person-edit-form" class="person-edit-form" hidden>
+
+    <div class="person-edit-heading">
+      <h3>Chỉnh sửa thông tin cá nhân</h3>
+      <p>Thông tin được mã hóa trước khi lưu trữ.</p>
+    </div>
+
+    <div class="person-edit-grid">
+
+      <!-- ẢNH ĐẠI DIỆN -->
+      <div class="person-edit-avatar person-edit-wide">
+
+        <div class="person-edit-avatar-preview">
+
+          <img
+            id="person-edit-avatar-preview"
+            src=""
+            alt="Xem trước ảnh đại diện"
+            hidden
+          >
+
+          <span id="person-edit-avatar-placeholder">👤</span>
+
+        </div>
+
+        <div class="person-edit-avatar-controls">
+
+          <label for="person-edit-avatar-file">
+            Ảnh đại diện
+          </label>
+
+          <input
+            id="person-edit-avatar-file"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+          >
+
+          <button
+            id="person-remove-avatar-btn"
+            type="button"
+          >
+            Gỡ ảnh đại diện
+          </button>
+
+          <p>Chọn ảnh JPG, PNG hoặc WebP.</p>
+
+        </div>
+      </div>
+
+      <label>
+        Họ và tên
+        <input
+          id="person-edit-name"
+          type="text"
+          maxlength="100"
+          autocomplete="name"
+          placeholder="Nhập họ và tên"
+        >
+      </label>
+
+      <label>
+        Số điện thoại
+        <input
+          id="person-edit-phone"
+          type="tel"
+          maxlength="20"
+          autocomplete="tel"
+          placeholder="Nhập số điện thoại"
+        >
+      </label>
+
+      <label>
+        Giới tính
+        <select id="person-edit-gender">
+          <option value="">Chọn giới tính</option>
+          <option value="Nam">Nam</option>
+          <option value="Nữ">Nữ</option>
+          <option value="Khác">Khác</option>
+        </select>
+      </label>
+
+      <label>
+        Ngày sinh
+        <input id="person-edit-birth-date" type="date">
+      </label>
+
+      <label>
+        Nhóm máu
+        <select id="person-edit-blood-group">
+          <option value="">Chưa xác định</option>
+          <option value="A+">A+</option>
+          <option value="A-">A-</option>
+          <option value="B+">B+</option>
+          <option value="B-">B-</option>
+          <option value="AB+">AB+</option>
+          <option value="AB-">AB-</option>
+          <option value="O+">O+</option>
+          <option value="O-">O-</option>
+        </select>
+      </label>
+
+      <label class="person-edit-wide">
+        Địa chỉ thường trú
+        <textarea
+          id="person-edit-address"
+          rows="3"
+          maxlength="500"
+          autocomplete="street-address"
+          placeholder="Nhập địa chỉ thường trú"
+        ></textarea>
+      </label>
+
+      <label class="person-edit-wide">
+        Liên kết VNeID
+        <input
+          id="person-edit-vnid"
+          type="text"
+          maxlength="100"
+          placeholder="Nhập thông tin VNeID"
+        >
+      </label>
+
+    </div>
+
+    <div class="person-edit-actions">
+
+      <button id="person-cancel-edit-btn" type="button">
+        Hủy
+      </button>
+
+      <button id="person-save-edit-btn" type="submit">
+        Lưu thông tin
+      </button>
+
+    </div>
+
+    <p
+      id="person-edit-message"
+      role="status"
+      aria-live="polite"
+    ></p>
+
+  </form>
+
+  <!-- GIẤY TỜ TÙY THÂN -->
+  <section class="person-section" aria-labelledby="person-documents-heading">
+
+    <div class="person-section-header">
+
+      <div>
+        <span class="person-section-kicker">IDENTITY DOCUMENTS</span>
+
+        <h2 id="person-documents-heading">
+          Các loại giấy tờ tùy thân
+        </h2>
+
+        <p>
+          Lưu trữ và quản lý hình ảnh giấy tờ cá nhân an toàn.
+        </p>
+      </div>
+
+      <button
+        id="person-add-document-btn"
+        class="person-primary-btn"
+        type="button"
+      >
+        <span>＋</span> Thêm giấy tờ
+      </button>
+
+    </div>
+
+    <!-- THÔNG BÁO THAO TÁC -->
+    <div
+      id="person-operation-status"
+      class="person-operation-status"
+      role="status"
+      aria-live="polite"
+      hidden
+    ></div>
+
+    <!-- DANH SÁCH GIẤY TỜ -->
+    <div class="person-documents-card">
+
+      <div id="person-documents-list" class="person-documents-list">
+
+        <div class="person-empty-state">
+          <div class="person-empty-icon">▤</div>
+
+          <h3>Chưa có giấy tờ nào</h3>
+
+          <p>
+            Các loại giấy tờ như CCCD, hộ chiếu, bằng lái xe...
+            sẽ được hiển thị tại đây sau khi bạn thêm.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MODAL THÊM / BỔ SUNG ẢNH GIẤY TỜ -->
+  <div id="person-document-modal" class="person-modal" hidden>
+
+    <div class="person-modal-backdrop"></div>
+
+    <div
+      class="person-modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="person-document-modal-title"
+    >
+
+      <div class="person-modal-header">
+
+        <div>
+          <span class="person-section-kicker">IDENTITY DOCUMENTS</span>
+
+          <h2 id="person-document-modal-title">Thêm giấy tờ</h2>
+
+          <p>
+            Chọn loại giấy tờ và thêm hình ảnh cần lưu trữ.
+          </p>
+        </div>
+
+        <button
+          id="person-document-close-btn"
+          type="button"
+          class="person-modal-close"
+          aria-label="Đóng"
+        >
+          ×
+        </button>
+
+      </div>
+
+      <form id="person-document-form">
+
+        <div class="person-form-group">
+
+          <label for="person-document-type">
+            Loại giấy tờ
+          </label>
+
+          <select id="person-document-type" required>
+            <option value="">-- Chọn loại giấy tờ --</option>
+            <option value="cccd">Căn cước công dân</option>
+            <option value="passport">Hộ chiếu</option>
+            <option value="driver_license">Giấy phép lái xe</option>
+            <option value="birth_certificate">Giấy khai sinh</option>
+            <option value="health_insurance">Bảo hiểm y tế</option>
+            <option value="certificate">Bằng cấp, chứng chỉ</option>
+            <option value="other">Giấy tờ khác</option>
+          </select>
+
+        </div>
+
+        <div class="person-form-group person-document-images-group">
+
+          <label for="person-document-images">
+            Hình ảnh giấy tờ
+          </label>
+
+          <p class="person-document-hint">
+            Có thể chọn nhiều ảnh cùng lúc hoặc bổ sung ảnh
+            trong những lần tiếp theo. Không giới hạn số lượng ảnh.
+          </p>
+
+          <label
+            for="person-document-images"
+            class="person-document-upload-area"
+          >
+            <span class="person-document-upload-icon">＋</span>
+            <strong>Chọn hình ảnh</strong>
+            <span>JPG, PNG hoặc WebP</span>
+          </label>
+
+          <input
+            id="person-document-images"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            multiple
+            hidden
+          >
+
+          <div
+            id="person-document-images-preview"
+            class="person-document-images-preview"
+          ></div>
+
+        </div>
+
+        <div
+          id="person-document-message"
+          class="person-form-message"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></div>
+
+        <div class="person-modal-actions">
+
+          <button
+            id="person-document-cancel-btn"
+            type="button"
+            class="person-secondary-btn"
+          >
+            Hủy
+          </button>
+
+          <button
+            id="person-document-save-btn"
+            type="submit"
+            class="person-primary-btn"
+          >
+            Lưu giấy tờ
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="person-page-footer">
+    <span>SMARTBOOK</span>
+    <span>Thông tin cá nhân của bạn</span>
+  </footer>
+
+</section>

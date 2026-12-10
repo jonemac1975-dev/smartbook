@@ -1,0 +1,11 @@
+{
+  "name": "Smartbook",
+  "short_name": "Smartbook",
+  "description": "Cuốn sổ thông minh cá nhân và gia đình",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F7FB",
+  "theme_color": "#7651B5",
+  "lang": "vi"
+}

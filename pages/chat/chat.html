@@ -1,0 +1,361 @@
+
+<div class="chat-page">
+
+  <!-- TIÊU ĐỀ CHAT -->
+<header class="chat-page-heading">
+  <div class="chat-heading-title-wrap">
+    <h1 class="chat-page-title">CHAT</h1>
+
+    <!-- SỐ THÀNH VIÊN VÀ NÚT MỞ DANH SÁCH MOBILE -->
+    <div class="chat-member-toolbar">
+      <span class="chat-member-count">
+        <span id="chat-member-count">0</span> thành viên
+      </span>
+
+      <button
+        type="button"
+        id="chat-toggle-members"
+        class="chat-toggle-members"
+        aria-label="Hiện danh sách thành viên"
+        aria-expanded="false"
+        title="Hiện danh sách thành viên"
+      >∆</button>
+    </div>
+  </div>
+
+  <div class="chat-heading-actions">
+    <button
+      type="button"
+      id="chat-open-profile"
+      class="chat-icon-button chat-profile-trigger"
+      title="Chỉnh sửa hồ sơ Chat"
+      aria-label="Chỉnh sửa hồ sơ Chat"
+    >
+      <img
+        id="chat-open-profile-avatar"
+        src=""
+        alt="Avatar cá nhân"
+        hidden
+      >
+      <span id="chat-open-profile-placeholder">♙</span>
+    </button>
+  </div>
+
+  </header>
+
+  <!-- KHÔNG GIAN CHAT -->
+  <section class="chat-workspace">
+
+    <!-- CỘT TRÁI: DANH SÁCH THÀNH VIÊN -->
+    <aside class="chat-sidebar">
+      
+      <!-- TÌM KIẾM THÀNH VIÊN -->
+      <div class="chat-search-box">
+        <span>⌕</span>
+        <input
+          type="search"
+          id="chat-member-search"
+          placeholder="Tìm thành viên..."
+          autocomplete="off"
+        >
+      </div>
+
+      <!-- DANH SÁCH THÀNH VIÊN ĐƯỢC JAVASCRIPT ĐỔ VÀO -->
+      <div class="chat-member-list" id="chat-member-list">
+
+        <div class="chat-list-loading" id="chat-member-loading">
+          Đang tải danh sách thành viên...
+        </div>
+
+      </div>
+
+    </aside>
+
+    <!-- CỘT PHẢI: KHUNG CHAT -->
+    <main class="chat-main">
+
+      <!-- THANH TIÊU ĐỀ CUỘC TRÒ CHUYỆN -->
+      <header class="chat-conversation-header">
+<button
+  type="button"
+  id="chat-back-general"
+  class="chat-back-button"
+  hidden
+  aria-label="Quay lại Chat chung"
+  title="Quay lại Chat chung"
+>
+  ←
+</button>
+        <div class="chat-conversation-user">
+          <div
+            class="chat-conversation-avatar"
+            id="chat-current-avatar"
+          >✦</div>
+
+          <div class="chat-conversation-info">
+            <h2 id="chat-current-name">Group</h2>
+            <span id="chat-current-status">
+              Không gian trò chuyện chung
+            </span>
+          </div>
+        </div>
+
+        <!-- CÁC NÚT CHỨC NĂNG -->
+        <div class="chat-conversation-actions">
+          <button
+            type="button"
+            id="chat-call-group"
+            class="chat-icon-button chat-call-action"
+            title="Tạo phòng họp chung"
+            aria-label="Tạo phòng họp chung"
+          >👥</button>
+          <button
+            type="button"
+            id="chat-call-voice"
+            class="chat-icon-button chat-call-action"
+            title="Gọi thoại thành viên này"
+            aria-label="Gọi thoại thành viên này"
+            hidden
+          >☎</button>
+          <button
+            type="button"
+            id="chat-call-video"
+            class="chat-icon-button chat-call-action"
+            title="Gọi video thành viên này"
+            aria-label="Gọi video thành viên này"
+            hidden
+          >▣</button>
+          <button
+            type="button"
+            id="chat-conversation-more"
+            class="chat-icon-button"
+            title="Tùy chọn"
+          >⋯</button>
+
+        </div>
+
+      </header>
+
+      <!-- KHU VỰC TIN NHẮN -->
+      <section
+        class="chat-message-area"
+        id="chat-message-area"
+        aria-live="polite"
+      >
+
+        <div class="chat-welcome-state" id="chat-welcome-state">
+
+          <div class="chat-welcome-icon">✦</div>
+
+          <h2>Chào mừng đến Smartbook Chat</h2>
+
+          <p>
+            Cùng kết nối, trò chuyện và chia sẻ
+            những khoảnh khắc với mọi người.
+          </p>
+
+        </div>
+
+        <!-- TIN NHẮN ĐƯỢC JAVASCRIPT ĐỔ VÀO -->
+        <div
+          class="chat-message-list"
+          id="chat-message-list"
+        ></div>
+
+      </section>
+
+      <!-- KHU VỰC TRẢ LỜI TIN NHẮN -->
+      <div
+        class="chat-reply-preview"
+        id="chat-reply-preview"
+        hidden
+      >
+        <div>
+          <strong id="chat-reply-name">Đang trả lời</strong>
+          <p id="chat-reply-content"></p>
+        </div>
+
+        <button
+          type="button"
+          id="chat-cancel-reply"
+          title="Hủy trả lời"
+        >×</button>
+      </div>
+
+      <!-- KHU VỰC SOẠN TIN NHẮN -->
+      <footer class="chat-composer">
+
+        <div class="chat-composer-tools">
+
+          <button
+            type="button"
+            id="chat-attach-image"
+            class="chat-icon-button"
+            title="Gửi hình ảnh"
+          >▧</button>
+
+          <button
+            type="button"
+            id="chat-attach-video"
+            class="chat-icon-button"
+            title="Gửi video"
+          >▷</button>
+
+          <button
+            type="button"
+            id="chat-attach-file"
+            class="chat-icon-button"
+            title="Gửi tệp"
+          >📎</button>
+
+          <button
+            type="button"
+            id="chat-record-voice"
+            class="chat-icon-button"
+            title="Ghi âm"
+          >♬</button>
+
+        </div>
+
+        <!-- INPUT FILE -->
+        <input
+          type="file"
+          id="chat-image-input"
+          accept="image/*"
+          hidden
+        >
+
+        <input
+          type="file"
+          id="chat-video-input"
+          accept="video/*"
+          hidden
+        >
+
+        <input
+          type="file"
+          id="chat-file-input"
+          hidden
+        >
+
+        <!-- Ô NHẬP NỘI DUNG -->
+<div class="chat-message-input-wrap" id="chat-message-input-wrap">
+          <textarea
+            id="chat-message-input"
+            rows="1"
+            placeholder="Nhập tin nhắn..."
+          ></textarea>
+        </div>
+
+        <!-- NÚT STICKER -->
+<button
+  type="button"
+  id="chat-sticker-toggle"
+  class="chat-sticker-button"
+  title="Chọn Sticker"
+  aria-label="Chọn Sticker"
+  aria-expanded="false"
+>☺</button>
+
+<!-- NÚT GỬI -->
+<button
+  type="button"
+  id="chat-send-message"
+  class="chat-send-button"
+  title="Gửi tin nhắn"
+>➤</button>
+
+      </footer>
+
+      <div
+        class="chat-typing-indicator"
+        id="chat-typing-indicator"
+        hidden
+      ></div>
+
+    </main>
+
+  </section>
+
+
+<!-- FORM HỒ SƠ CHAT -->
+<div
+  class="chat-profile-modal"
+  id="chat-profile-modal"
+  hidden
+>
+  <div class="chat-profile-dialog">
+
+    <div class="chat-profile-heading">
+      <div>
+        <h2>Hồ sơ Chat</h2>
+        <p>Thiết lập ảnh đại diện và nickname.</p>
+      </div>
+
+      <button
+        type="button"
+        id="chat-profile-close"
+        aria-label="Đóng"
+      >×</button>
+    </div>
+
+    <form id="chat-profile-form">
+
+      <div class="chat-profile-avatar-wrap">
+        <div class="chat-profile-avatar-preview">
+          <img
+            id="chat-profile-avatar-preview"
+            alt="Avatar Chat"
+            hidden
+          >
+          <span id="chat-profile-avatar-placeholder">♙</span>
+        </div>
+
+        <label
+          for="chat-profile-avatar-input"
+          class="chat-profile-upload-button"
+        >
+          Chọn ảnh đại diện
+        </label>
+
+        <input
+          type="file"
+          id="chat-profile-avatar-input"
+          accept="image/*"
+          hidden
+        >
+      </div>
+
+      <div class="chat-profile-field">
+        <label for="chat-profile-nickname">Nickname</label>
+        <input
+          type="text"
+          id="chat-profile-nickname"
+          maxlength="40"
+          placeholder="Nhập nickname..."
+          required
+        >
+      </div>
+
+      <div
+        id="chat-profile-status"
+        class="chat-profile-status"
+        role="status"
+        aria-live="polite"
+      ></div>
+
+      <div class="chat-profile-actions">
+        <button
+          type="button"
+          id="chat-profile-cancel"
+        >Hủy</button>
+
+        <button
+          type="submit"
+          id="chat-profile-save"
+        >Lưu hồ sơ</button>
+      </div>
+
+    </form>
+  </div>
+</div>

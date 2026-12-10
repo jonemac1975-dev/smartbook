@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <!-- =========================================================
+       SMARTBOOK - KHUNG GIAO DIỆN TỔNG THỂ
+       ========================================================= -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#7651B5">
+  <meta name="description" content="Smartbook - Cuốn sổ thông minh cá nhân và gia đình">
+  <title>Smartbook</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./css/index.css">
+</head>
+<body>
+  <!-- =========================================================
+       1. MÀN HÌNH BÌA VÀ ĐĂNG NHẬP
+       ========================================================= -->
+  <section id="cover-screen" class="cover-screen">
+    <div class="cover-card">
+      <div class="cover-mark" aria-hidden="true">SB</div>
+      <p class="eyebrow">YOUR PERSONAL & FAMILY BOOK</p>
+      <h1>Smart<span>book</span></h1>
+      <p class="cover-description">Một cuốn sách nhỏ, lưu giữ những điều quan trọng.</p>
+      <div class="cover-actions">
+        <button class="btn btn-primary" id="open-login-btn" type="button">Đăng nhập</button>
+        <button class="btn btn-outline" id="open-register-btn" type="button">Đăng ký</button>
+      </div>
+    </div>
+    <div class="cover-footer">SMARTBOOK · PERSONAL SPACE</div>
+  </section>
+
+  <!-- =========================================================
+       2. ỨNG DỤNG SAU ĐĂNG NHẬP
+       ========================================================= -->
+  <div id="app-shell" class="app-shell is-hidden">
+    <header class="topbar">
+      <button class="brand-button" id="brand-home-btn" type="button" aria-label="Về trang chủ">
+        <span class="brand-icon">SB</span>
+        <span class="brand-name">MY SMART BOOK</span>
+      </button>
+      <div class="topbar-user">
+  <span id="header-user-name">Xin chào</span>
+
+  <div class="avatar avatar-small" id="header-avatar">SB</div>
+
+  <!-- Mở Trung tâm bảo mật Smartbook -->
+  <button
+    id="open-security-center-btn"
+    class="security-center-btn"
+    type="button"
+    title="Trung tâm bảo mật"
+    aria-label="Trung tâm bảo mật"
+  >
+    <span>♙</span>
+    <span>Bảo mật</span>
+  </button>
+
+  <button
+    id="logout-btn"
+    class="logout-btn"
+    type="button"
+    title="Logout"
+  >
+    <span>↪</span>
+    <span>Logout</span>
+  </button>
+</div>
+    </header>
+    <div class="workspace">
+      <!-- Menu PC: không sử dụng hiệu ứng lật sách -->
+      <aside class="desktop-sidebar" aria-label="Điều hướng chính">
+       <nav id="desktop-nav" class="desktop-nav"></nav>
+      </aside>
+
+      <!-- Nội dung dùng chung cho PC và Mobile -->
+      <main class="main-area">
+        <div class="mobile-book-heading">
+          <span class="book-kicker">MY PERSONAL BOOK</span>
+          <span id="mobile-page-count">01 / 10</span>
+        </div>
+
+        <!-- Mobile: vùng trang đơn có thao tác vuốt. PC: vùng nội dung dashboard -->
+        <section id="page-stage" class="page-stage" aria-live="polite">
+          <article id="active-page" class="content-page"></article>
+        </section>
+
+        <!-- Điều khiển trang chỉ hiển thị trên Mobile -->
+        <div class="mobile-page-controls">
+          <button id="previous-page-btn" class="page-arrow" type="button" aria-label="Trang trước">‹</button>
+          <span id="page-title-indicator">Home</span>
+          <button id="next-page-btn" class="page-arrow" type="button" aria-label="Trang tiếp theo">›</button>
+        </div>
+      </main>
+    </div>
+
+    <!-- Menu Mobile: có thể cuộn ngang để xem đủ các mục -->
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Menu Smartbook"></nav>
+  </div>
+
+  <!-- =========================================================
+       3. MODAL ĐĂNG NHẬP / ĐĂNG KÝ
+       ========================================================= -->
+  <div id="auth-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card auth-card">
+      <button class="modal-close" id="close-auth-modal-btn" type="button" aria-label="Đóng">×</button>
+      <p class="eyebrow">WELCOME TO SMARTBOOK</p>
+      <h2 id="auth-modal-title">Đăng nhập</h2>
+      <form id="auth-form">
+        <label for="auth-email">Gmail</label>
+        <input id="auth-email" name="email" type="email" autocomplete="email" placeholder="name@gmail.com" required>
+        <label for="auth-password">Mật khẩu</label>
+        <input id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required>
+        <div id="confirm-password-wrap" class="is-hidden">
+          <label for="auth-confirm-password">Nhập lại mật khẩu</label>
+          <input id="auth-confirm-password" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu">
+        </div>
+        <button class="btn btn-primary btn-full" id="auth-submit-btn" type="submit">Đăng nhập</button>
+      </form>
+      <p class="auth-switch" id="auth-switch-text">Chưa có tài khoản? <button id="switch-auth-mode-btn" type="button">Đăng ký</button></p>
+      <p class="auth-note">Đăng nhập và đăng ký sẽ được kết nối Firebase Authentication ở bước cấu hình tài khoản.</p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       4. MODAL DÙNG CHUNG VÀ TOAST DÙNG CHUNG
+       ========================================================= -->
+  <div id="global-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" id="close-global-modal-btn" type="button" aria-label="Đóng">×</button>
+      <div id="global-modal-content"></div>
+    </div>
+  </div>
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./scripts/argon2.umd.min.js"></script>
+  <script type="module" src="./js/index.js"></script>
+</body>
+</html>

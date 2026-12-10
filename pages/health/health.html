@@ -1,0 +1,315 @@
+
+<section class="health-page">
+  <header class="health-page-header">
+    <div>
+      <span class="health-eyebrow">SMARTBOOK / HEALTH</span>
+      <h1>Hồ sơ sức khỏe</h1>
+      <p>Theo dõi huyết áp, bệnh tật và lịch sử khám chữa bệnh.</p>
+    </div>
+  </header>
+
+  <!-- HỒ SƠ SỨC KHỎE -->
+  <section class="health-section">
+    <div class="health-section-heading">
+      <div>
+        <span class="health-kicker">PERSONAL HEALTH PROFILE</span>
+        <h2>Hồ sơ sức khỏe</h2>
+        <p>Thông tin được lấy từ hồ sơ cá nhân.</p>
+      </div>
+      <span class="health-readonly-label">
+        <span></span> Chỉ đọc
+      </span>
+    </div>
+
+    <div class="health-profile-card">
+      <div class="health-profile-main">
+        <div class="health-avatar" id="health-avatar">
+          <span>👤</span>
+        </div>
+        <div class="health-profile-name">
+          <span>HỌ VÀ TÊN</span>
+          <h3 id="health-fullname">Chưa cập nhật</h3>
+          <p>Hồ sơ cá nhân Smartbook</p>
+        </div>
+      </div>
+
+      <div class="health-profile-details">
+        <div class="health-detail">
+          <span>Giới tính</span>
+          <strong id="health-gender">Chưa cập nhật</strong>
+        </div>
+        <div class="health-detail">
+          <span>Số CCCD</span>
+          <strong id="health-cccd">Chưa cập nhật</strong>
+        </div>
+        <div class="health-detail health-blood">
+          <span>Nhóm máu</span>
+          <strong id="health-blood-group">Chưa cập nhật</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. HUYẾT ÁP -->
+  <section class="health-section">
+    <div class="health-section-heading">
+      <div>
+        <span class="health-kicker">BLOOD PRESSURE</span>
+        <h2>1. Huyết áp hàng ngày</h2>
+        <p>Ghi nhận chỉ số huyết áp và nhịp tim theo ngày.</p>
+      </div>
+      <button class="health-primary-btn" id="health-add-bp" type="button">
+        ＋ Thêm
+      </button>
+    </div>
+
+    <!-- FORM HUYẾT ÁP -->
+    <form id="health-bp-form" class="health-inline-form" hidden>
+      <div class="health-inline-form-header">
+        <div>
+          <span class="health-kicker">DAILY MONITORING</span>
+          <h3>Cập nhật huyết áp hàng ngày</h3>
+        </div>
+      </div>
+
+      <div class="health-inline-form-body">
+        <div class="health-form-group">
+          <label for="health-bp-date">Ngày đo <b>*</b></label>
+          <input type="date" id="health-bp-date" required>
+        </div>
+
+        <div class="health-form-row">
+          <div class="health-form-group">
+            <label for="health-systolic">Tâm thu (mmHg) <b>*</b></label>
+            <input type="number" id="health-systolic"
+              min="1" max="300" placeholder="Ví dụ: 120" required>
+          </div>
+
+          <div class="health-form-group">
+            <label for="health-diastolic">Tâm trương (mmHg) <b>*</b></label>
+            <input type="number" id="health-diastolic"
+              min="1" max="200" placeholder="Ví dụ: 80" required>
+          </div>
+        </div>
+
+        <div class="health-form-group">
+          <label for="health-pulse">Nhịp tim (lần/phút) <b>*</b></label>
+          <input type="number" id="health-pulse"
+            min="1" max="250" placeholder="Ví dụ: 75" required>
+        </div>
+      </div>
+
+<div class="health-form-field">
+  <label for="health-glucose">Đường huyết (mmol/L)</label>
+  <input
+    type="number"
+    id="health-glucose"
+    min="0.1"
+    max="50"
+    step="0.1"
+    placeholder="Ví dụ: 5.6"
+  >
+  <small>Không bắt buộc nếu hôm nay chưa đo đường huyết.</small>
+</div>
+
+      <footer class="health-inline-form-footer">
+        <button type="button" class="health-cancel-btn"
+          data-health-form-cancel="bp">Hủy</button>
+        <button type="submit" class="health-primary-btn">Lưu chỉ số</button>
+      </footer>
+    </form>
+
+    <div class="health-card">
+      <div class="health-chart-heading">
+        <div>
+          <h3>Biểu đồ huyết áp</h3>
+          <p>Theo dõi biến động các chỉ số sức khỏe.</p>
+        </div>
+        <div class="health-chart-week-controls">
+  	<span>Theo dõi từng tuần</span>
+	</div>
+      </div>
+
+      <div class="health-chart-legend">
+        <span><i class="legend-systolic"></i> Tâm thu</span>
+        <span><i class="legend-diastolic"></i> Tâm trương</span>
+        <span><i class="legend-pulse"></i> Nhịp tim</span>
+      </div>
+
+      <div class="health-chart-area" id="health-bp-chart">
+        <div class="health-empty-chart">
+          <div class="health-chart-icon">⌁</div>
+          <strong>Chưa có dữ liệu huyết áp</strong>
+          <p>Thêm chỉ số hàng ngày để bắt đầu theo dõi biểu đồ.</p>
+        </div>
+      </div>
+
+      <div class="health-bp-history">
+  <div class="health-subheading health-history-heading">
+    <button
+      type="button"
+      id="health-bp-history-toggle"
+      class="health-history-toggle"
+      aria-expanded="false"
+      aria-controls="health-bp-list"
+    >
+      <span>Lịch sử ghi nhận</span>
+      <span class="health-history-plus" id="health-bp-history-icon">+</span>
+    </button>
+
+    <span id="health-bp-count">0 lần đo</span>
+  </div>
+
+  <div
+    id="health-bp-list"
+    class="health-record-list"
+    hidden
+  >
+    <div class="health-empty-list">Chưa có lần đo nào.</div>
+  </div>
+</div>
+    </div>
+  </section>
+
+  <!-- 2. LỊCH SỬ BỆNH TẬT -->
+  <section class="health-section">
+    <div class="health-section-heading">
+      <div>
+        <span class="health-kicker">MEDICAL HISTORY</span>
+        <h2>2. Lịch sử bệnh tật</h2>
+        <p>Lưu lại những bệnh đã mắc và hồ sơ liên quan.</p>
+      </div>
+      <button class="health-primary-btn" id="health-add-disease" type="button">
+        ＋ Thêm
+      </button>
+    </div>
+
+    <!-- FORM BỆNH TẬT -->
+    <form id="health-disease-form" class="health-inline-form" hidden>
+      <div class="health-inline-form-header">
+        <div>
+          <span class="health-kicker">MEDICAL HISTORY</span>
+          <h3>Cập nhật lịch sử bệnh tật</h3>
+        </div>
+      </div>
+
+      <div class="health-inline-form-body">
+        <div class="health-form-group">
+          <label for="health-disease-date">Ngày <b>*</b></label>
+          <input type="date" id="health-disease-date" required>
+        </div>
+
+        <div class="health-form-group">
+          <label for="health-disease-name">Tên bệnh <b>*</b></label>
+          <input type="text" id="health-disease-name"
+            placeholder="Nhập tên bệnh..." required>
+        </div>
+
+        <div class="health-form-group">
+          <label for="health-disease-notes">Hồ sơ</label>
+          <textarea id="health-disease-notes" rows="4"
+            placeholder="Thông tin chi tiết, quá trình điều trị..."></textarea>
+        </div>
+
+        <div class="health-form-group">
+          <label>Hình ảnh hồ sơ</label>
+          <div class="health-upload-area">
+            <input type="file" id="health-disease-images"
+              accept="image/*" multiple>
+            <label for="health-disease-images" class="health-upload-btn">
+              <span>＋</span> Chọn hình ảnh
+            </label>
+            <p>Có thể chọn nhiều ảnh cùng lúc.</p>
+            <div class="health-image-preview" id="health-disease-preview"></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="health-inline-form-footer">
+  <button type="button" class="health-cancel-btn"
+    data-health-form-cancel="disease">Hủy</button>
+  <button type="submit" class="health-primary-btn"
+    data-health-save="disease">Lưu hồ sơ</button>
+</footer>
+    </form>
+
+    <div class="health-card">
+      <div id="health-disease-list" class="health-record-list">
+        <div class="health-empty-list">
+          Chưa có thông tin bệnh tật.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. LỊCH SỬ KHÁM CHỮA BỆNH -->
+  <section class="health-section">
+    <div class="health-section-heading">
+      <div>
+        <span class="health-kicker">MEDICAL VISITS</span>
+        <h2>3. Lịch sử khám chữa bệnh</h2>
+        <p>Lưu thông tin các lần khám, điều trị và hồ sơ y tế.</p>
+      </div>
+      <button class="health-primary-btn" id="health-add-visit" type="button">
+        ＋ Thêm
+      </button>
+    </div>
+
+    <!-- FORM KHÁM CHỮA BỆNH -->
+    <form id="health-visit-form" class="health-inline-form" hidden>
+      <div class="health-inline-form-header">
+        <div>
+          <span class="health-kicker">MEDICAL VISITS</span>
+          <h3>Cập nhật lịch sử khám chữa bệnh</h3>
+        </div>
+      </div>
+
+      <div class="health-inline-form-body">
+        <div class="health-form-group">
+          <label for="health-visit-date">Ngày <b>*</b></label>
+          <input type="date" id="health-visit-date" required>
+        </div>
+
+        <div class="health-form-group">
+          <label for="health-visit-name">Tên bệnh / Nội dung khám <b>*</b></label>
+          <input type="text" id="health-visit-name"
+            placeholder="Nhập tên bệnh hoặc nội dung khám..." required>
+        </div>
+
+        <div class="health-form-group">
+          <label for="health-visit-notes">Hồ sơ</label>
+          <textarea id="health-visit-notes" rows="4"
+            placeholder="Tên cơ sở y tế, kết quả khám, hướng điều trị..."></textarea>
+        </div>
+
+        <div class="health-form-group">
+          <label>Hình ảnh hồ sơ</label>
+          <div class="health-upload-area">
+            <input type="file" id="health-visit-images"
+              accept="image/*" multiple>
+            <label for="health-visit-images" class="health-upload-btn">
+              <span>＋</span> Chọn hình ảnh
+            </label>
+            <p>Có thể chọn nhiều ảnh cùng lúc.</p>
+            <div class="health-image-preview" id="health-visit-preview"></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="health-inline-form-footer">
+  <button type="button" class="health-cancel-btn"
+    data-health-form-cancel="visit">Hủy</button>
+  <button type="submit" class="health-primary-btn"
+    data-health-save="visit">Lưu hồ sơ</button>
+</footer>
+    </form>
+
+    <div class="health-card">
+      <div id="health-visit-list" class="health-record-list">
+        <div class="health-empty-list">
+          Chưa có lịch sử khám chữa bệnh.
+        </div>
+      </div>
+    </div>
+  </section>
+</section>

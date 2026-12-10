@@ -1,0 +1,117 @@
+
+<section class="member-management">
+
+  <!-- Tiêu đề -->
+  <div class="member-page-heading">
+    <div>
+      <h2>Quản lý thành viên</h2>
+      <p>Quản lý hồ sơ, trạng thái và quyền tham gia hệ thống Smartbook.</p>
+    </div>
+
+    <button type="button" id="member-refresh-btn" class="member-btn member-btn-primary">
+      ↻ Làm mới
+    </button>
+  </div>
+
+  <!-- Thống kê -->
+  <div class="member-stat-grid">
+    <div class="member-stat-card">
+      <span class="member-stat-label">Tổng tài khoản</span>
+      <strong id="member-stat-total">0</strong>
+    </div>
+
+    <div class="member-stat-card pending">
+      <span class="member-stat-label">Chờ duyệt</span>
+      <strong id="member-stat-pending">0</strong>
+    </div>
+
+    <div class="member-stat-card approved">
+      <span class="member-stat-label">Đã duyệt</span>
+      <strong id="member-stat-approved">0</strong>
+    </div>
+
+    <div class="member-stat-card locked">
+      <span class="member-stat-label">Đang khóa</span>
+      <strong id="member-stat-locked">0</strong>
+    </div>
+  </div>
+
+  <!-- Thông báo -->
+  <div id="member-message" class="member-message" hidden></div>
+
+  <!-- Tìm kiếm và lọc -->
+  <div class="member-toolbar">
+    <div class="member-search">
+      <input
+        type="search"
+        id="member-search-input"
+        placeholder="Tìm theo tên, email hoặc UID..."
+        autocomplete="off"
+      >
+    </div>
+
+    <select id="member-status-filter">
+      <option value="all">Tất cả tài khoản</option>
+      <option value="pending">Chờ duyệt</option>
+      <option value="approved">Đã duyệt</option>
+      <option value="rejected">Bị từ chối</option>
+      <option value="locked">Đang khóa</option>
+      <option value="deleted">Đã xóa</option>
+    </select>
+  </div>
+
+  <!-- Danh sách -->
+  <div class="member-table-wrapper">
+    <table class="member-table">
+      <thead>
+        <tr>
+          <th>Thành viên</th>
+          <th>Email</th>
+          <th>Ngày đăng ký</th>
+          <th>Trạng thái</th>
+          <th>Thao tác</th>
+        </tr>
+      </thead>
+
+      <tbody id="member-table-body">
+        <tr>
+          <td colspan="5" class="member-empty">
+            Đang chuẩn bị danh sách thành viên...
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Phân trang -->
+  <div class="member-pagination">
+    <span id="member-pagination-info">Chưa có dữ liệu</span>
+
+    <div>
+      <button type="button" id="member-prev-page" class="member-btn" disabled>
+        ← Trước
+      </button>
+
+      <button type="button" id="member-next-page" class="member-btn" disabled>
+        Sau →
+      </button>
+    </div>
+  </div>
+
+  <!-- Khu vực hộp thoại chi tiết/xác nhận -->
+  <div id="member-modal" class="member-modal" hidden>
+    <div class="member-modal-backdrop" data-member-modal-close></div>
+
+    <div class="member-modal-content">
+      <div class="member-modal-header">
+        <h3 id="member-modal-title">Thông tin thành viên</h3>
+        <button type="button" id="member-modal-close" aria-label="Đóng">×</button>
+      </div>
+
+      <div id="member-modal-body"></div>
+
+      <div class="member-modal-footer" id="member-modal-footer"></div>
+    </div>
+  </div>
+
+</section>

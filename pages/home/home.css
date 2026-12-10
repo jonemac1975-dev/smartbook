@@ -1,0 +1,463 @@
+/* =====================================================
+   HOME PAGE – SMARTBOOK DASHBOARD
+===================================================== */
+
+.home-page {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* HERO – KHU VỰC CHÀO MỪNG */
+
+.home-hero {
+  position: relative;
+  min-height: 255px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 36px 42px;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(255,255,255,.22), transparent 28%),
+    linear-gradient(120deg, #fff0df 0%, #f3eaff 55%, #e9f5ff 100%);
+  border: 1px solid rgba(118, 81, 181, .09);
+}
+
+.home-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+}
+
+.home-hero .page-overline {
+  margin: 0 0 13px;
+  color: #7651b5;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.home-title {
+  margin: 0;
+  color: #302b40;
+  font-size: clamp(29px, 4vw, 43px);
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -.8px;
+}
+
+.home-description {
+  max-width: 590px;
+  margin: 15px 0 22px;
+  color: #686477;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.home-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  background: #7651b5;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 7px 17px rgba(118, 81, 181, .2);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.home-primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(118, 81, 181, .28);
+}
+
+.home-primary-btn span {
+  font-size: 19px;
+}
+
+.home-hero-decoration {
+  position: absolute;
+  right: 55px;
+  top: 50%;
+  width: 155px;
+  height: 155px;
+  display: grid;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 1px solid rgba(118, 81, 181, .15);
+  border-radius: 50%;
+  background: rgba(255,255,255,.28);
+}
+
+.home-hero-decoration::before,
+.home-hero-decoration::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(118, 81, 181, .13);
+  border-radius: 50%;
+}
+
+.home-hero-decoration::before {
+  inset: 15px;
+}
+
+.home-hero-decoration::after {
+  inset: -15px;
+}
+
+.home-hero-icon {
+  color: #f28c28;
+  font-size: 76px;
+  text-shadow: 0 8px 22px rgba(242, 140, 40, .2);
+}
+
+/* TIÊU ĐỀ CÁC KHU VỰC */
+
+.home-section {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.home-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.home-section-overline {
+  margin: 0 0 5px;
+  color: #9a92a9;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.home-section-heading h2 {
+  margin: 0;
+  color: #302b40;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.home-section-note {
+  color: #9993a5;
+  font-size: 12px;
+}
+
+/* THẺ TRUY CẬP NHANH */
+
+.home-shortcut-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.home-shortcut-card {
+  position: relative;
+  min-width: 0;
+  min-height: 178px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px;
+  overflow: hidden;
+  text-align: left;
+  border: 1px solid #eeebf3;
+  border-radius: 18px;
+  background: #fff;
+  cursor: pointer;
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+
+.home-shortcut-card:hover {
+  transform: translateY(-4px);
+  border-color: #d9c9ef;
+  box-shadow: 0 12px 28px rgba(55, 40, 85, .09);
+}
+
+.home-shortcut-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 15px;
+  border-radius: 13px;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.home-shortcut-icon.orange {
+  color: #e77b18;
+  background: #fff0df;
+}
+
+.home-shortcut-icon.purple {
+  color: #7651b5;
+  background: #f1eaff;
+}
+
+.home-shortcut-icon.blue {
+  color: #3196c8;
+  background: #e7f5fc;
+}
+
+.home-shortcut-icon.pink {
+  color: #d45d8a;
+  background: #ffedf3;
+}
+
+.home-shortcut-name {
+  color: #353044;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.home-shortcut-desc {
+  margin-top: 7px;
+  padding-right: 10px;
+  color: #8a8497;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.home-shortcut-arrow {
+  position: absolute;
+  right: 17px;
+  bottom: 17px;
+  color: #a69bb8;
+  font-size: 18px;
+  transition: transform .2s ease;
+}
+
+.home-shortcut-card:hover .home-shortcut-arrow {
+  transform: translateX(4px);
+}
+
+/* DANH SÁCH MODULE KHÁC */
+
+.home-secondary-section {
+  padding-bottom: 8px;
+}
+
+.home-module-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.home-module-list button {
+  min-width: 0;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 16px;
+  border: 1px solid #eeebf3;
+  border-radius: 14px;
+  background: #fff;
+  color: #484257;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.home-module-list button:hover {
+  background: #faf7ff;
+  border-color: #d9c9ef;
+}
+
+.home-module-list button span:first-child {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #f2edfa;
+  color: #7651b5;
+  font-size: 18px;
+}
+
+.home-module-list button span:nth-child(2) {
+  flex: 1;
+}
+
+.home-module-list button span:last-child {
+  color: #aaa1b7;
+  font-size: 17px;
+}
+
+/* RESPONSIVE – TABLET */
+
+@media (max-width: 1000px) {
+  .home-shortcut-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-hero-decoration {
+    right: 35px;
+    width: 125px;
+    height: 125px;
+  }
+
+  .home-hero-icon {
+    font-size: 60px;
+  }
+}
+
+/* RESPONSIVE – MOBILE */
+
+@media (max-width: 760px) {
+  .home-page {
+    gap: 25px;
+  }
+
+  .home-hero {
+    min-height: 0;
+    padding: 25px 21px;
+    border-radius: 19px;
+  }
+
+  .home-hero-content {
+    max-width: 100%;
+  }
+
+  .home-hero .page-overline {
+    font-size: 9px;
+    letter-spacing: 1.4px;
+  }
+
+  .home-title {
+    max-width: 270px;
+    font-size: 29px;
+  }
+
+  .home-description {
+    max-width: 100%;
+    margin: 12px 0 18px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .home-primary-btn {
+    min-height: 41px;
+    padding: 0 15px;
+    font-size: 12px;
+  }
+
+  .home-hero-decoration {
+    top: 17px;
+    right: -47px;
+    width: 110px;
+    height: 110px;
+    transform: none;
+    opacity: .55;
+  }
+
+  .home-hero-decoration::after {
+    inset: -10px;
+  }
+
+  .home-hero-icon {
+    font-size: 49px;
+  }
+
+  .home-section {
+    gap: 13px;
+  }
+
+  .home-section-heading h2 {
+    font-size: 18px;
+  }
+
+  .home-section-note {
+    font-size: 10px;
+  }
+
+  .home-shortcut-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .home-shortcut-card {
+    min-height: 155px;
+    padding: 15px;
+    border-radius: 15px;
+  }
+
+  .home-shortcut-icon {
+    width: 38px;
+    height: 38px;
+    margin-bottom: 12px;
+    border-radius: 11px;
+    font-size: 21px;
+  }
+
+  .home-shortcut-name {
+    font-size: 14px;
+  }
+
+  .home-shortcut-desc {
+    font-size: 11px;
+  }
+
+  .home-shortcut-arrow {
+    right: 13px;
+    bottom: 12px;
+  }
+
+  .home-module-list {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .home-module-list button {
+    min-height: 54px;
+    padding: 10px 13px;
+  }
+}
+
+/* MÀN HÌNH RẤT NHỎ */
+
+@media (max-width: 360px) {
+  .home-hero {
+    padding: 22px 17px;
+  }
+
+  .home-title {
+    font-size: 25px;
+  }
+
+  .home-shortcut-card {
+    padding: 12px;
+  }
+
+  .home-shortcut-desc {
+    font-size: 10px;
+  }
+}
+
+/* TÔN TRỌNG CÀI ĐẶT GIẢM CHUYỂN ĐỘNG */
+
+@media (prefers-reduced-motion: reduce) {
+  .home-shortcut-card,
+  .home-primary-btn,
+  .home-shortcut-arrow {
+    transition: none;
+  }
+}

@@ -1,0 +1,236 @@
+<section class="work-page">
+  <header class="work-header">
+    <div>
+      <h1>Quản lý công việc</h1>
+      <p>Theo dõi công việc và lưu lại tiến trình thực hiện theo từng ngày.</p>
+    </div>
+    <button type="button" class="work-primary-btn" id="work-create-btn">
+      <span>＋</span> Thêm công việc
+    </button>
+  </header>
+
+  <section class="work-overview">
+    <article class="work-stat-card">
+      <span class="work-stat-icon orange">▤</span>
+      <div><small>Tổng công việc</small><strong id="work-total-count">0</strong></div>
+    </article>
+    <article class="work-stat-card">
+      <span class="work-stat-icon blue">◷</span>
+      <div><small>Đang thực hiện</small><strong id="work-progress-count">0</strong></div>
+    </article>
+    <article class="work-stat-card">
+      <span class="work-stat-icon green">✓</span>
+      <div><small>Đã hoàn thành</small><strong id="work-completed-count">0</strong></div>
+    </article>
+    <article class="work-stat-card">
+      <span class="work-stat-icon purple">▦</span>
+      <div><small>Danh mục</small><strong id="work-topic-count">0</strong></div>
+    </article>
+  </section>
+
+  <section class="work-toolbar">
+    <label class="work-search">
+      <span>⌕</span>
+      <input id="work-search-input" type="search" placeholder="Tìm kiếm công việc...">
+    </label>
+    <select id="work-status-filter" aria-label="Lọc trạng thái">
+      <option value="all">Tất cả trạng thái</option>
+      <option value="pending">Chưa thực hiện</option>
+      <option value="progress">Đang thực hiện</option>
+      <option value="completed">Đã hoàn thành</option>
+    </select>
+    <select id="work-sort-filter" aria-label="Sắp xếp">
+      <option value="newest">Mới cập nhật</option>
+      <option value="oldest">Cũ nhất</option>
+      <option value="name">Tên công việc</option>
+    </select>
+  </section>
+
+  <div class="work-layout">
+    <aside class="work-sidebar">
+      <div class="work-sidebar-heading">
+        <div>
+          <h2>Danh mục công việc</h2>
+        </div>
+        <button type="button" class="work-icon-btn" id="work-toggle-topics" title="Ẩn/hiện danh mục">⌃</button>
+      </div>
+
+      <button type="button" class="work-add-topic-btn" id="work-add-topic-btn">
+        <span>＋</span> Danh mục công việc
+      </button>
+      <div class="work-topic-list" id="work-topic-list">
+        <button type="button" class="work-topic-item active" data-topic="all">
+          <span class="work-topic-symbol">▦</span>
+          <span>Tất cả công việc</span>
+          <b id="work-topic-all-count">0</b>
+        </button>
+      </div>
+    </aside>
+
+    <main class="work-main">
+      <div class="work-main-heading">
+        <div>
+          <h2>Danh sách công việc</h2>
+          <p id="work-result-count">0 công việc</p>
+        </div>
+        <button type="button" class="work-secondary-btn" id="work-main-add-btn">
+          ＋ Thêm
+        </button>
+      </div>
+
+      <div class="work-list" id="work-timeline">
+        <div class="work-empty-state" id="work-empty-state">
+          <div class="work-empty-icon">▤</div>
+          <h3>Chưa có công việc nào</h3>
+          <p>Bắt đầu bằng cách tạo một công việc mới hoặc thêm danh mục.</p>
+          <button type="button" class="work-primary-btn" id="work-empty-create-btn">
+            ＋ Tạo công việc đầu tiên
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- MODAL THÊM / SỬA CÔNG VIỆC -->
+<div class="work-modal" id="work-modal" aria-hidden="true">
+  <div class="work-modal-backdrop" data-work-close></div>
+
+  <section class="work-modal-dialog" role="dialog" aria-modal="true"
+           aria-labelledby="work-modal-title">
+    <header class="work-modal-header">
+      <div>
+        <span class="work-section-kicker">WORK MANAGEMENT</span>
+        <h2 id="work-modal-title">THÊM CÔNG VIỆC MỚI</h2>
+      </div>
+      <button type="button" class="work-modal-close" data-work-close aria-label="Đóng">×</button>
+    </header>
+
+    <form id="work-task-form">
+      <div class="work-modal-body">
+        <div class="work-form-group">
+          <label for="work-task-title">Tên công việc <span>*</span></label>
+          <input id="work-task-title" type="text" placeholder="Nhập tên công việc..." required>
+        </div>
+
+        <div class="work-form-row">
+          <div class="work-form-group">
+            <label for="work-task-topic">Danh mục</label>
+            <select id="work-task-topic">
+              <option value="">Chọn danh mục</option>
+            </select>
+          </div>
+          <div class="work-form-group">
+            <label for="work-task-status">Trạng thái</label>
+            <select id="work-task-status">
+              <option value="pending">Chưa thực hiện</option>
+              <option value="progress">Đang thực hiện</option>
+              <option value="completed">Đã hoàn thành</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="work-progress-heading">
+          <div>
+            <span class="work-section-kicker">DAILY JOURNAL</span>
+            <h3>Tiến trình theo ngày</h3>
+            <p>Ghi lại nội dung và tài liệu trong từng ngày làm việc.</p>
+          </div>
+          <button type="button" class="work-secondary-btn" id="work-add-day-btn">
+            ＋ Thêm ngày
+          </button>
+        </div>
+
+        <div id="work-day-list" class="work-day-list"></div>
+      </div>
+
+      
+<footer class="work-modal-footer">
+  <button type="button" class="work-cancel-btn" data-work-close>
+    Hủy
+  </button>
+
+  <span
+    id="work-operation-status"
+    role="status"
+    aria-live="polite"
+    style="display:none;"
+  ></span>
+
+  <button type="submit" class="work-primary-btn" id="work-modal-save">
+    Lưu công việc
+  </button>
+</footer>
+
+    </form>
+  </section>
+</div>
+
+<!-- MẪU MỘT NGÀY TIẾN TRÌNH -->
+<template id="work-day-template">
+  <article class="work-day-editor">
+    <div class="work-day-editor-heading">
+      <div class="work-day-number"><span>▣</span> Ngày thực hiện</div>
+      <button type="button" class="work-remove-day-btn" data-remove-day>× Xóa ngày</button>
+    </div>
+
+    <div class="work-form-group work-date-group">
+      <label>Ngày</label>
+      <input type="date" data-day-date>
+    </div>
+
+    <div class="work-form-group">
+      <label>Nội dung công việc</label>
+      <div class="work-editor-toolbar">
+        <button type="button" data-command="bold" title="In đậm"><b>B</b></button>
+        <button type="button" data-command="italic" title="In nghiêng"><i>I</i></button>
+        <button type="button" data-command="underline" title="Gạch chân"><u>U</u></button>
+        <span></span>
+        <button type="button" data-command="insertUnorderedList" title="Danh sách">☷</button>
+        <button type="button" data-command="insertOrderedList" title="Danh sách đánh số">1.</button>
+        <button type="button" data-command="formatBlock" data-value="h3" title="Tiêu đề">H</button>
+        <button type="button" data-command="removeFormat" title="Xóa định dạng">Tx</button>
+      </div>
+      <div class="work-rich-editor" contenteditable="true"
+           data-day-content data-placeholder="Nhập nội dung công việc trong ngày..."></div>
+    </div>
+
+    <div class="work-attachment-section">
+      <div class="work-attachment-heading">
+        <strong>Hình ảnh</strong>
+        <label class="work-upload-btn">＋ Thêm ảnh
+          <input type="file" accept="image/*" multiple data-day-images hidden>
+        </label>
+      </div>
+      <div class="work-attachment-preview" data-image-preview></div>
+    </div>
+
+    <div class="work-attachment-section">
+      <div class="work-attachment-heading">
+        <strong>Video / Clip</strong>
+        <label class="work-upload-btn">＋ Thêm video
+          <input type="file" accept="video/*" multiple data-day-videos hidden>
+        </label>
+      </div>
+      <div class="work-attachment-preview" data-video-preview></div>
+    </div>
+
+    <div class="work-attachment-section">
+      <div class="work-attachment-heading">
+        <strong>Tệp đính kèm</strong>
+        <label class="work-upload-btn">＋ Thêm tệp
+          <input type="file" multiple data-day-files hidden>
+        </label>
+      </div>
+      <div class="work-file-preview" data-file-preview></div>
+    </div>
+
+    <div class="work-attachment-section">
+      <div class="work-attachment-heading">
+        <strong>Liên kết</strong>
+        <button type="button" class="work-upload-btn" data-add-link>＋ Thêm liên kết</button>
+      </div>
+      <div class="work-link-list" data-link-list></div>
+    </div>
+  </article>
+</template>

@@ -1,0 +1,1265 @@
+.person-page {
+  --person-orange: #f28c28;
+  --person-purple: #7651b5;
+  --person-blue: #3196c8;
+  --person-bg: #f7f7fb;
+  --person-text: #29283a;
+  --person-muted: #858497;
+  --person-border: #ecebf2;
+
+  width: 100%;
+  min-height: 100%;
+  padding: 26px;
+  color: var(--person-text);
+  background: var(--person-bg);
+  box-sizing: border-box;
+}
+
+.person-page *,
+.person-page *::before,
+.person-page *::after {
+  box-sizing: border-box;
+}
+
+.person-page-header {
+  margin-bottom: 28px;
+}
+
+.person-eyebrow,
+.person-section-kicker {
+  display: block;
+  color: var(--person-purple);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.person-page-header h1 {
+  margin: 8px 0 6px;
+  font-size: clamp(25px, 3vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.person-page-header p,
+.person-section-header p {
+  margin: 0;
+  color: var(--person-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.person-section {
+  margin-bottom: 24px;
+}
+
+.person-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 13px;
+}
+
+.person-section-header h2 {
+  margin: 5px 0 4px;
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.person-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 39px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 9px;
+  color: #fff;
+  background: var(--person-orange);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.person-primary-btn span {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.person-profile-card,
+.person-documents-card {
+  overflow: hidden;
+  border: 1px solid var(--person-border);
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 4px 18px rgba(36, 32, 65, 0.035);
+}
+
+.person-profile-top {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 23px 25px;
+  border-bottom: 1px solid var(--person-border);
+  background: linear-gradient(110deg, #fff 45%, #faf8ff 100%);
+}
+
+.person-avatar {
+  display: flex;
+  flex: 0 0 76px;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  overflow: hidden;
+  border: 3px solid #eee8fa;
+  border-radius: 50%;
+  background: #f2eef9;
+  font-size: 31px;
+}
+
+.person-profile-name h3 {
+  margin: 7px 0 4px;
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.person-profile-name p {
+  margin: 0;
+  color: var(--person-muted);
+  font-size: 12px;
+}
+
+.person-status {
+  color: var(--person-blue);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+}
+
+.person-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 8px 25px 18px;
+}
+
+.person-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  padding: 16px 12px 12px 0;
+  border-bottom: 1px solid #f1f0f5;
+}
+
+.person-info-item span {
+  color: var(--person-muted);
+  font-size: 11px;
+}
+
+.person-info-item strong {
+  overflow-wrap: anywhere;
+  color: #aaa9b5;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.person-info-wide {
+  grid-column: 1 / -1;
+}
+
+.person-documents-card {
+  min-height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+}
+
+.person-empty-state {
+  max-width: 380px;
+  text-align: center;
+}
+
+.person-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 13px;
+  border-radius: 17px;
+  color: var(--person-purple);
+  background: #f2edfa;
+  font-size: 27px;
+}
+
+.person-empty-state h3 {
+  margin: 0 0 7px;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.person-empty-state p {
+  margin: 0;
+  color: var(--person-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.person-page-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 2px 5px;
+  color: #aaa9b5;
+  font-size: 10px;
+}
+
+.person-page-footer span:first-child {
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+@media (max-width: 760px) {
+  .person-page {
+    padding: 19px 15px;
+  }
+
+  .person-section-header {
+    align-items: flex-start;
+  }
+
+  .person-section-header h2 {
+    font-size: 17px;
+  }
+
+  .person-primary-btn {
+    min-height: 36px;
+    padding: 0 11px;
+    font-size: 11px;
+  }
+
+  .person-profile-top {
+    padding: 18px;
+  }
+
+  .person-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 5px 18px 14px;
+  }
+
+  .person-info-wide {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 420px) {
+  .person-section-header {
+    flex-wrap: wrap;
+  }
+
+  .person-section-header > div {
+    width: 100%;
+  }
+
+  .person-profile-top {
+    gap: 12px;
+  }
+
+  .person-avatar {
+    flex-basis: 62px;
+    width: 62px;
+    height: 62px;
+    font-size: 26px;
+  }
+
+  .person-profile-name h3 {
+    font-size: 16px;
+  }
+
+  .person-info-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .person-page-footer {
+    flex-direction: column;
+  }
+}
+
+/* TRẠNG THÁI TÀI KHOẢN */
+.person-access-card,
+.person-permissions-card {
+  border: 1px solid var(--person-border);
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 4px 18px rgba(36, 32, 65, 0.035);
+}
+
+.person-access-card {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  margin: 0 0 26px;
+  padding: 22px;
+}
+
+.person-access-icon {
+  display: flex;
+  flex: 0 0 48px;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #f2edfa;
+  font-size: 23px;
+}
+
+.person-access-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.person-access-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 7px;
+}
+
+.person-access-heading-row h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.person-access-content > p {
+  margin: 0 0 13px;
+  color: var(--person-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.person-access-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.person-access-status.pending {
+  color: #946200;
+  background: #fff4d6;
+}
+
+.person-access-status.approved {
+  color: #167747;
+  background: #e5f7ed;
+}
+
+.person-access-status.rejected,
+.person-access-status.suspended {
+  color: #a83232;
+  background: #fdeaea;
+}
+
+.person-access-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 7px;
+  font-size: 12px;
+}
+
+.person-access-meta span {
+  color: var(--person-muted);
+}
+
+.person-access-meta strong {
+  overflow-wrap: anywhere;
+  color: var(--person-text);
+}
+
+/* DANH SÁCH QUYỀN */
+.person-permissions-section {
+  margin-bottom: 26px;
+}
+
+.person-permissions-card {
+  padding: 8px 20px;
+}
+
+.person-permissions-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+}
+
+.person-permission-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px 0;
+  border-bottom: 1px solid #f1f0f5;
+  font-size: 13px;
+}
+
+.person-permission-item > span:first-child {
+  overflow-wrap: anywhere;
+  font-weight: 650;
+}
+
+.person-permission-badge {
+  flex: 0 0 auto;
+  padding: 5px 8px;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.person-permission-badge.allowed {
+  color: #167747;
+  background: #e5f7ed;
+}
+
+.person-permission-badge.locked {
+  color: #777487;
+  background: #f0eff4;
+}
+
+.person-permissions-empty {
+  margin: 12px 0;
+  color: var(--person-muted);
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .person-access-card {
+    padding: 17px;
+  }
+
+  .person-permissions-list {
+    grid-template-columns: 1fr;
+  }
+
+  .person-permissions-card {
+    padding: 6px 16px;
+  }
+}
+
+#person-profile-avatar {
+  overflow: hidden;
+}
+
+#person-profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: inherit;
+}
+
+.person-edit-form {
+  margin-top: 20px;
+  padding: 22px;
+  border: 1px solid #dce3ed;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.person-edit-form[hidden] {
+  display: none !important;
+}
+
+.person-edit-heading {
+  margin-bottom: 20px;
+}
+
+.person-edit-heading h3 {
+  margin: 0 0 6px;
+}
+
+.person-edit-heading p {
+  margin: 0;
+  color: #64748b;
+}
+
+.person-edit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.person-edit-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.person-edit-grid input,
+.person-edit-grid select,
+.person-edit-grid textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  font: inherit;
+  font-weight: 400;
+}
+
+.person-edit-wide {
+  grid-column: 1 / -1;
+}
+
+.person-edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.person-edit-actions button {
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+#person-save-edit-btn {
+  background: #2563eb;
+  color: white;
+}
+
+#person-cancel-edit-btn {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+#person-edit-message {
+  margin-bottom: 0;
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  .person-edit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .person-edit-wide {
+    grid-column: auto;
+  }
+}
+
+.person-edit-avatar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 8px;
+}
+
+.person-edit-avatar-preview {
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+}
+
+.person-edit-avatar-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.person-edit-avatar-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.person-edit-avatar-controls p {
+  margin: 0;
+  color: #64748b;
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  .person-edit-avatar {
+    align-items: flex-start;
+  }
+}
+
+#person-edit-message {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+#person-edit-message:empty {
+  display: none;
+}
+
+/* TĂNG ĐỘ RÕ CHỮ TRONG THÔNG TIN CÁ NHÂN */
+.person-info-item {
+  opacity: 1 !important;
+}
+
+.person-info-item span {
+  color: #4b5563 !important;
+  font-size: 14px;
+  font-weight: 600 !important;
+  opacity: 1 !important;
+}
+
+.person-info-item strong {
+  display: block;
+  color: #111827 !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+  line-height: 1.6;
+}
+
+.person-profile-name h3 {
+  color: #111827 !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+}
+
+.person-profile-name p {
+  color: #374151 !important;
+  font-weight: 600 !important;
+  opacity: 1 !important;
+}
+
+
+/* =====================================================
+   SMARTBOOK PERSON - MODAL QUẢN LÝ GIẤY TỜ
+   ===================================================== */
+
+.person-modal[hidden] {
+  display: none !important;
+}
+
+.person-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.person-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(3px);
+}
+
+.person-modal-dialog {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 620px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 26px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.25);
+}
+
+.person-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.person-modal-header h2 {
+  margin: 6px 0;
+  color: #111827;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.person-modal-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.person-modal-close {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.person-modal-close:hover {
+  background: #e2e8f0;
+}
+
+/* Trường chọn loại giấy tờ */
+
+#person-document-modal .person-form-group {
+  margin-bottom: 20px;
+}
+
+#person-document-modal .person-form-group > label:first-child {
+  display: block;
+  margin-bottom: 9px;
+  color: #1f2937;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#person-document-type {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #fff;
+  color: #1f2937;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Khu vực chọn ảnh */
+
+.person-document-hint {
+  margin: -2px 0 14px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.person-document-upload-area {
+  min-height: 125px;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 18px;
+  border: 2px dashed #93c5fd;
+  border-radius: 12px;
+  background: #f8fbff;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.person-document-upload-area:hover {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.person-document-upload-icon {
+  color: #2563eb;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.person-document-upload-area strong {
+  color: #1e40af;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.person-document-upload-area > span:last-child {
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* Lưới ảnh xem trước */
+
+.person-document-images-preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.person-document-image-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.person-document-image-card img {
+  display: block;
+  width: 100%;
+  height: 125px;
+  object-fit: cover;
+}
+
+.person-document-image-remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(220, 38, 38, 0.92);
+  color: white;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.person-document-image-remove:hover {
+  background: #b91c1c;
+}
+
+/* Thông báo và nút */
+
+#person-document-message {
+  margin: 12px 0;
+  padding: 11px 13px;
+  border-radius: 9px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+#person-document-message[hidden] {
+  display: none !important;
+}
+
+.person-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* Hiển thị trên điện thoại */
+
+@media (max-width: 600px) {
+  .person-modal {
+    padding: 10px;
+    align-items: center;
+  }
+
+  .person-modal-dialog {
+    max-height: 94vh;
+    padding: 19px;
+    border-radius: 14px;
+  }
+
+  .person-modal-header h2 {
+    font-size: 19px;
+  }
+
+  .person-document-images-preview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .person-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .person-modal-actions button {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   PERSON - DANH SÁCH GIẤY TỜ MỚI
+   ========================================================= */
+
+/* Thẻ danh sách giấy tờ */
+.person-documents-card {
+  display: block;
+  min-height: 150px;
+  padding: 16px;
+}
+
+.person-documents-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Một nhóm giấy tờ */
+.person-document-item {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #e8e6ef;
+  border-radius: 12px;
+  background: #fff;
+}
+
+/* Hàng tiêu đề giấy tờ */
+.person-document-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 62px;
+  padding: 10px 14px;
+  background: #fcfbfe;
+}
+
+/* Nút tam giác thu gọn / mở rộng */
+.person-document-toggle {
+  display: flex;
+  flex: 0 0 30px;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  color: var(--person-purple);
+  background: #f1edfa;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.person-document-toggle:hover {
+  background: #e8e0f7;
+}
+
+.person-document-arrow {
+  line-height: 1;
+}
+
+/* Tên loại giấy tờ */
+.person-document-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.person-document-title h3 {
+  margin: 0;
+  color: #29283a;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.person-document-title p {
+  margin: 4px 0 0;
+  color: #858497;
+  font-size: 11px;
+}
+
+/* Nút [+] thêm ảnh */
+.person-document-add-btn {
+  display: flex;
+  flex: 0 0 34px;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  color: #fff;
+  background: var(--person-orange);
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.person-document-add-btn:hover {
+  background: #df7617;
+  transform: scale(1.05);
+}
+
+/* Lưới ảnh trong từng loại giấy tờ */
+.person-document-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(105px, 125px));
+  gap: 12px;
+  padding: 14px;
+  border-top: 1px solid #f0eef4;
+}
+
+.person-document-images[hidden] {
+  display: none !important;
+}
+
+/* Một ảnh và nút xóa riêng */
+.person-document-image-card {
+  position: relative;
+  width: 100%;
+  height: 105px;
+  overflow: hidden;
+  border: 1px solid #e5e3eb;
+  border-radius: 9px;
+  background: #f7f6fa;
+}
+
+.person-document-image-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Nút [X] trên từng ảnh */
+.person-document-image-delete {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(190, 35, 35, 0.92);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
+}
+
+.person-document-image-delete:hover {
+  background: #b91c1c;
+  transform: scale(1.06);
+}
+
+.person-image-loading,
+.person-image-error {
+  margin: 0;
+  color: #858497;
+  font-size: 12px;
+}
+
+.person-image-error {
+  color: #b91c1c;
+}
+
+/* =========================================================
+   PERSON - ẢNH PREVIEW TRONG MODAL
+   ========================================================= */
+
+.person-document-images-preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(85px, 100px));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.person-document-preview-item {
+  position: relative;
+  width: 100%;
+  height: 90px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  background: #f8fafc;
+}
+
+.person-document-preview-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.person-document-preview-item button {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  height: 23px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(190, 35, 35, 0.92);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* =========================================================
+   PERSON - AVATAR TRONG FORM CHỈNH SỬA
+   ========================================================= */
+
+.person-edit-avatar-preview {
+  position: relative;
+  flex: 0 0 100px;
+  width: 100px;
+  height: 100px;
+}
+
+.person-edit-avatar-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.person-edit-avatar-preview img[hidden] {
+  display: none !important;
+}
+
+.person-edit-avatar-preview span[hidden] {
+  display: none !important;
+}
+
+#person-remove-avatar-btn {
+  align-self: flex-start;
+  padding: 7px 11px;
+  border: 1px solid #e5caca;
+  border-radius: 7px;
+  color: #a83232;
+  background: #fff7f7;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+#person-remove-avatar-btn:hover {
+  background: #fdeaea;
+}
+
+/* =========================================================
+   PERSON - TRẠNG THÁI THAO TÁC
+   ========================================================= */
+
+.person-operation-status {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border: 1px solid #dbeafe;
+  border-radius: 9px;
+  color: #1d4ed8;
+  background: #eff6ff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.person-operation-status[hidden] {
+  display: none !important;
+}
+
+.person-operation-status[data-type="success"] {
+  border-color: #bbf7d0;
+  color: #166534;
+  background: #f0fdf4;
+}
+
+.person-operation-status[data-type="error"] {
+  border-color: #fecaca;
+  color: #991b1b;
+  background: #fef2f2;
+}
+
+.person-operation-status[data-type="loading"] {
+  border-color: #ddd6fe;
+  color: #6d28d9;
+  background: #f5f3ff;
+}
+
+/* =========================================================
+   PERSON - NÚT VÀ TRẠNG THÁI MODAL
+   ========================================================= */
+
+#person-document-message[hidden] {
+  display: none !important;
+}
+
+#person-document-save-btn:disabled,
+#person-save-edit-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* =========================================================
+   PERSON - RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 600px) {
+  .person-documents-card {
+    padding: 10px;
+  }
+
+  .person-document-heading {
+    min-height: 56px;
+    gap: 8px;
+    padding: 9px;
+  }
+
+  .person-document-title h3 {
+    font-size: 13px;
+  }
+
+  .person-document-images {
+    grid-template-columns: repeat(auto-fill, minmax(85px, 100px));
+    gap: 9px;
+    padding: 10px;
+  }
+
+  .person-document-image-card {
+    height: 90px;
+  }
+
+  .person-document-images-preview {
+    grid-template-columns: repeat(auto-fill, minmax(75px, 85px));
+  }
+
+  .person-document-preview-item {
+    height: 80px;
+  }
+
+  .person-document-add-btn {
+    flex-basis: 32px;
+    width: 32px;
+    height: 32px;
+  }
+}
+
+
+

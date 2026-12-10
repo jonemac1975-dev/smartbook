@@ -1,0 +1,598 @@
+
+<section class="map-page">
+
+  <!-- HEADER -->
+  <header class="map-page-header">
+    <div class="map-heading-copy">
+      <span class="map-eyebrow">SMARTBOOK / MAP</span>
+      <h1>Bản đồ hành trình</h1>
+      <p>Tìm địa điểm, xác định vị trí và khám phá đường đi.</p>
+    </div>
+
+    <div class="map-header-actions">
+      <button
+        type="button"
+        class="map-icon-button"
+        id="map-locate-btn"
+        title="Xác định vị trí hiện tại"
+        aria-label="Xác định vị trí hiện tại"
+      >
+        <span class="map-locate-symbol">⌖</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN LAYOUT -->
+  <div class="map-layout">
+
+    <!-- SEARCH / ROUTE PANEL -->
+    <aside class="map-sidebar">
+
+      <!-- SEARCH -->
+      <section class="map-search-card">
+        <div class="map-section-heading">
+          <div>
+            <span class="map-section-kicker">KHÁM PHÁ</span>
+            <h2>Tìm địa điểm</h2>
+          </div>
+          <span class="map-heading-icon">⌕</span>
+        </div>
+
+        <label class="map-search-field" for="map-place-search">
+          <span class="map-search-icon">⌕</span>
+          <input
+            id="map-place-search"
+            type="search"
+            placeholder="Tên địa điểm hoặc địa chỉ..."
+            autocomplete="off"
+          >
+          <button
+            type="button"
+            id="map-search-clear"
+            class="map-search-clear"
+            aria-label="Xóa nội dung tìm kiếm"
+            hidden
+          >×</button>
+        </label>
+
+        <div
+          id="map-search-results"
+          class="map-search-results"
+          role="listbox"
+          aria-label="Kết quả tìm kiếm"
+          hidden
+        ></div>
+
+        <p class="map-search-hint">
+          Tìm địa chỉ, địa danh hoặc điểm đến của bạn.
+        </p>
+      </section>
+
+
+     
+<!-- NEARBY PLACES: HAI NHÓM DANH MỤC THU GỌN -->
+<section class="map-nearby-card">
+
+  <div class="map-nearby-categories" id="map-nearby-categories">
+
+    <!-- =================================================
+         NHÓM 1: ĐỊA ĐIỂM GẦN ĐÂY
+         Mặc định thu gọn, bấm tiêu đề để mở danh mục
+         ================================================= -->
+    <details class="map-category-group">
+
+      <summary class="map-category-group-summary">
+        <span class="map-category-group-name">
+          <span class="map-category-group-emoji">📍</span>
+          <span>Địa điểm gần đây</span>
+        </span>
+        <span class="map-category-chevron">⌄</span>
+      </summary>
+
+      <div class="map-category-group-content">
+
+        <p class="map-nearby-description">
+          Khám phá những địa điểm hữu ích quanh vị trí của bạn.
+        </p>
+
+        <div class="map-nearby-categories">
+
+          <button type="button" class="map-category-button" data-category="restaurant">
+            <span>🍜</span>
+            <small>Ăn uống</small>
+          </button>
+
+          <button type="button" class="map-category-button" data-category="hospital">
+            <span>🏥</span>
+            <small>Y tế</small>
+          </button>
+
+          <button type="button" class="map-category-button" data-category="fuel">
+            <span>⛽</span>
+            <small>Cây xăng</small>
+          </button>
+
+          <button type="button" class="map-category-button" data-category="atm">
+            <span>🏧</span>
+            <small>ATM</small>
+          </button>
+
+          <button type="button" class="map-category-button" data-category="hotel">
+            <span>🏨</span>
+            <small>Khách sạn</small>
+          </button>
+
+          <button type="button" class="map-category-button" data-category="supermarket">
+            <span>🛒</span>
+            <small>Siêu thị</small>
+          </button>
+
+          <button type="button" class="map-category-button" data-category="cafe">
+            <span>☕</span>
+            <small>Cà phê</small>
+          </button>
+
+          <button type="button" class="map-category-button" data-category="taxi">
+            <span>🚕</span>
+            <small>Taxi</small>
+          </button>
+
+          <button type="button" class="map-category-button" data-category="parking">
+            <span>🅿️</span>
+            <small>Bãi đỗ xe</small>
+          </button>
+
+        </div>
+      </div>
+    </details>
+
+    <!-- =================================================
+         NHÓM 2: KHÁM PHÁ DU LỊCH
+         Mặc định thu gọn, bấm tiêu đề để mở danh mục
+         ================================================= -->
+    <details class="map-category-group">
+
+      <summary class="map-category-group-summary">
+        <span class="map-category-group-name">
+          <span class="map-category-group-emoji">🌍</span>
+          <span>Khám phá du lịch</span>
+        </span>
+        <span class="map-category-chevron">⌄</span>
+      </summary>
+
+      <div class="map-category-group-content">
+
+        <div class="map-nearby-categories">
+
+          <button type="button" class="map-category-button" data-category="historic">
+            <span>🏛️</span>
+            <small>Di tích lịch sử</small>
+          </button>
+
+          <button type="button" class="map-category-button" data-category="attraction">
+            <span>📸</span>
+            <small>Điểm tham quan</small>
+          </button>
+
+          <button type="button" class="map-category-button" data-category="museum">
+            <span>🏺</span>
+            <small>Bảo tàng</small>
+          </button>
+
+          <button type="button" class="map-category-button" data-category="nature">
+            <span>🌳</span>
+            <small>Công viên & thiên nhiên</small>
+          </button>
+
+          <button type="button" class="map-category-button" data-category="viewpoint">
+            <span>⛰️</span>
+            <small>Núi & điểm ngắm cảnh</small>
+          </button>
+
+          <button type="button" class="map-category-button" data-category="water">
+            <span>🏖️</span>
+            <small>Biển & hồ</small>
+          </button>
+
+          <button type="button" class="map-category-button" data-category="religious">
+            <span>🛕</span>
+            <small>Công trình tâm linh</small>
+          </button>
+
+          <button type="button" class="map-category-button" data-category="entertainment">
+            <span>🎡</span>
+            <small>Vui chơi giải trí</small>
+          </button>
+
+          <button type="button" class="map-category-button" data-category="market">
+            <span>🛍️</span>
+            <small>Chợ & phố nổi tiếng</small>
+          </button>
+
+          <button type="button" class="map-category-button" data-category="camping">
+            <span>🏕️</span>
+            <small>Cắm trại & dã ngoại</small>
+          </button>
+
+        </div>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+
+        <!-- BÁN KÍNH TÌM KIẾM -->
+        <div class="map-nearby-controls">
+          <label for="map-nearby-radius">Phạm vi tìm kiếm</label>
+
+          <select id="map-nearby-radius">
+            <option value="1000">1 km</option>
+            <option value="3000" selected>3 km</option>
+            <option value="5000">5 km</option>
+            <option value="10000">10 km</option>
+          </select>
+
+          <button
+            type="button"
+            id="map-nearby-search-btn"
+            class="map-primary-button"
+          >
+           <span>Tìm quanh đây</span>
+          </button>
+        </div>
+
+        <!-- TRẠNG THÁI -->
+        <p
+          id="map-nearby-status"
+          class="map-nearby-status"
+          aria-live="polite"
+        >
+          Chọn một nhóm địa điểm để bắt đầu khám phá.
+        </p>
+
+        <!-- DANH SÁCH KẾT QUẢ -->
+        <div
+  id="map-nearby-results"
+  class="map-nearby-results"
+  aria-live="polite"
+></div>
+
+
+<!-- =====================================================
+     ĐỊA ĐIỂM YÊU THÍCH - CÓ THỂ THU GỌN
+     ===================================================== -->
+<details class="map-saved-section">
+  <summary class="map-section-heading">
+    <div>
+      <span class="map-section-kicker">ĐÃ LƯU</span>
+      <h2>Địa điểm yêu thích</h2>
+    </div>
+    <span class="map-heading-icon">♥</span>
+  </summary>
+
+  <div
+    id="map-favorites-list"
+    class="map-saved-list"
+    aria-live="polite"
+  >
+    <p class="map-saved-empty">
+      Chưa có địa điểm yêu thích.
+    </p>
+  </div>
+</details>
+
+<!-- =====================================================
+     LỊCH SỬ ĐIỂM ĐẾN - CÓ THỂ THU GỌN
+     ===================================================== -->
+<details class="map-saved-section">
+  <summary class="map-section-heading">
+    <div>
+      <span class="map-section-kicker">GẦN ĐÂY</span>
+      <h2>Lịch sử điểm đến</h2>
+    </div>
+    <span class="map-heading-icon">⌄</span>
+  </summary>
+
+  <div class="map-history-toolbar">
+    <button
+      type="button"
+      id="map-history-clear"
+      class="map-history-clear"
+      title="Xóa toàn bộ lịch sử"
+    >
+      Xóa lịch sử
+    </button>
+  </div>
+
+  <div
+    id="map-history-list"
+    class="map-saved-list"
+    aria-live="polite"
+  >
+    <p class="map-saved-empty">
+      Chưa có lịch sử điểm đến.
+    </p>
+  </div>
+</details>
+
+      </section>
+
+
+<!-- =====================================================
+     TÌM NGƯỜI - CHIA SẺ VỊ TRÍ THÀNH VIÊN SMARTBOOK
+     ===================================================== -->
+<section class="map-people-card" id="map-people-card">
+
+  <div class="map-section-heading">
+    <div>
+      <span class="map-section-kicker">KẾT NỐI</span>
+      <h2>Tìm người</h2>
+    </div>
+    <span class="map-heading-icon">👥</span>
+  </div>
+
+  <p class="map-people-description">
+    Chia sẻ vị trí để tìm thấy thành viên Smartbook đang cùng hành trình.
+  </p>
+
+  <!-- BẬT / TẮT CHIA SẺ -->
+  <div class="map-people-share-row">
+    <div class="map-people-share-info">
+      <strong>Chia sẻ vị trí của tôi</strong>
+      <span id="map-people-share-status">
+        Bạn chưa chia sẻ vị trí
+      </span>
+    </div>
+
+    <button
+      type="button"
+      id="map-people-share-toggle"
+      class="map-people-toggle"
+      aria-pressed="false"
+    >
+      Bắt đầu chia sẻ
+    </button>
+  </div>
+
+  <!-- TRẠNG THÁI TÌM NGƯỜI -->
+  <p
+    id="map-people-status"
+    class="map-people-status"
+    aria-live="polite"
+  >
+    Bật chia sẻ để tham gia tìm người.
+  </p>
+
+  <!-- DANH SÁCH THÀNH VIÊN -->
+  <div class="map-people-list-wrap">
+    <div class="map-people-list-heading">
+      <strong>Thành viên đang chia sẻ</strong>
+      <span id="map-people-count">0</span>
+    </div>
+
+    <div
+      id="map-people-list"
+      class="map-people-list"
+      aria-live="polite"
+    >
+      <p class="map-people-empty">
+        Chưa có thành viên nào chia sẻ vị trí.
+      </p>
+    </div>
+  </div>
+
+</section>
+
+      
+<!-- ROUTE PLANNER -->
+<section class="map-route-card">
+  <div class="map-section-heading">
+    <div>
+      <span class="map-section-kicker">LỘ TRÌNH</span>
+      <h2>Tính đường đi</h2>
+    </div>
+    <span class="map-heading-icon">⇢</span>
+  </div>
+
+  <div class="map-route-fields">
+
+    <!-- ĐIỂM XUẤT PHÁT -->
+    <div class="map-route-field">
+      <span class="map-route-point map-route-point-start"></span>
+      <div class="map-route-input-wrap">
+        <label for="map-route-origin">Điểm xuất phát</label>
+        <input
+          id="map-route-origin"
+          type="text"
+          placeholder="Vị trí hiện tại hoặc địa chỉ"
+          autocomplete="off"
+        >
+      </div>
+      <button
+        type="button"
+        id="map-use-current-location"
+        class="map-field-action"
+        title="Dùng vị trí hiện tại"
+        aria-label="Dùng vị trí hiện tại làm điểm xuất phát"
+      >⌖</button>
+    </div>
+
+    <div class="map-route-connector">
+      <span></span>
+    </div>
+
+    <!-- ĐIỂM DỪNG TRUNG GIAN -->
+    <div id="map-route-stops" class="map-route-stops"></div>
+
+    <button
+      type="button"
+      id="map-add-route-stop"
+      class="map-add-stop-button"
+    >
+      <span>＋</span>
+      <span>Thêm điểm dừng</span>
+    </button>
+
+    <div class="map-route-connector">
+      <span></span>
+    </div>
+
+    <!-- ĐIỂM ĐẾN -->
+    <div class="map-route-field">
+      <span class="map-route-point map-route-point-end"></span>
+      <div class="map-route-input-wrap">
+        <label for="map-route-destination">Điểm đến</label>
+        <input
+          id="map-route-destination"
+          type="text"
+          placeholder="Nhập địa điểm muốn đến"
+          autocomplete="off"
+        >
+      </div>
+      <button
+        type="button"
+        id="map-swap-route"
+        class="map-field-action"
+        title="Đổi điểm đi và điểm đến"
+        aria-label="Đổi điểm đi và điểm đến"
+      >⇅</button>
+    </div>
+  </div>
+
+  <!-- PHƯƠNG TIỆN DI CHUYỂN -->
+  <div class="map-route-mode">
+    <label for="map-route-mode">Phương tiện di chuyển</label>
+    <select id="map-route-mode">
+      <option value="driving" selected>🚗 Ô tô</option>
+      <option value="walk">🚶 Đi bộ</option>
+      <option value="motorcycle">🏍️ Xe máy</option>
+    </select>
+  </div>
+
+  <!-- TÍNH LỘ TRÌNH -->
+  <button
+    type="button"
+    id="map-calculate-route"
+    class="map-primary-button"
+  >
+    <span>⇢</span>
+    <span>Tính đường đi</span>
+  </button>
+
+  <p class="map-route-hint" id="map-route-message">
+    Nhập điểm xuất phát và điểm đến. Có thể thêm nhiều điểm dừng trên hành trình.
+  </p>
+</section>
+
+
+      <!-- ROUTE SUMMARY -->
+      <section
+        class="map-route-summary"
+        id="map-route-summary"
+        hidden
+      >
+        <div class="map-summary-header">
+          <div>
+            <span class="map-section-kicker">HÀNH TRÌNH CỦA BẠN</span>
+            <h2>Thông tin đường đi</h2>
+          </div>
+          <span class="map-summary-route-icon">↗</span>
+        </div>
+
+        <div class="map-summary-stats">
+          <div class="map-summary-stat">
+            <span class="map-stat-icon">↔</span>
+            <div>
+              <span class="map-stat-label">Khoảng cách</span>
+              <strong id="map-route-distance">—</strong>
+            </div>
+          </div>
+
+          <div class="map-summary-stat">
+            <span class="map-stat-icon">◷</span>
+            <div>
+              <span class="map-stat-label">Thời gian dự kiến</span>
+              <strong id="map-route-duration">—</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-summary-destination">
+          <span class="map-destination-dot"></span>
+          <span id="map-route-destination-label">Điểm đến</span>
+        </div>
+      </section>
+
+      <!-- MAP TIPS -->
+      <div class="map-sidebar-tip">
+        <span class="map-tip-icon">✦</span>
+        <p>
+          <strong>Mẹo nhỏ</strong>
+          <span>Dùng nút định vị để lấy vị trí hiện tại làm điểm xuất phát.</span>
+        </p>
+      </div>
+
+    </aside>
+
+    <!-- MAP VIEW -->
+    <section class="map-view-panel">
+
+      <div class="map-view-toolbar">
+        <div class="map-view-title">
+          <span class="map-live-dot"></span>
+          <div>
+            <strong>Bản đồ</strong>
+            <span id="map-view-status">Sẵn sàng khám phá</span>
+          </div>
+        </div>
+
+        <div class="map-view-tools">
+          <button
+            type="button"
+            id="map-reset-view"
+            class="map-tool-button"
+            title="Đưa bản đồ về mặc định"
+          >
+            <span>⟳</span>
+            <span class="map-tool-label">Đặt lại</span>
+          </button>
+
+          <button
+            type="button"
+            id="map-fullscreen-btn"
+            class="map-tool-button"
+            title="Phóng to bản đồ"
+          >
+            <span>⛶</span>
+            <span class="map-tool-label">Toàn màn hình</span>
+          </button>
+        </div>
+      </div>
+
+	
+      <!-- KHUNG HIỂN THỊ BẢN ĐỒ LEAFLET -->
+      <div
+        id="smartbook-map"
+        class="smartbook-map"
+        role="application"
+        aria-label="Bản đồ Smartbook"
+      ></div>
+
+      <!-- MAP FOOTER -->
+      <div class="map-view-footer">
+        <div class="map-footer-attribution">
+          <span class="map-footer-mark">⌖</span>
+          <span>Smartbook Maps</span>
+        </div>
+
+        <div class="map-footer-status">
+          <span class="map-footer-status-dot"></span>
+          <span id="map-location-status">Chưa xác định vị trí</span>
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+</section>
