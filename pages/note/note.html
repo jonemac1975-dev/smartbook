@@ -2,12 +2,12 @@
 <div class="note-page">
   <header class="note-header">
     <div class="note-heading">
-      <h1>Note Everyday</h1>
-      <p>Write down things to remember and keep track of your work each day.</p>
+      <h1>Ghi chú của tôi</h1>
+      <p>Ghi nhanh ý tưởng, lưu thông tin và tìm lại khi cần.</p>
     </div>
 
     <button class="note-create-btn" id="note-create-btn" type="button">
-      <span>＋</span> Add note
+      <span>＋</span> Ghi nhanh
     </button>
   </header>
 
@@ -18,21 +18,21 @@
         <input
           id="note-search"
           type="search"
-          placeholder="Search note..."
+          placeholder="Tìm ghi chú theo tên hoặc nội dung..."
           autocomplete="off"
         >
       </div>
 
       <div class="note-list-heading">
-        <span>Total: <strong id="note-count">0</strong> note</span>
+        <span>Có <strong id="note-count">0</strong> ghi chú</span>
       </div>
     </div>
 
     <div class="note-list" id="note-list">
       <div class="note-empty">
         <span>📝</span>
-        <p>Empty note</p>
-        <small>Click “Add note” get first note </small>
+        <p>Chưa có ghi chú</p>
+        <small>Bấm “Ghi nhanh” để tạo ghi chú đầu tiên.</small>
       </div>
     </div>
   </section>
@@ -48,7 +48,7 @@
     >
       <header class="note-modal-header">
         <div>
-         <h2 id="note-modal-title">New note</h2>
+         <h2 id="note-modal-title">Ghi chú mới</h2>
         </div>
         <button
           class="note-modal-close"
@@ -60,36 +60,35 @@
 
 <form id="note-form">
   <label class="note-form-field">
-  <span>Title</span>
+  <span>Tiêu đề <small>(có thể để trống)</small></span>
   <input
     id="note-title"
     type="text"
-    placeholder="Input note title..."
-    required
+    placeholder="Ví dụ: Kế hoạch Smartbook"
   >
 </label>
 
 <label class="note-form-field">
-  <span>Date</span>
+  <span>Ngày ghi chú</span>
   <input id="note-date" type="date">
 </label>
 
 <label class="note-form-field">
-  <span>Content</span>
+  <span>Nội dung</span>
   <textarea
     id="note-body"
     rows="5"
-    placeholder="Input content..."
+    placeholder="Viết nội dung ghi chú ở đây..."
   ></textarea>
 </label>
 
   <label class="note-form-field">
-    <span>Remind</span>
+    <span>Nhắc nhở (không bắt buộc)</span>
     <input id="note-reminder" type="datetime-local">
   </label>
 
   <label class="note-form-field">
-    <span>Images, clips and file attachment</span>
+    <span>Ảnh, video và tệp đính kèm</span>
 
     <input
       id="note-attachments"
@@ -99,7 +98,7 @@
     >
 
     <small id="note-attachment-selection">
-      Can choose more images, clips or files.
+      Có thể chọn nhiều ảnh, video hoặc tài liệu.
     </small>
 
     <div
@@ -110,11 +109,11 @@
 
   <div class="note-form-actions">
     <button class="note-cancel-btn" id="note-cancel-btn" type="button">
-      Cancel
+      Hủy
     </button>
 
     <button class="note-save-btn" type="submit" id="note-save-btn">
-      Save
+      Lưu ghi chú
     </button>
   </div>
 </form>

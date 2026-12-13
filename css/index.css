@@ -1255,3 +1255,506 @@ button.security-menu-item {
     font-size: 21px;
   }
 }
+
+
+/* =========================================================
+   SMARTBOOK MOBILE POLISH – SAFE AREA & TOPBAR
+   Giữ nguyên bố cục PC, tối ưu iPhone/Android.
+   ========================================================= */
+@media (max-width: 760px) {
+  html,
+  body {
+    min-height: 100%;
+    min-height: 100dvh;
+  }
+
+  .app-shell {
+    min-height: 100dvh;
+  }
+
+  .topbar {
+    position: relative;
+    z-index: 30;
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    min-height: calc(58px + env(safe-area-inset-top, 0px));
+    padding: calc(6px + env(safe-area-inset-top, 0px)) 12px 6px;
+    gap: 8px;
+  }
+
+  .brand-button {
+    min-width: 0;
+    gap: 8px;
+    flex: 0 1 auto;
+  }
+
+  .brand-name {
+    overflow: hidden;
+    max-width: 125px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 11px;
+  }
+
+  .topbar-user {
+    min-width: 0;
+    flex: 0 0 auto;
+    gap: 6px;
+  }
+
+  #header-user-name {
+    display: none;
+  }
+
+  .avatar-small {
+    width: 30px;
+    height: 30px;
+  }
+
+  .security-center-btn,
+  .logout-btn {
+    min-width: 34px;
+    min-height: 34px;
+    padding: 6px 8px;
+    border-radius: 9px;
+  }
+
+  .logout-btn {
+    gap: 0;
+    font-size: 12px;
+  }
+
+  .workspace {
+    min-height: calc(100dvh - 58px - env(safe-area-inset-top, 0px));
+  }
+
+  .main-area {
+    min-width: 0;
+    padding-top: 10px;
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .page-stage,
+  #active-page {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .content-page {
+    min-height: calc(100dvh - 190px - env(safe-area-inset-top, 0px));
+    padding: 18px 15px;
+  }
+
+  .mobile-nav {
+    padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 390px) {
+  .topbar {
+    padding-right: 9px;
+    padding-left: 9px;
+  }
+
+  .brand-name {
+    max-width: 94px;
+    font-size: 10px;
+    letter-spacing: .04em;
+  }
+
+  .topbar-user {
+    gap: 5px;
+  }
+
+  .security-center-btn,
+  .logout-btn {
+    min-width: 32px;
+    padding-right: 6px;
+    padding-left: 6px;
+  }
+
+  .main-area {
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+}
+
+@media (max-width: 340px) {
+  .brand-name {
+    display: none;
+  }
+}
+
+
+/* =========================================================
+   SMARTBOOK AI - NÚT VÀ CỬA SỔ TRỢ LÝ DÙNG CHUNG
+========================================================= */
+
+.smartbook-ai-toggle {
+  position: fixed;
+  right: 24px;
+  bottom: 28px;
+  z-index: 35;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 72px;
+  height: 58px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(135deg, #7651B5, #4E78C7);
+  box-shadow: 0 10px 28px rgba(72,55,130,.30);
+  font-size: 14px;
+  font-weight: 850;
+}
+
+.smartbook-ai-toggle:hover {
+  transform: translateY(-2px);
+}
+
+.smartbook-ai-toggle-icon {
+  font-size: 22px;
+}
+
+.smartbook-ai-panel {
+  position: fixed;
+  right: 24px;
+  bottom: 98px;
+  z-index: 36;
+  display: flex;
+  flex-direction: column;
+  width: min(390px, calc(100vw - 28px));
+  height: min(590px, calc(100svh - 130px));
+  min-height: 360px;
+  overflow: hidden;
+  border: 1px solid #E7E0F1;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 22px 65px rgba(32,23,53,.24);
+}
+
+.smartbook-ai-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 17px;
+  color: #fff;
+  background: linear-gradient(115deg,#60449A,#4775B8);
+}
+
+.smartbook-ai-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.smartbook-ai-mark {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  border-radius: 12px;
+  background: rgba(255,255,255,.18);
+  font-size: 22px;
+}
+
+.smartbook-ai-heading strong,
+.smartbook-ai-heading small {
+  display: block;
+}
+
+.smartbook-ai-heading strong {
+  font-size: 14px;
+}
+
+.smartbook-ai-heading small {
+  margin-top: 3px;
+  opacity: .82;
+  font-size: 10px;
+}
+
+.smartbook-ai-header > button {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(255,255,255,.15);
+  font-size: 23px;
+}
+
+.smartbook-ai-modes {
+  display: flex;
+  gap: 7px;
+  padding: 11px 14px 8px;
+  border-bottom: 1px solid #F0ECF5;
+}
+
+.smartbook-ai-modes button {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #E7E0F0;
+  border-radius: 10px;
+  color: #71677F;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.smartbook-ai-modes button.is-active {
+  border-color: #7651B5;
+  color: #65459B;
+  background: #F3EEFA;
+}
+
+.smartbook-ai-messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  padding: 14px;
+  background: #FAF9FC;
+}
+
+.smartbook-ai-message {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 94%;
+}
+
+.smartbook-ai-message.is-user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.smartbook-ai-message.is-system {
+  width: 100%;
+  max-width: 100%;
+}
+
+.smartbook-ai-bubble {
+  padding: 10px 12px;
+  border: 1px solid #EAE6F0;
+  border-radius: 14px 14px 14px 4px;
+  color: #393348;
+  background: #fff;
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.smartbook-ai-message.is-user .smartbook-ai-bubble {
+  border-color: #6D54A5;
+  border-radius: 14px 14px 4px 14px;
+  color: #fff;
+  background: #7651B5;
+}
+
+.smartbook-ai-message.is-system .smartbook-ai-bubble {
+  width: 100%;
+  color: #5F5570;
+  background: #F1EDF7;
+}
+
+.smartbook-ai-message.is-error .smartbook-ai-bubble {
+  color: #A52D2D;
+  border-color: #F4D5D5;
+  background: #FFF6F6;
+}
+
+.smartbook-ai-open-page {
+  margin-top: 7px;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 10px;
+  color: #fff;
+  background: #315F9E;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.smartbook-ai-form {
+  padding: 11px 12px 9px;
+  border-top: 1px solid #EEEAF3;
+  background: #fff;
+}
+
+.smartbook-ai-form textarea {
+  display: block;
+  width: 100%;
+  min-height: 58px;
+  max-height: 120px;
+  resize: vertical;
+  padding: 10px 11px;
+  border: 1px solid #E4DEED;
+  border-radius: 12px;
+  outline: none;
+  color: #302A3D;
+  background: #FCFBFE;
+  font: inherit;
+  font-size: 13px;
+}
+
+.smartbook-ai-form textarea:focus {
+  border-color: #8B70BC;
+  box-shadow: 0 0 0 3px rgba(118,81,181,.10);
+}
+
+.smartbook-ai-form-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.smartbook-ai-form-actions button {
+  min-width: 42px;
+  min-height: 38px;
+  border: 0;
+  border-radius: 10px;
+  font-weight: 750;
+}
+
+#smartbook-ai-mic {
+  color: #65459B;
+  background: #F2EDF8;
+  font-size: 17px;
+}
+
+#smartbook-ai-send {
+  min-width: 76px;
+  color: #fff;
+  background: #315F9E;
+}
+
+.smartbook-ai-form-actions button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.smartbook-ai-footnote {
+  margin: 0;
+  padding: 0 13px 10px;
+  color: #9992A4;
+  background: #fff;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+  .smartbook-ai-toggle {
+    right: 14px;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    min-width: 58px;
+    height: 52px;
+    padding: 0 14px;
+  }
+
+  .smartbook-ai-panel {
+    right: 10px;
+    bottom: calc(137px + env(safe-area-inset-bottom));
+    width: calc(100vw - 20px);
+    height: min(72svh,590px);
+    min-height: 340px;
+    border-radius: 19px;
+  }
+}
+
+/* SMARTBOOK MOBILE REFINEMENT - 2026-12 */
+@media (max-width: 760px) {
+  html, body { width: 100%; overflow-x: hidden; }
+  body { -webkit-text-size-adjust: 100%; }
+  .app-shell { min-height: 100dvh; }
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    height: 56px; min-height: 56px;
+    padding: 0 11px;
+    padding-top: env(safe-area-inset-top);
+  }
+  .brand-button { gap: 8px; min-width: 0; }
+  .brand-name { max-width: 108px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .topbar-user { min-width: 0; gap: 7px; }
+  #header-user-name { max-width: 82px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .avatar-small { width: 31px; height: 31px; }
+  .workspace { min-height: calc(100dvh - 56px); }
+  .main-area {
+    min-width: 0;
+    padding: 9px 9px calc(118px + env(safe-area-inset-bottom));
+  }
+  .mobile-book-heading { padding: 2px 4px 8px; }
+  .page-stage { min-width: 0; perspective: none; }
+  .content-page {
+    min-width: 0; min-height: 0;
+    padding: 14px 12px;
+    border-radius: 15px;
+    overflow: visible;
+  }
+  .content-page, .content-page * { min-width: 0; }
+  .mobile-page-controls { display: none !important; }
+  .mobile-nav {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-rows: minmax(40px, auto);
+    align-items: stretch;
+    gap: 2px;
+    overflow: hidden;
+    padding: 5px 5px calc(5px + env(safe-area-inset-bottom));
+    min-height: 0;
+    background: rgba(255,255,255,.97);
+    box-shadow: 0 -5px 20px rgba(36, 29, 52, .08);
+  }
+  .mobile-nav .nav-item {
+    width: 100%; min-width: 0; min-height: 39px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 2px; padding: 4px 2px;
+    border-radius: 9px;
+    font-size: 9px; line-height: 1.1;
+    white-space: nowrap;
+  }
+  .mobile-nav .nav-item > span:not(.nav-symbol):not([data-chat-nav-badge]) {
+    display: block; width: 100%;
+    overflow: hidden; text-overflow: ellipsis;
+    text-align: center;
+  }
+  .mobile-nav .nav-symbol { width: auto; font-size: 16px; line-height: 1; }
+  .smartbook-ai-toggle {
+    right: 12px;
+    bottom: calc(112px + env(safe-area-inset-bottom));
+    min-width: 54px; height: 48px; padding: 0 13px;
+    box-shadow: 0 6px 18px rgba(72,55,130,.25);
+  }
+  .smartbook-ai-panel {
+    right: 8px; bottom: calc(166px + env(safe-area-inset-bottom));
+    width: calc(100vw - 16px);
+    height: min(590px, calc(100dvh - 185px - env(safe-area-inset-bottom)));
+    min-height: 300px;
+    border-radius: 17px;
+  }
+  button, [role="button"], input, select, textarea { touch-action: manipulation; }
+  button, input, select, textarea { max-width: 100%; }
+  input, select, textarea { font-size: 16px; }
+  img, video, iframe, canvas, svg { max-width: 100%; }
+  .modal-backdrop { padding: 10px; padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+  .modal-card { width: 100%; max-height: calc(100dvh - 20px - env(safe-area-inset-bottom)); overflow-y: auto; }
+}
+@media (max-width: 390px) {
+  .topbar { padding-left: 8px; padding-right: 8px; }
+  .brand-name { max-width: 82px; font-size: 10px; }
+  #header-user-name { display: none; }
+  .mobile-nav .nav-item { font-size: 8.5px; }
+  .mobile-nav .nav-symbol { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .content-page { animation: none !important; }
+}

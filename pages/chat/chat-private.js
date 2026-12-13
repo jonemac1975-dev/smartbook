@@ -119,11 +119,11 @@ export function createPrivateChatManager({
     // Đánh dấu Chat chung đã đọc.
     markRoomRead?.("general", "general");
     hideWelcome();
-    updateHeader("Chat chung");
+    updateHeader("Chat Group");
     updateActiveMember();
     setBackButton(false);
 
-    renderEmptyMessage("Đang tải tin nhắn...");
+    renderEmptyMessage("Replying...");
 
     listenRoom("general", "general", 100);
   }
@@ -176,7 +176,7 @@ export function createPrivateChatManager({
     updateActiveMember();
     setBackButton(true);
 
-    renderEmptyMessage("Đang tải tin nhắn...");
+    renderEmptyMessage("Loading...");
 
     listenRoom("private", roomId, 200);
   }

@@ -461,3 +461,85 @@
     transition: none;
   }
 }
+
+
+/* =====================================================
+   HOME – MOBILE SPACING REFINEMENT
+   ===================================================== */
+@media (max-width: 760px) {
+  .home-page {
+    gap: 21px;
+  }
+
+  .home-hero {
+    width: 100%;
+    min-width: 0;
+    padding: 23px 18px;
+  }
+
+  .home-hero-content {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .home-title {
+    max-width: min(100%, 290px);
+    font-size: clamp(25px, 7.2vw, 29px);
+    overflow-wrap: anywhere;
+  }
+
+  .home-description {
+    max-width: 100%;
+    padding-right: 4px;
+  }
+
+  .home-hero-decoration {
+    right: -54px;
+    opacity: .34;
+    pointer-events: none;
+  }
+
+  .home-section-heading {
+    align-items: center;
+  }
+
+  .home-shortcut-card {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .home-hero {
+    padding: 21px 15px;
+  }
+
+  .home-title {
+    max-width: 245px;
+    font-size: 25px;
+  }
+
+  .home-shortcut-grid {
+    gap: 8px;
+  }
+
+  .home-shortcut-card {
+    min-height: 148px;
+    padding: 12px;
+  }
+}
+
+/* SMARTBOOK MOBILE REFINEMENT - 2026-12 */
+@media (max-width: 760px) {
+  .home-page { width: 100%; gap: 16px; }
+  .home-hero { min-height: 0; border-radius: 16px; }
+  .home-section { margin-top: 0; }
+  .home-section-heading { flex-wrap: wrap; gap: 7px; }
+  .home-shortcut-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .home-shortcut-card { min-height: 132px; padding: 12px; border-radius: 13px; }
+  .home-shortcut-name { font-size: 13px; }
+  .home-shortcut-desc { font-size: 11px; line-height: 1.4; }
+}
+@media (max-width: 360px) {
+  .home-shortcut-grid { grid-template-columns: 1fr 1fr; }
+  .home-shortcut-card { min-height: 122px; }
+}

@@ -19,12 +19,11 @@
   <section id="cover-screen" class="cover-screen">
     <div class="cover-card">
       <div class="cover-mark" aria-hidden="true">SB</div>
-      <p class="eyebrow">YOUR PERSONAL & FAMILY BOOK</p>
-      <h1>Smart<span>book</span></h1>
-      <p class="cover-description">Một cuốn sách nhỏ, lưu giữ những điều quan trọng.</p>
+       <h1>Smart<span>book</span></h1>
+      <p class="cover-description">A small book, preserving things that matter.</p>
       <div class="cover-actions">
-        <button class="btn btn-primary" id="open-login-btn" type="button">Đăng nhập</button>
-        <button class="btn btn-outline" id="open-register-btn" type="button">Đăng ký</button>
+        <button class="btn btn-primary" id="open-login-btn" type="button">Login</button>
+        <button class="btn btn-outline" id="open-register-btn" type="button">Register</button>
       </div>
     </div>
     <div class="cover-footer">SMARTBOOK · PERSONAL SPACE</div>
@@ -53,7 +52,7 @@
     aria-label="Trung tâm bảo mật"
   >
     <span>♙</span>
-    <span>Bảo mật</span>
+    <span>Security</span>
   </button>
 
   <button
@@ -96,6 +95,91 @@
 
     <!-- Menu Mobile: có thể cuộn ngang để xem đủ các mục -->
     <nav id="mobile-nav" class="mobile-nav" aria-label="Menu Smartbook"></nav>
+
+
+<!-- SMARTBOOK AI DÙNG CHUNG TOÀN ỨNG DỤNG -->
+<button
+  id="smartbook-ai-toggle"
+  class="smartbook-ai-toggle"
+  type="button"
+  aria-label="Mở Smartbook AI"
+  aria-expanded="false"
+  aria-controls="smartbook-ai-panel"
+>
+  <span class="smartbook-ai-toggle-icon" aria-hidden="true">✦</span>
+  <span>AI</span>
+</button>
+
+<section
+  id="smartbook-ai-panel"
+  class="smartbook-ai-panel is-hidden"
+  role="dialog"
+  aria-label="Smartbook AI"
+  aria-modal="false"
+>
+  <header class="smartbook-ai-header">
+    <div class="smartbook-ai-heading">
+      <span class="smartbook-ai-mark">✦</span>
+      <span>
+        <strong>Smartbook AI</strong>
+        <small>Nghĩ kỹ · Làm chắc · Chính xác</small>
+      </span>
+    </div>
+
+    <button
+      id="smartbook-ai-close"
+      type="button"
+      aria-label="Đóng Smartbook AI"
+    >×</button>
+  </header>
+
+  <div class="smartbook-ai-modes" role="group" aria-label="Chế độ AI">
+    <button
+      type="button"
+      data-ai-mode="action"
+      class="is-active"
+      aria-pressed="true"
+    >Thực hiện</button>
+
+    <button
+      type="button"
+      data-ai-mode="assistant"
+      aria-pressed="false"
+    >Trợ lý</button>
+  </div>
+
+  <div
+    id="smartbook-ai-messages"
+    class="smartbook-ai-messages"
+    aria-live="polite"
+  ></div>
+
+  <form id="smartbook-ai-form" class="smartbook-ai-form">
+    <textarea
+      id="smartbook-ai-input"
+      rows="2"
+      maxlength="3000"
+      placeholder="Nhập yêu cầu hoặc câu hỏi..."
+      aria-label="Nội dung gửi Smartbook AI"
+    ></textarea>
+
+    <div class="smartbook-ai-form-actions">
+      <button
+        id="smartbook-ai-mic"
+        type="button"
+        aria-label="Nhập bằng giọng nói"
+        title="Nhập bằng giọng nói"
+      >🎙</button>
+
+      <button id="smartbook-ai-send" type="submit">Gửi</button>
+    </div>
+  </form>
+
+  <p class="smartbook-ai-footnote">
+    AI phân tích và điều hướng; thao tác dữ liệu sẽ được kết nối theo từng chức năng.
+  </p>
+</section>
+
   </div>
 
   <!-- =========================================================
@@ -105,20 +189,20 @@
     <div class="modal-card auth-card">
       <button class="modal-close" id="close-auth-modal-btn" type="button" aria-label="Đóng">×</button>
       <p class="eyebrow">WELCOME TO SMARTBOOK</p>
-      <h2 id="auth-modal-title">Đăng nhập</h2>
+      <h2 id="auth-modal-title">LOGIN</h2>
       <form id="auth-form">
         <label for="auth-email">Gmail</label>
         <input id="auth-email" name="email" type="email" autocomplete="email" placeholder="name@gmail.com" required>
-        <label for="auth-password">Mật khẩu</label>
-        <input id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required>
+        <label for="auth-password">Pass</label>
+        <input id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="input pass" required>
         <div id="confirm-password-wrap" class="is-hidden">
-          <label for="auth-confirm-password">Nhập lại mật khẩu</label>
-          <input id="auth-confirm-password" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu">
+          <label for="auth-confirm-password">Confirm</label>
+          <input id="auth-confirm-password" name="confirmPassword" type="password" autocomplete="new-password" placeholder="confirmPassword">
         </div>
-        <button class="btn btn-primary btn-full" id="auth-submit-btn" type="submit">Đăng nhập</button>
+        <button class="btn btn-primary btn-full" id="auth-submit-btn" type="submit">Login</button>
       </form>
-      <p class="auth-switch" id="auth-switch-text">Chưa có tài khoản? <button id="switch-auth-mode-btn" type="button">Đăng ký</button></p>
-      <p class="auth-note">Đăng nhập và đăng ký sẽ được kết nối Firebase Authentication ở bước cấu hình tài khoản.</p>
+      <p class="auth-switch" id="auth-switch-text">Not account? <button id="switch-auth-mode-btn" type="button">Register</button></p>
+      
     </div>
   </div>
 
@@ -127,7 +211,7 @@
        ========================================================= -->
   <div id="global-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true">
     <div class="modal-card">
-      <button class="modal-close" id="close-global-modal-btn" type="button" aria-label="Đóng">×</button>
+      <button class="modal-close" id="close-global-modal-btn" type="button" aria-label="Close">×</button>
       <div id="global-modal-content"></div>
     </div>
   </div>

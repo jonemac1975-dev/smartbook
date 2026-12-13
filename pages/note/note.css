@@ -147,6 +147,11 @@
   box-shadow: 0 2px 8px rgba(42, 32, 64, 0.025);
 }
 
+.note-card.is-selected {
+  border-color: #a78bd2;
+  box-shadow: 0 0 0 2px rgba(118, 81, 181, 0.08);
+}
+
 .note-card-heading {
   display: flex;
   align-items: center;
@@ -182,6 +187,30 @@
   cursor: pointer;
 }
 
+.note-card-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.note-card-meta {
+  margin-top: 3px;
+  color: #928da0;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.note-card-preview {
+  margin-top: 5px;
+  color: #696477;
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 .note-pin-label {
   flex-shrink: 0;
   font-size: 12px;
@@ -194,12 +223,14 @@
 }
 
 .note-card-actions button {
-  padding: 7px 10px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
   border: 1px solid #eae8f0;
   border-radius: 8px;
   background: #fff;
   color: #655d75;
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 650;
   cursor: pointer;
 }
@@ -323,6 +354,11 @@
   font-weight: 750;
 }
 
+.note-form-field > span small {
+  color: #928da0;
+  font-weight: 500;
+}
+
 .note-form-field input,
 .note-form-field textarea {
   width: 100%;
@@ -428,12 +464,34 @@ body.note-modal-open {
   }
 
   .note-card-actions button {
-    padding: 6px 7px;
-    font-size: 11px;
+    width: 29px;
+    height: 29px;
+    padding: 0;
+    font-size: 14px;
   }
 
   .note-card-content {
     padding: 0 12px 14px 44px;
+  }
+
+  .note-card-heading {
+    align-items: flex-start;
+    gap: 7px;
+    padding: 10px;
+  }
+
+  .note-card-actions {
+    gap: 4px;
+  }
+
+  .note-card-actions button {
+    width: 29px;
+    height: 29px;
+    font-size: 14px;
+  }
+
+  .note-card-meta {
+    font-size: 10px;
   }
 
   .note-modal {
@@ -719,4 +777,27 @@ body.note-modal-open {
     width: 85px;
     height: 85px;
   }
+}
+
+/* SMARTBOOK MOBILE REFINEMENT - 2026-12 */
+@media (max-width: 760px) {
+  .note-page { width: 100%; }
+  .note-header { align-items: center; }
+  .note-heading { min-width: 0; }
+  .note-create-btn { min-height: 42px; flex: 0 0 auto; }
+  .note-toolbar { width: 100%; }
+  .note-search { min-height: 44px; }
+  .note-list { gap: 9px; }
+  .note-card { border-radius: 12px; }
+  .note-card-heading { min-height: 54px; }
+  .note-card-actions button { width: 36px; height: 36px; }
+  .note-modal { align-items: flex-end; padding: 8px; }
+  .note-modal-dialog {
+    width: 100%; max-height: calc(100dvh - 16px - env(safe-area-inset-bottom));
+    overflow-y: auto; padding: 16px;
+    border-radius: 17px 17px 12px 12px;
+  }
+  .note-form-field input, .note-form-field textarea { width: 100%; }
+  .note-form-actions { position: sticky; bottom: 0; background: #fff; padding-top: 10px; }
+  .note-form-actions button { min-height: 44px; }
 }

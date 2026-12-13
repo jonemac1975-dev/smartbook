@@ -1440,3 +1440,23 @@ body > .health-modal .health-modal-footer {
   cursor: wait;
   pointer-events: none;
 }
+
+/* SMARTBOOK MOBILE REFINEMENT - 2026-12 */
+@media (max-width: 760px) {
+  .health-page { padding: 10px; }
+  .health-page-header { margin-bottom: 18px; }
+  .health-section { margin-bottom: 18px; }
+  .health-section-heading { align-items: flex-start; gap: 9px; }
+  .health-section-heading h2 { font-size: 17px; }
+  .health-primary-btn, .health-cancel-btn { min-height: 42px; }
+  .health-profile-card { grid-template-columns: 1fr; gap: 15px; padding: 15px; }
+  .health-profile-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .health-card { border-radius: 13px; }
+  .health-chart-area { min-height: 190px; padding: 10px; overflow-x: auto; }
+  .health-chart-area canvas, .health-chart-area svg { max-width: none; }
+  .health-record-list { gap: 9px; }
+  .health-inline-form:not([hidden]) { padding: 13px; }
+  .health-inline-form-body { min-width: 0; }
+  .health-form-group input, .health-form-group select, .health-form-group textarea { width: 100%; min-height: 43px; }
+  .health-upload-area { min-height: 90px; }
+}

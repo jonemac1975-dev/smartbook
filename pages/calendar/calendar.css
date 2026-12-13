@@ -43,3 +43,12 @@
     border-radius: 10px;
   }
 }
+
+/* SMARTBOOK MOBILE REFINEMENT - 2026-12 */
+@media (max-width: 760px) {
+  .calendar-embed-shell {
+    height: calc(100dvh - 205px - env(safe-area-inset-bottom));
+    min-height: 390px;
+    border-radius: 12px;
+  }
+}

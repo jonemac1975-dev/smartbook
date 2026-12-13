@@ -4,8 +4,8 @@
   <header class="person-page-header">
     <div>
       <span class="person-eyebrow">SMARTBOOK / MY PROFILE</span>
-      <h1>Hồ sơ cá nhân</h1>
-      <p>Quản lý thông tin cá nhân và giấy tờ tùy thân của bạn.</p>
+      <h1>Personal profile</h1>
+      <p>Manage your personal information and identification documents.</p>
     </div>
   </header>
 
@@ -15,15 +15,15 @@
 
     <div class="person-access-content">
       <div class="person-access-heading-row">
-        <h2 id="person-access-heading">Trạng thái tài khoản</h2>
+        <h2 id="person-access-heading">Account status</h2>
 
         <span id="person-account-status" class="person-access-status pending">
-          Đang kiểm tra...
+          Pending...
         </span>
       </div>
 
       <p id="person-account-message">
-        Đang tải thông tin tài khoản.
+        Loading account information.
       </p>
 
       <div class="person-access-meta">
@@ -32,8 +32,8 @@
       </div>
 
       <div class="person-access-meta">
-        <span>Vai trò:</span>
-        <strong id="person-account-role">Người dùng</strong>
+        <span>Role:</span>
+        <strong id="person-account-role">User</strong>
       </div>
     </div>
   </section>
@@ -44,8 +44,8 @@
     <div class="person-section-header">
       <div>
         <span class="person-section-kicker">PERSONAL PROFILE</span>
-        <h2 id="person-profile-heading">Thông tin cá nhân</h2>
-        <p>Thông tin cơ bản của bạn được bảo vệ bằng Vault.</p>
+        <h2 id="person-profile-heading">Personal information</h2>
+        <p>Your basic information is protected by Vault.</p>
       </div>
 
       <button
@@ -53,7 +53,7 @@
         class="person-primary-btn"
         type="button"
       >
-        <span>✎</span> Cập nhật
+        <span>✎</span> Update
       </button>
     </div>
 
@@ -64,18 +64,18 @@
         <div
           id="person-profile-avatar"
           class="person-avatar"
-          aria-label="Ảnh đại diện"
+          aria-label="Avata"
         >
           <span>👤</span>
         </div>
 
         <div class="person-profile-name">
-          <span class="person-status">HỒ SƠ CÁ NHÂN</span>
+          <span class="person-status">PERSONAL PROFILE</span>
 
-          <h3 id="person-profile-name">Chưa cập nhật họ tên</h3>
+          <h3 id="person-profile-name">Not yet updated</h3>
 
           <p id="person-profile-subtitle">
-            Chưa có thông tin cá nhân
+            Full name not yet updated
           </p>
         </div>
       </div>
@@ -84,28 +84,28 @@
       <div class="person-info-grid">
 
         <div class="person-info-item">
-          <span>Giới tính</span>
-          <strong id="person-profile-gender">Chưa cập nhật</strong>
+          <span>Sex</span>
+          <strong id="person-profile-gender">Not yet updated</strong>
         </div>
 
         <div class="person-info-item">
-          <span>Ngày sinh</span>
-          <strong id="person-profile-birth-date">Chưa cập nhật</strong>
+          <span>Date of birth</span>
+          <strong id="person-profile-birth-date">Not yet updated</strong>
         </div>
 
         <div class="person-info-item">
-          <span>Nhóm máu</span>
-          <strong id="person-profile-blood-group">Chưa cập nhật</strong>
+          <span>Blood type</span>
+          <strong id="person-profile-blood-group">Not yet updated</strong>
         </div>
 
         <div class="person-info-item person-info-wide">
-          <span>Địa chỉ thường trú</span>
-          <strong id="person-profile-address">Chưa cập nhật</strong>
+          <span>Address</span>
+          <strong id="person-profile-address">Not yet updated</strong>
         </div>
 
         <div class="person-info-item person-info-wide">
-          <span>Liên kết VNeID</span>
-          <strong id="person-profile-vnid">Chưa cập nhật</strong>
+          <span>Link VNeID</span>
+          <strong id="person-profile-vnid">Not yet updated</strong>
         </div>
 
       </div>
@@ -116,8 +116,8 @@
   <form id="person-edit-form" class="person-edit-form" hidden>
 
     <div class="person-edit-heading">
-      <h3>Chỉnh sửa thông tin cá nhân</h3>
-      <p>Thông tin được mã hóa trước khi lưu trữ.</p>
+      <h3>Edit personal information</h3>
+      <p>Information is encrypted before being stored.</p>
     </div>
 
     <div class="person-edit-grid">
@@ -130,7 +130,7 @@
           <img
             id="person-edit-avatar-preview"
             src=""
-            alt="Xem trước ảnh đại diện"
+            alt="Preview Avatar"
             hidden
           >
 
@@ -141,7 +141,7 @@
         <div class="person-edit-avatar-controls">
 
           <label for="person-edit-avatar-file">
-            Ảnh đại diện
+            Avatar
           </label>
 
           <input
@@ -154,7 +154,7 @@
             id="person-remove-avatar-btn"
             type="button"
           >
-            Gỡ ảnh đại diện
+            Delete
           </button>
 
           <p>Chọn ảnh JPG, PNG hoặc WebP.</p>
@@ -163,46 +163,46 @@
       </div>
 
       <label>
-        Họ và tên
+        Full name
         <input
           id="person-edit-name"
           type="text"
           maxlength="100"
           autocomplete="name"
-          placeholder="Nhập họ và tên"
+          placeholder="Input full name"
         >
       </label>
 
       <label>
-        Số điện thoại
+        Tel No
         <input
           id="person-edit-phone"
           type="tel"
           maxlength="20"
           autocomplete="tel"
-          placeholder="Nhập số điện thoại"
+          placeholder="Input tel number"
         >
       </label>
 
       <label>
-        Giới tính
+        Sex
         <select id="person-edit-gender">
-          <option value="">Chọn giới tính</option>
-          <option value="Nam">Nam</option>
-          <option value="Nữ">Nữ</option>
-          <option value="Khác">Khác</option>
+          <option value="">Choose sex</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="other">other</option>
         </select>
       </label>
 
       <label>
-        Ngày sinh
+        Date of birth
         <input id="person-edit-birth-date" type="date">
       </label>
 
       <label>
-        Nhóm máu
+        Blood type
         <select id="person-edit-blood-group">
-          <option value="">Chưa xác định</option>
+          <option value="">Undetermined</option>
           <option value="A+">A+</option>
           <option value="A-">A-</option>
           <option value="B+">B+</option>
@@ -215,23 +215,23 @@
       </label>
 
       <label class="person-edit-wide">
-        Địa chỉ thường trú
+        Address
         <textarea
           id="person-edit-address"
           rows="3"
           maxlength="500"
           autocomplete="street-address"
-          placeholder="Nhập địa chỉ thường trú"
+          placeholder="input address"
         ></textarea>
       </label>
 
       <label class="person-edit-wide">
-        Liên kết VNeID
+        Link VNeID
         <input
           id="person-edit-vnid"
           type="text"
           maxlength="100"
-          placeholder="Nhập thông tin VNeID"
+          placeholder="input link VNeID"
         >
       </label>
 
@@ -240,11 +240,11 @@
     <div class="person-edit-actions">
 
       <button id="person-cancel-edit-btn" type="button">
-        Hủy
+        Cancel
       </button>
 
       <button id="person-save-edit-btn" type="submit">
-        Lưu thông tin
+        Save
       </button>
 
     </div>
@@ -266,11 +266,11 @@
         <span class="person-section-kicker">IDENTITY DOCUMENTS</span>
 
         <h2 id="person-documents-heading">
-          Các loại giấy tờ tùy thân
+          Identification documents
         </h2>
 
         <p>
-          Lưu trữ và quản lý hình ảnh giấy tờ cá nhân an toàn.
+          Securely store and manage images of personal documents.
         </p>
       </div>
 
@@ -279,7 +279,7 @@
         class="person-primary-btn"
         type="button"
       >
-        <span>＋</span> Thêm giấy tờ
+        <span>＋</span> Add
       </button>
 
     </div>
@@ -301,11 +301,11 @@
         <div class="person-empty-state">
           <div class="person-empty-icon">▤</div>
 
-          <h3>Chưa có giấy tờ nào</h3>
+          <h3>No documents yet</h3>
 
           <p>
-            Các loại giấy tờ như CCCD, hộ chiếu, bằng lái xe...
-            sẽ được hiển thị tại đây sau khi bạn thêm.
+            Documents such as your national ID card, passport, driver's license, etc.,
+            will be displayed here once you have added them.
           </p>
         </div>
 
@@ -331,10 +331,10 @@
         <div>
           <span class="person-section-kicker">IDENTITY DOCUMENTS</span>
 
-          <h2 id="person-document-modal-title">Thêm giấy tờ</h2>
+          <h2 id="person-document-modal-title">Add documents</h2>
 
           <p>
-            Chọn loại giấy tờ và thêm hình ảnh cần lưu trữ.
+            Select the document type and add the images you wish to store.
           </p>
         </div>
 
@@ -342,7 +342,7 @@
           id="person-document-close-btn"
           type="button"
           class="person-modal-close"
-          aria-label="Đóng"
+          aria-label="Close"
         >
           ×
         </button>
@@ -354,18 +354,18 @@
         <div class="person-form-group">
 
           <label for="person-document-type">
-            Loại giấy tờ
+            Type of document
           </label>
 
           <select id="person-document-type" required>
-            <option value="">-- Chọn loại giấy tờ --</option>
-            <option value="cccd">Căn cước công dân</option>
-            <option value="passport">Hộ chiếu</option>
-            <option value="driver_license">Giấy phép lái xe</option>
-            <option value="birth_certificate">Giấy khai sinh</option>
-            <option value="health_insurance">Bảo hiểm y tế</option>
-            <option value="certificate">Bằng cấp, chứng chỉ</option>
-            <option value="other">Giấy tờ khác</option>
+            <option value="">-- choose type of document --</option>
+            <option value="cccd">Citizen Identity Card</option>
+            <option value="passport">Passport</option>
+            <option value="driver_license">Driver license</option>
+            <option value="birth_certificate">Birth certificate</option>
+            <option value="health_insurance">Health insurance</option>
+            <option value="certificate">certificate</option>
+            <option value="other">other</option>
           </select>
 
         </div>
@@ -373,12 +373,12 @@
         <div class="person-form-group person-document-images-group">
 
           <label for="person-document-images">
-            Hình ảnh giấy tờ
+            Images of documents
           </label>
 
           <p class="person-document-hint">
-            Có thể chọn nhiều ảnh cùng lúc hoặc bổ sung ảnh
-            trong những lần tiếp theo. Không giới hạn số lượng ảnh.
+            You can select multiple photos at once or add more photos
+             at a later time.
           </p>
 
           <label
@@ -386,8 +386,8 @@
             class="person-document-upload-area"
           >
             <span class="person-document-upload-icon">＋</span>
-            <strong>Chọn hình ảnh</strong>
-            <span>JPG, PNG hoặc WebP</span>
+            <strong>Choose images</strong>
+            <span>JPG, PNG or WebP</span>
           </label>
 
           <input
@@ -420,7 +420,7 @@
             type="button"
             class="person-secondary-btn"
           >
-            Hủy
+            Cancel
           </button>
 
           <button
@@ -428,7 +428,7 @@
             type="submit"
             class="person-primary-btn"
           >
-            Lưu giấy tờ
+            Save
           </button>
 
         </div>
@@ -441,7 +441,7 @@
   <!-- FOOTER -->
   <footer class="person-page-footer">
     <span>SMARTBOOK</span>
-    <span>Thông tin cá nhân của bạn</span>
+    <span>Your personal information</span>
   </footer>
 
 </section>

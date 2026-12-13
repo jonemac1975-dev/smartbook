@@ -3696,8 +3696,6 @@ async function mapPeopleRemoveMyAvatar() {
       result.message || "Không thể xóa avatar chia sẻ."
     );
   }
-
-  console.log("Smartbook Map: Đã xóa avatar chia sẻ.");
 }
 
 

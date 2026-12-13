@@ -77,6 +77,10 @@
           <label for="health-bp-date">Ngày đo <b>*</b></label>
           <input type="date" id="health-bp-date" required>
         </div>
+	<div class="health-form-group">
+  	<label for="health-bp-time">Giờ đo <b>*</b></label>
+  	<input type="time" id="health-bp-time" required>
+	</div>
 
         <div class="health-form-row">
           <div class="health-form-group">
@@ -126,16 +130,10 @@
           <p>Theo dõi biến động các chỉ số sức khỏe.</p>
         </div>
         <div class="health-chart-week-controls">
-  	<span>Theo dõi từng tuần</span>
+  	<span id="health-chart-mode-label">Theo dõi theo tuần</span>
 	</div>
       </div>
-
-      <div class="health-chart-legend">
-        <span><i class="legend-systolic"></i> Tâm thu</span>
-        <span><i class="legend-diastolic"></i> Tâm trương</span>
-        <span><i class="legend-pulse"></i> Nhịp tim</span>
-      </div>
-
+      
       <div class="health-chart-area" id="health-bp-chart">
         <div class="health-empty-chart">
           <div class="health-chart-icon">⌁</div>

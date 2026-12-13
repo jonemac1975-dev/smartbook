@@ -1751,3 +1751,484 @@
     transition-duration: .01ms !important;
   }
 }
+
+/* =========================================================
+   WORK 4-LEVEL HIERARCHY: PROJECT > SUBTASK > DAY > ITEM
+   ========================================================= */
+.work-tree-project {
+  border-bottom: 1px solid var(--work-border);
+  padding: 5px 0;
+}
+.work-tree-project-row,
+.work-subtask-header,
+.work-tree-day-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.work-tree-select,
+.work-tree-subtask,
+.work-subtask-title-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
+  padding: 9px 10px;
+  color: var(--work-text);
+  background: transparent;
+  border: 0;
+  border-radius: 9px;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+.work-tree-select span:nth-child(2),
+.work-tree-subtask span:nth-child(2),
+.work-subtask-title-btn strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+.work-tree-select:hover,
+.work-tree-subtask:hover,
+.work-tree-subtask.active,
+.work-subtask-title-btn:hover {
+  background: #fff3e6;
+  color: var(--work-orange-dark);
+}
+.work-tree-project.active > .work-tree-project-row .work-tree-select {
+  background: #fff3e6;
+  color: var(--work-orange-dark);
+  font-weight: 750;
+}
+.work-tree-select b,
+.work-tree-subtask small,
+.work-subtask-title-btn small {
+  color: var(--work-muted);
+  font-size: 11px;
+  flex: 0 0 auto;
+}
+.work-tree-add,
+.work-subtask-actions button,
+.work-tree-delete-day {
+  border: 1px solid var(--work-border);
+  background: #fff;
+  color: var(--work-muted);
+  border-radius: 8px;
+  padding: 6px 9px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.work-tree-add:hover,
+.work-subtask-actions button:hover {
+  color: var(--work-orange-dark);
+  border-color: #f6c28e;
+  background: #fff8f0;
+}
+.work-tree-subtask {
+  padding-left: 30px;
+  font-size: 12px;
+}
+.work-subtask-card {
+  margin: 13px 0;
+  padding: 13px;
+  border: 1px solid var(--work-border);
+  border-radius: 13px;
+  background: #fff;
+}
+.work-subtask-card.selected {
+  border-color: #f2b777;
+  box-shadow: 0 0 0 2px #f28c2810;
+}
+.work-subtask-header {
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.work-subtask-title-btn {
+  width: auto;
+  flex: 1;
+  font-size: 14px;
+  font-weight: 750;
+}
+.work-subtask-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.work-subtask-days {
+  display: grid;
+  gap: 9px;
+}
+.work-subtask-card .work-task-day {
+  margin: 0;
+  padding: 11px;
+  background: #fafbfe;
+  border: 1px solid #eceef4;
+  border-radius: 10px;
+}
+.work-tree-day-heading {
+  margin-bottom: 8px;
+}
+.work-tree-delete-day {
+  color: var(--work-red);
+}
+.work-subtask-card .work-day-progress-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 7px 0;
+  font-size: 13px;
+}
+.work-subtask-card .work-day-progress-item input {
+  margin-top: 3px;
+}
+.work-legacy-progress {
+  margin: 10px 0 15px;
+  padding: 12px;
+  border: 1px dashed #d8dbe5;
+  border-radius: 11px;
+}
+.work-legacy-progress h4 {
+  margin: 0 0 10px;
+  color: var(--work-muted);
+  font-size: 12px;
+}
+.work-form-group[hidden],
+.work-progress-heading[hidden] {
+  display: none !important;
+}
+#work-topic-children[hidden] {
+  display: none !important;
+}
+@media (max-width: 760px) {
+  .work-subtask-header { align-items: flex-start; }
+  .work-subtask-actions { width: 100%; padding-left: 28px; }
+  .work-subtask-actions button { flex: 1; }
+}
+
+/* Work hierarchy: danh sách ngày độc lập với ngày hiện hành */
+.work-day-list-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid #e7eaf1;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--work-text, #303447);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .18s, background .18s, box-shadow .18s;
+}
+.work-day-list-item:hover {
+  border-color: #9bc9e8;
+  background: #f7fbff;
+}
+.work-day-list-item.active {
+  border-color: #2695d6;
+  background: #f0f8ff;
+  box-shadow: 0 0 0 2px #2695d615;
+}
+.work-day-list-date {
+  font-size: 13px;
+  font-weight: 800;
+}
+.work-day-list-item small {
+  color: #85899a;
+  font-size: 11px;
+}
+.work-day-list-indicator {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  color: #3985b5;
+  font-size: 11px;
+  font-weight: 700;
+}
+.work-day-list-item.active .work-day-list-indicator {
+  color: #1675b5;
+}
+.work-selected-day {
+  margin-top: 12px;
+}
+.work-selected-day [data-select-work-day] {
+  display: none;
+}
+
+/* =========================================================
+   WORK UI – hierarchy refresh (phase 2)
+   Keep existing component hooks; improve clarity and responsive layout.
+   ========================================================= */
+.work-page {
+  --work-background: #f3f6fb;
+  --work-surface: #fff;
+  --work-border: #e3eaf3;
+  --work-text: #17243a;
+  --work-muted: #718096;
+  --work-blue: #1769aa;
+  --work-orange: #ed8a24;
+  --work-orange-dark: #c96b12;
+  --work-orange-light: #fff4e8;
+  padding: clamp(12px, 2vw, 24px);
+  border-radius: 18px;
+}
+.work-header {
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.work-header h1 { color: #142b49; letter-spacing: -.025em; }
+.work-header p { margin-top: 6px; line-height: 1.55; }
+.work-primary-btn {
+  background: #155a96;
+  border-color: #155a96;
+  border-radius: 10px;
+  box-shadow: 0 5px 14px rgba(21,90,150,.14);
+}
+.work-primary-btn:hover { background: #104a7d; }
+.work-secondary-btn { border-radius: 9px; }
+.work-overview { gap: 12px; margin-bottom: 18px; }
+.work-stat-card {
+  border-radius: 13px;
+  box-shadow: 0 3px 12px rgba(27,53,87,.035);
+}
+.work-toolbar {
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.work-search, .work-toolbar select {
+  min-height: 42px;
+  border-radius: 10px;
+}
+.work-layout { align-items: start; gap: 16px; }
+.work-sidebar, .work-main {
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(27,53,87,.045);
+}
+.work-sidebar { padding: 16px; }
+.work-main { min-width: 0; padding: clamp(12px, 1.8vw, 20px); }
+.work-sidebar-heading h2, .work-main-heading h2 { color: #1a3556; }
+.work-topic-item, .work-tree-select { border-radius: 9px; }
+.work-tree-project {
+  margin: 5px 0;
+  padding: 5px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+}
+.work-tree-project.active {
+  background: #f2f7fc;
+  border-color: #dce9f5;
+}
+.work-tree-project-row { gap: 5px; }
+.work-tree-select { min-width: 0; }
+.work-tree-select span:nth-child(2) {
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.work-task-card {
+  overflow: hidden;
+  border: 1px solid #e2eaf3;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(27,53,87,.035);
+}
+.work-task-card + .work-task-card { margin-top: 14px; }
+.work-task-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  background: #fbfdff;
+}
+.work-task-expand { flex: 1 1 240px; min-width: 0; }
+.work-task-title { color: #173a60; font-weight: 750; }
+.work-task-category { display: block; margin-top: 4px; color: #78879a; font-size: 12px; }
+.work-task-actions, .work-subtask-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.work-task-actions button, .work-subtask-actions button,
+.work-tree-add, .work-tree-delete-day {
+  border-radius: 8px;
+}
+.work-task-details { padding: 14px 16px 16px; }
+.work-subtask-card {
+  margin-top: 12px;
+  padding: 13px;
+  border: 1px solid #e5edf5;
+  border-radius: 11px;
+  background: #fcfdff;
+}
+.work-subtask-card.selected {
+  border-color: #b9d5ec;
+  background: #f7fbff;
+}
+.work-subtask-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.work-subtask-title-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  text-align: left;
+}
+.work-subtask-title-btn strong { color: #244768; overflow-wrap: anywhere; }
+.work-subtask-title-btn small { color: #78879a; }
+.work-subtask-days {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 9px;
+  margin: 12px 0;
+}
+.work-day-list-item {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #dfe8f1;
+  border-radius: 10px;
+  background: #fff;
+  text-align: left;
+  transition: border-color .15s, background .15s, box-shadow .15s;
+}
+.work-day-list-item:hover { border-color: #8db9dc; background: #f6fbff; }
+.work-day-list-item.active {
+  border-color: #287db8;
+  background: #edf6fd;
+  box-shadow: inset 0 0 0 1px #287db8;
+}
+.work-day-list-date { color: #1e4569; font-weight: 750; }
+.work-day-list-item small { color: #738398; }
+.work-day-list-indicator { color: #2875aa; font-size: 11px; font-weight: 650; }
+.work-no-day {
+  margin: 10px 0 2px;
+  padding: 12px;
+  border-radius: 9px;
+  background: #f4f7fa;
+  color: #718096;
+  font-size: 13px;
+}
+.work-selected-day {
+  margin-top: 12px;
+  padding: 13px;
+  border: 1px solid #dce8f2;
+  border-radius: 11px;
+  background: #fff;
+}
+.work-task-day { border-radius: 9px; }
+.work-modal-dialog { border-radius: 16px; overflow: hidden; }
+.work-modal-header { background: #f7faff; }
+.work-modal-header h2 { color: #173a60; }
+.work-modal-body { max-height: min(72vh, 780px); overflow-y: auto; }
+.work-form-group input, .work-form-group select { border-radius: 9px; }
+.work-day-editor {
+  padding: 14px;
+  border: 1px solid #dfe8f1;
+  border-radius: 11px;
+  background: #fbfdff;
+}
+.work-day-editor + .work-day-editor { margin-top: 12px; }
+.work-rich-editor { min-height: 110px; border-radius: 8px; }
+.work-modal-footer { position: sticky; bottom: 0; background: #fff; }
+
+@media (max-width: 820px) {
+  .work-layout { grid-template-columns: 1fr; }
+  .work-sidebar { width: 100%; }
+  .work-sidebar.collapsed { display: none; }
+  .work-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .work-page { padding: 10px; border-radius: 12px; }
+  .work-header { align-items: stretch; flex-direction: column; }
+  .work-header .work-primary-btn { width: 100%; justify-content: center; }
+  .work-toolbar { display: grid; grid-template-columns: 1fr 1fr; }
+  .work-search { grid-column: 1 / -1; }
+  .work-toolbar select { width: 100%; min-width: 0; }
+  .work-overview { gap: 8px; }
+  .work-stat-card { min-width: 0; padding: 11px; }
+  .work-stat-card strong { font-size: 20px; }
+  .work-main-heading { align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+  .work-main-heading .work-secondary-btn { width: 100%; justify-content: center; }
+  .work-task-card-header { align-items: flex-start; }
+  .work-task-actions { width: 100%; }
+  .work-task-actions button { flex: 1; }
+  .work-subtask-header { align-items: flex-start; }
+  .work-subtask-actions { width: 100%; }
+  .work-subtask-actions button { flex: 1; }
+  .work-subtask-days { grid-template-columns: 1fr; }
+  .work-day-list-item { grid-template-columns: 1fr auto; align-items: center; }
+  .work-day-list-item small { grid-column: 1; }
+  .work-day-list-indicator { grid-column: 2; grid-row: 1 / span 2; }
+  .work-modal { padding: 8px; }
+  .work-modal-dialog { width: 100%; max-height: calc(100dvh - 16px); }
+  .work-modal-body { max-height: calc(100dvh - 170px); }
+  .work-form-row { grid-template-columns: 1fr; }
+  .work-modal-footer { gap: 8px; }
+}
+
+
+/* Work preview + inline date rows */
+.work-subtask-days.work-subtask-day-list {
+  display: flex;
+  flex-direction: column;
+  grid-template-columns: none;
+  gap: 9px;
+}
+.work-day-inline-row { min-width: 0; width: 100%; }
+.work-day-inline-row > .work-selected-day { margin: 8px 0 12px; }
+.work-task-actions button[data-preview-project],
+.work-subtask-actions button[data-preview-subtask] {
+  color: #1769aa;
+  border-color: #c9dced;
+  background: #f4f9fd;
+}
+.work-task-actions button[data-export-project-pdf] {
+  color: #c96b12;
+  border-color: #f2d2b2;
+  background: #fff8f0;
+}
+.work-day-inline-row .work-selected-day .work-tree-day-actions { display: flex; }
+@media (max-width: 560px) {
+  .work-subtask-days.work-subtask-day-list { display: flex; }
+  .work-day-inline-row .work-selected-day { padding: 10px; }
+}
+
+/* SMARTBOOK MOBILE REFINEMENT - 2026-12 */
+@media (max-width: 760px) {
+  .work-page { padding: 9px; }
+  .work-header { gap: 10px; margin-bottom: 14px; }
+  .work-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work-stat-card { border-radius: 12px; }
+  .work-toolbar { gap: 8px; }
+  .work-search { min-height: 43px; }
+  .work-toolbar select { min-height: 42px; }
+  .work-sidebar, .work-main { border-radius: 13px; }
+  .work-topic-item { min-height: 43px; }
+  .work-task-card, .work-subtask-card { overflow: hidden; }
+  .work-task-actions button, .work-subtask-actions button { min-height: 40px; }
+  .work-modal { padding: 7px; }
+  .work-modal-dialog {
+    width: 100%; max-height: calc(100dvh - 14px - env(safe-area-inset-bottom));
+    margin: 7px auto;
+  }
+  .work-modal-body { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .work-modal-footer { position: sticky; bottom: 0; background: #fff; padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+  .work-modal-footer button { min-height: 43px; }
+  .work-rich-editor { min-height: 120px; overflow-wrap: anywhere; }
+  .work-day-inline-row, .work-selected-day { min-width: 0; }
+}
+@media (max-width: 380px) {
+  .work-overview { gap: 6px; }
+  .work-stat-card { padding: 9px; }
+  .work-stat-card small { font-size: 10px; }
+  .work-stat-card strong { font-size: 18px; }
+}

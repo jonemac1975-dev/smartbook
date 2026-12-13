@@ -3691,3 +3691,31 @@ button#chat-sticker-toggle.chat-sticker-button:hover {
     border-radius: 15px;
   }
 }
+
+/* SMARTBOOK MOBILE REFINEMENT - 2026-12 */
+@media (max-width: 650px) {
+  .chat-page { min-width: 0; }
+  .chat-page-heading { align-items: center; }
+  .chat-heading-actions { flex: 0 0 auto; }
+  .chat-workspace {
+    height: min(760px, calc(100dvh - 205px - env(safe-area-inset-bottom)));
+    min-height: 410px;
+    border-radius: 12px;
+  }
+  .chat-sidebar.is-member-list-expanded { flex-basis: 38%; height: 38%; min-height: 155px; }
+  .chat-conversation-header { gap: 5px; }
+  .chat-conversation-info h2 { font-size: 13px; }
+  .chat-conversation-actions { flex: 0 0 auto; }
+  .chat-conversation-actions .chat-icon-button { width: 32px; height: 34px; }
+  .chat-composer { align-items: flex-end; gap: 4px; padding: 7px; }
+  .chat-composer-tools { gap: 0; }
+  .chat-composer-tools .chat-icon-button { width: 31px; min-width: 31px; height: 38px; }
+  .chat-message-input-wrap { flex: 1 1 auto; }
+  .chat-message-input-wrap textarea, #chat-message-input { min-height: 40px; max-height: 110px; font-size: 16px; }
+  .chat-send-button { min-width: 40px; min-height: 40px; }
+}
+@media (max-width: 380px) {
+  .chat-workspace { height: calc(100dvh - 190px - env(safe-area-inset-bottom)); min-height: 390px; }
+  .chat-composer-tools .chat-icon-button { width: 27px; min-width: 27px; }
+  .chat-conversation-actions .chat-icon-button { width: 29px; }
+}

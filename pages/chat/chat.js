@@ -306,12 +306,7 @@ async function chatProfileLoad() {
 
        chatProfileRenderMyAccount();
 
-    console.log("[Chat Profile] Đã tải hồ sơ:", {
-      nickname: chatProfileCurrent.nickname,
-      hasAvatar: !!chatProfileCurrent.avatarUrl
-    });
-
-  } catch (error) {
+      } catch (error) {
     console.error("[Chat Profile] Lỗi tải hồ sơ:", error);
     chatProfileShowStatus("Không thể tải hồ sơ Chat.", true);
   }
@@ -424,14 +419,7 @@ async function chatProfileSave(event) {
     chatProfileRenderMyAccount();
     chatProfileShowStatus("Đã lưu hồ sơ Chat thành công.");
 
-    console.log("[Chat Profile] Đã lưu:", {
-      uid: user.uid,
-      nickname,
-      avatarPublicId,
-      hasAvatar: !!avatarUrl
-    });
-
-    setTimeout(() => {
+        setTimeout(() => {
       chatProfileClose();
     }, 700);
 
@@ -752,12 +740,7 @@ async function chatLoadCurrentProfile(user) {
       ""
   };
 
-  console.log(
-    "[Smartbook Chat] Hồ sơ người gửi:",
-    chatCurrentProfile
-  );
-
-  return account;
+    return account;
 }
 
 
@@ -803,12 +786,7 @@ async function chatMarkRoomRead(type, roomId) {
       );
     }
 
-    console.log("[Chat Read State] Đã đánh dấu:", {
-      type,
-      roomId
-    });
-
-    // Báo cho bộ đếm toàn ứng dụng cập nhật mốc đã đọc.
+        // Báo cho bộ đếm toàn ứng dụng cập nhật mốc đã đọc.
     window.dispatchEvent(
       new CustomEvent("smartbook:chat-room-read", {
         detail: {
@@ -1177,21 +1155,6 @@ function chatRenderMessages(snapshot) {
 
   // Bắt đầu một lượt render mới, quản lý các media đang tải.
   const mediaRenderToken = chatMediaManager?.beginRender();
-
-console.log("[Chat Media Debug]", {
-  type: chatCurrentType,
-  roomId: chatCurrentRoomId,
-  documents: snapshot.size,
-  mediaMessages: snapshot.docs.filter(doc => {
-    const data = doc.data();
-    return !data.recalled &&
-      Array.isArray(data.media) &&
-      data.media.length > 0;
-  }).length,
-  renderToken: mediaRenderToken,
-  mediaManagerReady: !!chatMediaManager
-});
-
   container.replaceChildren();
 
   if (snapshot.empty) {
@@ -1654,12 +1617,6 @@ await chatLoadMembers();
 
     // Mặc định luôn mở Chat chung.
     chatOpenGeneral();
-
-    console.log(
-      "[Smartbook Chat] Đã khởi tạo:",
-      user.uid
-    );
-
   } catch (error) {
     console.error(
       "[Smartbook Chat] Không thể khởi tạo:",

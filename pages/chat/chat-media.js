@@ -217,15 +217,6 @@ let uploading = false;
   ------------------------------------------------------- */
   async function renderMessageMedia(mediaItems, host, token) {
 
-console.log("[Chat Media Render]", {
-  token,
-  currentVersion: renderVersion,
-  valid: token === renderVersion,
-  mediaCount: Array.isArray(mediaItems)
-    ? mediaItems.length
-    : 0
-});
-
     if (!host || token !== renderVersion) return;
 
     const items = Array.isArray(mediaItems)

@@ -1261,5 +1261,15 @@
   }
 }
 
-
-
+/* SMARTBOOK MOBILE REFINEMENT - 2026-12 */
+@media (max-width: 760px) {
+  .person-page { padding: 10px; }
+  .person-page-header { margin-bottom: 18px; }
+  .person-section { margin-bottom: 17px; }
+  .person-section-header { align-items: flex-start; gap: 9px; }
+  .person-primary-btn, .person-secondary-btn { min-height: 42px; }
+  .person-profile-card { grid-template-columns: 1fr; padding: 15px; }
+  .person-info-grid { grid-template-columns: 1fr 1fr; }
+  .person-modal { padding: 8px; }
+  .person-modal-dialog { width: 100%; max-height: calc(100dvh - 16px - env(safe-area-inset-bottom)); overflow-y: auto; }
+}

@@ -97,7 +97,7 @@ function personFormatDate(value) {
   const date = new Date(value);
 
   if (Number.isNaN(date.getTime())) {
-    return "Chưa cập nhật";
+    return "Not yet updated";
   }
 
   return date.toLocaleDateString("vi-VN");
@@ -226,7 +226,7 @@ function personSetButtonBusy(button, busy, busyText, normalText) {
     button.setAttribute("aria-busy", "true");
   } else {
     button.disabled = false;
-    button.textContent = normalText || button.dataset.normalText || "Lưu";
+    button.textContent = normalText || button.dataset.normalText || "Save";
     button.removeAttribute("aria-busy");
   }
 }
@@ -394,20 +394,20 @@ function personRenderStatus(account = {}) {
 
   const statusMap = {
     pending: {
-      label: "Chờ duyệt",
-      message: "Tài khoản đang chờ quản trị viên phê duyệt."
+      label: "Awaiting approval",
+      message: "Account awaiting administrator approval."
     },
     approved: {
-      label: "Đã được duyệt",
-      message: "Tài khoản đã được kích hoạt."
+      label: "Approved",
+      message: "The account has been activated."
     },
     rejected: {
-      label: "Không được duyệt",
-      message: "Tài khoản chưa được quản trị viên chấp thuận."
+      label: "Not approved",
+      message: "Account has not been approved by an administrator."
     },
     suspended: {
-      label: "Đang bị khóa",
-      message: "Tài khoản hiện đang bị tạm khóa."
+      label: "Currently locked",
+      message: "The account is currently temporarily locked.."
     }
   };
 
@@ -417,7 +417,7 @@ function personRenderStatus(account = {}) {
   personSetText("person-account-message", item.message);
   personSetText(
     "person-account-email",
-    account.email || "Chưa xác định"
+    account.email || "Undetermined"
   );
   personSetText("person-account-role", account.role || "member");
 
@@ -443,7 +443,7 @@ function personRenderAvatar(url) {
     const image = document.createElement("img");
 
     image.src = url;
-    image.alt = "Ảnh đại diện";
+    image.alt = "Avatar";
     image.className = "person-avatar-image";
 
     avatar.appendChild(image);
@@ -462,17 +462,17 @@ function personRenderAvatar(url) {
 function personRenderProfile(profile = {}) {
   personSetText(
     "person-profile-name",
-    profile.name || "Chưa cập nhật"
+    profile.name || "Not yet updated"
   );
 
   personSetText(
     "person-profile-subtitle",
-    profile.phone || "Chưa cập nhật số điện thoại"
+    profile.phone || "Not yet updated phone No"
   );
 
   personSetText(
     "person-profile-gender",
-    profile.gender || "Chưa cập nhật"
+    profile.gender || "Not yet updated"
   );
 
   personSetText(
@@ -482,12 +482,12 @@ function personRenderProfile(profile = {}) {
 
   personSetText(
     "person-profile-blood-group",
-    profile.bloodGroup || "Chưa cập nhật"
+    profile.bloodGroup || "Not yet updated"
   );
 
   personSetText(
     "person-profile-address",
-    profile.address || "Chưa cập nhật"
+    profile.address || "Not yet updated"
   );
 
   // Hiển thị liên kết VNeID dưới dạng đường dẫn có thể truy cập.
@@ -507,10 +507,10 @@ function personRenderProfile(profile = {}) {
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       link.textContent = vnidValue;
-      link.title = "Mở Cổng dịch vụ công VNeID";
+      link.title = "Open the Public Service Portal VNeID";
       vnidElement.appendChild(link);
     } else {
-      vnidElement.textContent = "Chưa cập nhật";
+      vnidElement.textContent = "Not yet updated";
     }
   }
 
@@ -534,7 +534,7 @@ function personRenderLockedProfile() {
   personRenderDocuments();
 
   personSetEditMessage(
-    "Hãy mở khóa Vault để xem hoặc chỉnh sửa hồ sơ cá nhân."
+    "Unlock the Vault to view or edit your personal profile."
   );
 }
 
@@ -584,7 +584,7 @@ async function personLoadPrivateData() {
       await personRenderDocuments();
 
       personSetEditMessage(
-        "Hồ sơ riêng tư chưa được khởi tạo. Hãy cập nhật hồ sơ để bắt đầu lưu bằng mã hóa Vault."
+        "The private profile has not been initialized yet. Please update your profile to begin saving data using Vault encryption."
       );
 
       return true;
@@ -614,14 +614,14 @@ async function personLoadPrivateData() {
     return true;
 
   } catch (error) {
-    console.error("[Person] Không thể tải hồ sơ:", error);
+    console.error("[Person] Unable to load profile:", error);
 
     personPrivateLoaded = false;
 
     personSetEditMessage(
       error.message === "PERSON_DECRYPT_FAILED"
-        ? "Không thể giải mã hồ sơ. Hãy kiểm tra Vault đang mở đúng khóa."
-        : "Không thể tải dữ liệu riêng tư."
+        ? "Unable to decrypt the file. Please check that the Vault is unlocked with the correct key."
+        : "Unable to load private data."
     );
 
     return false;
@@ -712,7 +712,7 @@ export async function personGetMapShareProfile() {
 
   const displayName =
     personPrivateData.profile?.name?.trim() ||
-    "Thành viên Smartbook";
+    "Member Smartbook";
 
   if (!avatar) {
     throw new Error("PERSON_AVATAR_NOT_FOUND");
@@ -781,11 +781,11 @@ async function personLoadProfile(user) {
     }
 
   } catch (error) {
-    console.error("[Person] Lỗi tải tài khoản:", error);
+    console.error("[Person] Error Account:", error);
 
     personSetText(
       "person-account-message",
-      "Không thể tải thông tin tài khoản."
+      "Unable to load account information."
     );
   }
 }
@@ -850,7 +850,7 @@ async function personLoadEditAvatarPreview() {
     placeholder.hidden = true;
 
   } catch (error) {
-    console.error("[Person] Không tải được ảnh preview:", error);
+    console.error("[Person] Unable to load preview image:", error);
 
     preview.removeAttribute("src");
     preview.hidden = true;
@@ -861,7 +861,7 @@ async function personLoadEditAvatarPreview() {
 async function personOpenEditForm() {
   if (!personPrivateLoaded || !isVaultUnlocked()) {
     personSetEditMessage(
-      "Hãy mở khóa Vault trước khi chỉnh sửa hồ sơ."
+      "Unlock the Vault before editing the profile."
     );
     return;
   }
@@ -961,7 +961,7 @@ function personHandleAvatarSelection(event) {
   ];
 
   if (!allowedTypes.includes(file.type)) {
-    personSetEditMessage("Chỉ hỗ trợ ảnh JPG, PNG hoặc WebP.");
+    personSetEditMessage("Only JPG, PNG, or WebP images are supported.");
     event.target.value = "";
     return;
   }
@@ -987,7 +987,7 @@ function personHandleAvatarSelection(event) {
   if (placeholder) placeholder.hidden = true;
 
   personSetEditMessage(
-    "Đã chọn ảnh đại diện. Nhấn Lưu để cập nhật."
+    "Profile picture selected. Tap Save to update."
   );
 }
 
@@ -1015,7 +1015,7 @@ function personHandleRemoveAvatar() {
   if (placeholder) placeholder.hidden = false;
 
   personSetEditMessage(
-    "Ảnh đại diện sẽ được gỡ khi lưu hồ sơ."
+    "The profile picture will be removed when saving the profile."
   );
 }
 
@@ -1030,7 +1030,7 @@ async function personSaveProfile(event) {
   if (!personCurrentUser || personSavingProfile) return;
 
   if (!isVaultUnlocked()) {
-    personSetEditMessage("Vault đã khóa. Hãy mở khóa trước khi lưu.");
+    personSetEditMessage("The vault is locked. Please unlock it before saving.");
     return;
   }
 
@@ -1040,11 +1040,11 @@ const saveButton = document.getElementById("person-save-edit-btn");
 personSetButtonBusy(
   saveButton,
   true,
-  "Đang cập nhật...",
-  "Lưu thông tin"
+  "Updating...",
+  "Save information"
 );
 
-  personShowOperationStatus("Đang lưu hồ sơ...", "loading");
+  personShowOperationStatus("Saving file...", "loading");
 
   let newlyUploadedAvatar = null;
   let oldAvatarToDelete = null;
@@ -1135,8 +1135,8 @@ personSetButtonBusy(
 
     personCloseEditForm();
 
-    personSetEditMessage("Đã lưu hồ sơ an toàn.");
-    personShowOperationStatus("Đã lưu hồ sơ thành công.", "success");
+    personSetEditMessage("Profile saved securely.");
+    personShowOperationStatus("Profile saved successfully.", "success");
 
     // Chỉ xóa avatar cũ sau khi Firestore đã lưu thành công.
     if (oldAvatarToDelete?.publicId) {
@@ -1148,12 +1148,12 @@ personSetButtonBusy(
           )
         );
       } catch (error) {
-        console.warn("[Person] Không xóa được avatar cũ:", error);
+        console.warn("[Person] Cannot delete the old avatar:", error);
       }
     }
 
   } catch (error) {
-    console.error("[Person] Lỗi lưu hồ sơ:", error);
+    console.error("[Person] Error save the file :", error);
 
     // Chỉ dọn ảnh vừa upload nếu Firestore chưa commit.
     if (!committed && newlyUploadedAvatar?.publicId) {
@@ -1166,7 +1166,7 @@ personSetButtonBusy(
         );
       } catch (deleteError) {
         console.warn(
-          "[Person] Không dọn được avatar mới:",
+          "[Person] Unable to clear the new avatar:",
           deleteError
         );
       }
@@ -1174,12 +1174,12 @@ personSetButtonBusy(
 
     personSetEditMessage(
       error.message === "PERSON_VAULT_LOCKED_DURING_SAVE"
-        ? "Vault đã khóa trong lúc lưu. Hãy mở khóa và thử lại."
-        : "Không thể lưu hồ sơ. Vui lòng thử lại."
+        ? "The vault was locked during the save process. Please unlock it and try again."
+        : "Unable to save the profile. Please try again."
     );
 
     personShowOperationStatus(
-      "Lưu hồ sơ không thành công.",
+      "Failed to save the record.",
       "error"
     );
 
@@ -1190,7 +1190,7 @@ personSetButtonBusy(
     saveButton,
     false,
     "",
-    "Lưu thông tin"
+    "Save information"
     );
   }
 }
@@ -1201,17 +1201,17 @@ personSetButtonBusy(
    ========================================================= */
 
 const PERSON_DOCUMENT_TYPES = {
-  cccd: "Căn cước công dân",
-  passport: "Hộ chiếu",
-  driver_license: "Giấy phép lái xe",
-  birth_certificate: "Giấy khai sinh",
-  health_insurance: "Thẻ bảo hiểm y tế",
-  certificate: "Văn bằng / Chứng chỉ",
-  other: "Giấy tờ khác"
+  cccd: "Citizen Identity Card",
+  passport: "Passport",
+  driver_license: "Driving license",
+  birth_certificate: "Birth certificate",
+  health_insurance: "Health insurance card",
+  certificate: "Diplomas / Certificates",
+  other: "Other"
 };
 
 function personDocumentTypeLabel(type) {
-  return PERSON_DOCUMENT_TYPES[type] || "Giấy tờ khác";
+  return PERSON_DOCUMENT_TYPES[type] || "Other";
 }
 
 
@@ -1230,8 +1230,8 @@ async function personRenderDocuments() {
     container.innerHTML = `
       <div class="person-empty-state">
         <div class="person-empty-icon">▤</div>
-        <h3>Vault đang khóa</h3>
-        <p>Mở khóa Vault để xem giấy tờ cá nhân.</p>
+        <h3>Vault is locked</h3>
+        <p>Unlock the Vault to view personal documents.</p>
       </div>
     `;
     return;
@@ -1243,8 +1243,8 @@ async function personRenderDocuments() {
     container.innerHTML = `
       <div class="person-empty-state">
         <div class="person-empty-icon">▤</div>
-        <h3>Chưa có giấy tờ nào</h3>
-        <p>Các loại giấy tờ cá nhân được lưu trữ mã hóa tại đây.</p>
+        <h3>No documents yet</h3>
+        <p>Personal documents are stored here in encrypted form.</p>
       </div>
     `;
     return;
@@ -1269,7 +1269,7 @@ async function personRenderDocuments() {
             class="person-document-toggle"
             data-document-toggle="${id}"
             aria-expanded="${expanded}"
-            aria-label="${expanded ? "Thu gọn" : "Mở rộng"} ảnh giấy tờ"
+            aria-label="${expanded ? "Collapse" : "Expand"} photos of documents"
           >
             <span class="person-document-arrow">
               ${expanded ? "▼" : "▶"}
@@ -1278,15 +1278,15 @@ async function personRenderDocuments() {
 
           <div class="person-document-title">
             <h3>${personEscapeHtml(personDocumentTypeLabel(docItem.type))}</h3>
-            <p>${imageCount} hình ảnh</p>
+            <p>${imageCount} Images</p>
           </div>
 
           <button
             type="button"
             class="person-document-add-btn"
             data-document-add="${id}"
-            aria-label="Thêm ảnh ${personEscapeHtml(personDocumentTypeLabel(docItem.type))}"
-            title="Thêm ảnh"
+            aria-label="Add images ${personEscapeHtml(personDocumentTypeLabel(docItem.type))}"
+            title="Add images"
           >
             +
           </button>
@@ -1298,7 +1298,7 @@ async function personRenderDocuments() {
           data-document-images="${id}"
           ${expanded ? "" : "hidden"}
         >
-          <p class="person-image-loading">Đang tải ảnh...</p>
+          <p class="person-image-loading">Loading image...</p>
         </div>
 
       </article>
@@ -1322,7 +1322,7 @@ async function personRenderDocuments() {
     const images = docItem.images || [];
 
     if (!images.length) {
-      imageContainer.textContent = "Chưa có ảnh.";
+      imageContainer.textContent = "Not yet image.";
       continue;
     }
 
@@ -1352,7 +1352,7 @@ async function personRenderDocuments() {
         const image = document.createElement("img");
 
         image.src = url;
-        image.alt = `Ảnh ${personDocumentTypeLabel(docItem.type)} ${index + 1}`;
+        image.alt = `Image ${personDocumentTypeLabel(docItem.type)} ${index + 1}`;
         image.loading = "lazy";
         image.className = "person-document-image";
 
@@ -1365,20 +1365,20 @@ async function personRenderDocuments() {
         removeButton.dataset.imageIndex = String(index);
         removeButton.setAttribute(
           "aria-label",
-          `Xóa ảnh ${index + 1} của ${personDocumentTypeLabel(docItem.type)}`
+          `Remove image ${index + 1} của ${personDocumentTypeLabel(docItem.type)}`
         );
-        removeButton.title = "Xóa ảnh";
+        removeButton.title = "Remove image";
 
         card.append(image, removeButton);
         imageContainer.appendChild(card);
 
       } catch (error) {
-        console.error("[Person] Lỗi tải ảnh giấy tờ:", error);
+        console.error("[Person] Error uploading document images:", error);
 
         const errorItem = document.createElement("span");
 
         errorItem.className = "person-image-error";
-        errorItem.textContent = "Không tải được ảnh";
+        errorItem.textContent = "Unable to download the image";
 
         imageContainer.appendChild(errorItem);
       }
@@ -1415,7 +1415,7 @@ function personHandleDocumentImageSelection(event) {
 
   if (rejected) {
     personSetDocumentMessage(
-      "Một số tệp không hợp lệ. Chỉ hỗ trợ JPG, PNG hoặc WebP."
+      "Some files are invalid. Only JPG, PNG, or WebP are supported."
     );
   } else {
     personSetDocumentMessage("");
@@ -1447,14 +1447,14 @@ function personRenderDocumentImagePreview() {
     const image = document.createElement("img");
 
     image.src = url;
-    image.alt = `Ảnh xem trước ${index + 1}`;
+    image.alt = `Preview image ${index + 1}`;
 
     const removeButton = document.createElement("button");
 
     removeButton.type = "button";
     removeButton.className = "person-document-image-remove";
     removeButton.textContent = "×";
-    removeButton.setAttribute("aria-label", "Bỏ ảnh này");
+    removeButton.setAttribute("aria-label", "Remove this image");
 
     removeButton.addEventListener("click", () => {
       personSelectedDocumentFiles.splice(index, 1);
@@ -1493,7 +1493,7 @@ function personResetDocumentModal() {
 
 function personOpenDocumentModal(documentId = null) {
   if (!personPrivateLoaded || !isVaultUnlocked()) {
-    personSetDocumentMessage("Hãy mở khóa Vault trước.");
+    personSetDocumentMessage("Unlock the Vault first.");
     return;
   }
 
@@ -1518,8 +1518,8 @@ function personOpenDocumentModal(documentId = null) {
 
   if (title) {
     title.textContent = existing
-      ? `Thêm ảnh - ${personDocumentTypeLabel(existing.type)}`
-      : "Thêm giấy tờ";
+      ? `Add image - ${personDocumentTypeLabel(existing.type)}`
+      : "Add image";
   }
 
   if (modal) {
@@ -1550,12 +1550,12 @@ async function personSaveDocument(event) {
   if (personSavingDocument) return;
 
   if (!personCurrentUser || !isVaultUnlocked()) {
-    personSetDocumentMessage("Hãy mở khóa Vault trước khi lưu.");
+    personSetDocumentMessage("Unlock the Vault before saving.");
     return;
   }
 
   if (!personPrivateLoaded) {
-    personSetDocumentMessage("Dữ liệu hồ sơ chưa sẵn sàng.");
+    personSetDocumentMessage("Profile data is not yet ready.");
     return;
   }
 
@@ -1563,12 +1563,12 @@ async function personSaveDocument(event) {
   const type = typeInput?.value;
 
   if (!type || !PERSON_DOCUMENT_TYPES[type]) {
-    personSetDocumentMessage("Vui lòng chọn loại giấy tờ.");
+    personSetDocumentMessage("Please select the type of document.");
     return;
   }
 
   if (!personSelectedDocumentFiles.length) {
-    personSetDocumentMessage("Hãy chọn ít nhất một ảnh.");
+    personSetDocumentMessage("Please select at least one image.");
     return;
   }
 
@@ -1579,12 +1579,12 @@ async function personSaveDocument(event) {
 personSetButtonBusy(
   saveButton,
   true,
-  "Đang lưu...",
-  "Lưu giấy tờ"
+  "Saving...",
+  "Saved document"
 );
   personSetDocumentMessage("");
   personShowOperationStatus(
-    "Đang mã hóa và lưu ảnh giấy tờ...",
+    "Encrypting and saving document images...",
     "loading"
   );
 
@@ -1668,12 +1668,12 @@ personSetButtonBusy(
     await personRenderDocuments();
 
     personShowOperationStatus(
-      "Đã lưu ảnh giấy tờ thành công.",
+      "Document image saved successfully.",
       "success"
     );
 
   } catch (error) {
-    console.error("[Person] Lỗi lưu giấy tờ:", error);
+    console.error("[Person] Document filing error:", error);
 
     // Chỉ xóa media mới nếu Firestore chưa commit.
     if (!committed) {
@@ -1684,7 +1684,7 @@ personSetButtonBusy(
           );
         } catch (deleteError) {
           console.warn(
-            "[Person] Không dọn được ảnh vừa upload:",
+            "[Person] Unable to delete the recently uploaded photo:",
             deleteError
           );
         }
@@ -1694,12 +1694,12 @@ personSetButtonBusy(
     personSetDocumentMessage(
       error.message === "PERSON_VAULT_LOCKED_DURING_UPLOAD" ||
       error.message === "PERSON_VAULT_LOCKED_DURING_SAVE"
-        ? "Vault đã khóa trong quá trình lưu. Hãy mở khóa và thử lại."
-        : "Không thể lưu giấy tờ. Vui lòng thử lại."
+        ? "The vault was locked during the save process. Please unlock it and try again.."
+        : "Unable to save documents. Please try again."
     );
 
     personShowOperationStatus(
-      "Lưu giấy tờ không thành công.",
+      "Failed to save documents.",
       "error"
     );
 
@@ -1710,7 +1710,7 @@ personSetButtonBusy(
     saveButton,
     false,
     "",
-    "Lưu giấy tờ"
+    "save documents"
     );
   }
 }
@@ -1737,14 +1737,14 @@ async function personDeleteDocumentImage(documentId, imageIndex) {
 
   if (!media) return;
 
-  if (!confirm("Bạn có chắc muốn xóa ảnh giấy tờ này?")) {
+  if (!confirm("Are you sure you want to delete this image of the document?")) {
     return;
   }
 
   personDeletingImages.add(deleteKey);
 
   personShowOperationStatus(
-    "Đang cập nhật giấy tờ...",
+    "Updating document...",
     "loading"
   );
 
@@ -1800,21 +1800,21 @@ async function personDeleteDocumentImage(documentId, imageIndex) {
         personGetDeleteMediaPayload(removedMedia, "image")
       );
     } catch (error) {
-      console.warn("[Person] Không xóa được media:", error);
+      console.warn("[Person] Unable to delete media:", error);
     }
 
     personShowOperationStatus(
-      "Đã xóa ảnh giấy tờ.",
+      "Document photo deleted.",
       "success"
     );
 
   } catch (error) {
-    console.error("[Person] Lỗi xóa ảnh:", error);
+    console.error("[Person] Error deleting photo:", error);
 
     personShowOperationStatus(
       committed
-        ? "Đã cập nhật dữ liệu nhưng chưa xóa được ảnh trên kho lưu trữ."
-        : "Không thể xóa ảnh. Vui lòng thử lại.",
+        ? "Data has been updated, but the image could not be deleted from the storage repository.."
+        : "Unable to delete the photo. Please try again.",
       "error"
     );
 
@@ -1840,7 +1840,7 @@ async function personDeleteDocument(documentId) {
   if (!target) return;
 
   if (!confirm(
-    `Bạn có chắc muốn xóa ${personDocumentTypeLabel(target.type)} và toàn bộ ảnh của giấy tờ này?`
+    `Are you sure you want to delete ${personDocumentTypeLabel(target.type)} and the entire image of this document?`
   )) {
     return;
   }
@@ -1893,15 +1893,15 @@ async function personDeleteDocument(documentId) {
     }
 
     personShowOperationStatus(
-      "Đã xóa giấy tờ.",
+      "Documents deleted.",
       "success"
     );
 
   } catch (error) {
-    console.error("[Person] Lỗi xóa giấy tờ:", error);
+    console.error("[Person] Error in deleting documents:", error);
 
     personShowOperationStatus(
-      "Không thể xóa giấy tờ. Vui lòng thử lại.",
+      "Unable to delete documents. Please try again.",
       "error"
     );
 

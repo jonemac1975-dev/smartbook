@@ -10,7 +10,7 @@ import { app, auth, db, rtdb} from "./firebase-config.js";
 window.smartbookAuth = auth;
 import { onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js";
 import { createAndSaveVault, hasSavedVault, resetSavedVaultPasswordWithRecoveryKey, unlockSavedVaultWithPassword} from "../scripts/vault-storage.js";
-
+import { initSmartbookAI } from "./ai-assistant.js";
 
 
 
@@ -90,17 +90,17 @@ function showUnlockVaultForm(user, profile, checkId) {
     content.innerHTML = `
       <div class="security-form">
         <div class="security-form-header">
-          <h2>Mở khóa Smartbook</h2>
+          <h2>Security lock Smartbook</h2>
           <p>
-            Tài khoản đã được xác thực.
-            Vui lòng nhập mật khẩu bảo mật để mở khóa dữ liệu.
+            The account has been verified.
+            Please enter the security password to unlock the data.
           </p>
         </div>
 
         <form id="vault-unlock-form">
           <div class="form-group">
             <label for="vault-unlock-password">
-              Mật khẩu bảo mật Vault
+              Vault Security Password
             </label>
 
             <input
@@ -108,7 +108,7 @@ function showUnlockVaultForm(user, profile, checkId) {
               id="vault-unlock-password"
               name="password"
               autocomplete="current-password"
-              placeholder="Nhập mật khẩu Vault"
+              placeholder="Vault Security Password"
               required
               autofocus
             />
@@ -119,16 +119,16 @@ function showUnlockVaultForm(user, profile, checkId) {
             id="vault-forgot-password"
             class="vault-forgot-password-link"
           >
-            Quên mật khẩu bảo mật?
+            Forgot your security password?
           </button>
 
           <button type="submit" id="vault-unlock-submit">
-            Mở khóa và vào Smartbook
+            Unlock
           </button>
         </form>
 
         <p class="security-form-note">
-          Master Key và dữ liệu cá nhân được bảo vệ bằng mã hóa đầu cuối.
+          The Master Key and personal data are protected by end-to-end encryption.
         </p>
       </div>
     `;
@@ -168,7 +168,7 @@ function showUnlockVaultForm(user, profile, checkId) {
 
         modal.classList.add("is-hidden");
 
-        showToast("Mở khóa Vault thành công.", "success");
+        showToast("Vault successfully unlocked.", "success");
 
         // Chỉ vào Smartbook sau khi Vault được mở khóa.
         startApp(
@@ -177,16 +177,16 @@ function showUnlockVaultForm(user, profile, checkId) {
         );
 
       } catch (error) {
-        console.error("Lỗi mở khóa Vault:", error);
+        console.error("Vault unlocking error:", error);
 
         showToast(
           error.message ||
-          "Không thể mở khóa Vault. Vui lòng kiểm tra mật khẩu.",
+          "Unable to unlock the Vault. Please check the password..",
           "error"
         );
 
         submitButton.disabled = false;
-        submitButton.textContent = "Mở khóa và vào Smartbook";
+        submitButton.textContent = "Unlock and enter Smartbook";
 
         const passwordInput = form.querySelector(
           "#vault-unlock-password"
@@ -656,7 +656,7 @@ async function getUserProfile(user) {
 /* 1. KHAI BÁO DANH SÁCH TRANG VÀ TRẠNG THÁI ỨNG DỤNG */
 const pages = [
   { id: "home", label: "Home", icon: "⌂", hint: "Trang chủ" },
-  { id: "toc", label: "Index", icon: "▤", hint: "Các trang Smartbook" },
+  { id: "toc", label: "Categories", icon: "▤", hint: "Các trang Smartbook" },
   { id: "chat", label: "Chat", icon: "☏", hint: "Trò chuyện" },
   { id: "calendar", label: "Calendar", icon: "▦", hint: "Lịch" },
   { id: "note", label: "Note", icon: "✎", hint: "Ghi chú" },
@@ -1023,11 +1023,9 @@ function getTableOfContentsMarkup() {
   );
 
   return `
-    <p class="page-overline">EXPLORE YOUR BOOK</p>
-    <h1 class="page-title">Mục lục Smartbook</h1>
-    <p class="page-lead">Chọn một mục để mở trực tiếp trang tương ứng.</p>
-
-    <div class="toc-grid">
+    
+    <h1 class="page-title">Categories</h1>
+      <div class="toc-grid">
       ${tocPages.map((page, index) => `
         <button class="toc-item" type="button" data-page="${page.id}">
           <span class="toc-number">${String(index + 1).padStart(2, "0")}</span>
@@ -1058,7 +1056,7 @@ const navigation = createNavigation({
 
 /* 7. HÀM HIỂN THỊ TOAST THÔNG BÁO DÙNG CHUNG */
 function showToast(message, type = "info", title = "") {
-  const titles = { success: "Thành công", warning: "Cảnh báo", error: "Có lỗi", info: "Thông báo" };
+  const titles = { success: "success", warning: "warning", error: "error", info: "info" };
   const toast = document.createElement("div");
   toast.className = `toast ${type}`;
   const strong = document.createElement("strong");
@@ -1086,14 +1084,14 @@ function closeAuthModal() {
 /* 9. HÀM CẬP NHẬT NỘI DUNG MODAL THEO CHẾ ĐỘ */
 function updateAuthModal() {
   const isRegister = state.authMode === "register";
-  elements.authTitle.textContent = isRegister ? "Đăng ký tài khoản" : "Đăng nhập";
-  elements.authSubmit.textContent = isRegister ? "Đăng ký" : "Đăng nhập";
+  elements.authTitle.textContent = isRegister ? "Register an account" : "Login";
+  elements.authSubmit.textContent = isRegister ? "Register" : "Login";
   elements.confirmPasswordWrap.classList.toggle("is-hidden", !isRegister);
   document.getElementById("auth-confirm-password").required = isRegister;
   document.getElementById("auth-password").autocomplete = isRegister ? "new-password" : "current-password";
   elements.authSwitchText.innerHTML = isRegister
-    ? 'Đã có tài khoản? <button id="switch-auth-mode-btn" type="button">Đăng nhập</button>'
-    : 'Chưa có tài khoản? <button id="switch-auth-mode-btn" type="button">Đăng ký</button>';
+    ? 'Already have an account? <button id="switch-auth-mode-btn" type="button">Login</button>'
+    : 'Dont have an account? <button id="switch-auth-mode-btn" type="button">Register</button>';
   document.getElementById("switch-auth-mode-btn").addEventListener("click", () => {
     openAuthModal(isRegister ? "login" : "register");
   });
@@ -1149,7 +1147,7 @@ if (state.authMode === "register") {
   const profileResult = await registerUserProfile(user);
   
   showToast(
-    "Đăng ký thành công! Tài khoản đang chờ quản trị viên duyệt.",
+    "success! The account is awaiting administrator approval..",
     "success"
   );
 
@@ -1160,7 +1158,7 @@ if (state.authMode === "register") {
 
 // Nếu là đăng nhập.
 showToast(
-  "Đăng nhập thành công!",
+  "login success!",
   "success"
 );
 
@@ -1276,16 +1274,16 @@ async function openSecurityCenter() {
   content.innerHTML = `
     <div class="security-center">
       <p class="page-overline">SMARTBOOK / SECURITY</p>
-      <h2>Trung tâm bảo mật</h2>
+      <h2>Security Center</h2>
       <p class="security-description">
-        Quản lý két bảo mật và các thiết bị được tin cậy.
+        Manage secure vaults and trusted devices.
       </p>
 
       <div class="security-status-card">
         <div class="security-status-icon">♙</div>
         <div>
-          <strong>Két bảo mật</strong>
-          <p id="security-vault-status">Đang kiểm tra...</p>
+          <strong>Security safe</strong>
+          <p id="security-vault-status">Checking...</p>
         </div>
         <span class="security-status-badge" id="security-vault-badge">
           ...
@@ -1297,22 +1295,12 @@ async function openSecurityCenter() {
           data-security-action="create-vault">
           <span>＋</span>
           <span>
-            <strong>Tạo két bảo mật</strong>
-            <small>Thiết lập Master Key và Recovery Key</small>
+            <strong>Create a secure vault</strong>
+            <small>Setting up a Master Key and Recovery Key</small>
           </span>
           <span>›</span>
         </button>
-
-        <button type="button" class="security-menu-item"
-          data-security-action="devices">
-          <span>▣</span>
-          <span>
-            <strong>Thiết bị tin cậy</strong>
-            <small>Quản lý thiết bị đăng nhập</small>
-          </span>
-          <span>›</span>
-        </button>
-
+        
         <button
   class="security-menu-item"
   type="button"
@@ -1320,8 +1308,8 @@ async function openSecurityCenter() {
 >
   <span>🔑</span>
   <span>
-    <strong>Đổi mật khẩu két</strong>
-    <small>Khôi phục bằng Recovery Key</small>
+    <strong>Change safe combination</strong>
+    <small>Restore using a Recovery Key</small>
   </span>
 </button>
 
@@ -1330,14 +1318,14 @@ async function openSecurityCenter() {
           <span>⌑</span>
           <span>
             <strong>Recovery Key</strong>
-            <small>Quản lý phương thức khôi phục</small>
+            <small>Manage recovery methods</small>
           </span>
           <span>›</span>
         </button>
       </div>
 
       <p class="security-footer">
-        Dữ liệu riêng tư được mã hóa và giải mã trên thiết bị của bạn.
+        Private data is encrypted and decrypted on your device.
       </p>
     </div>
   `;
@@ -1362,7 +1350,7 @@ content.querySelectorAll("[data-security-action]").forEach(button => {
 
       if (!exists) {
         showToast(
-          "Tài khoản chưa có két bảo mật.",
+          "The account does not yet have a security vault.",
           "warning"
         );
         return;
@@ -1374,7 +1362,7 @@ content.querySelectorAll("[data-security-action]").forEach(button => {
 
     // Các chức năng chưa triển khai.
     showToast(
-      "Chức năng này sẽ được triển khai ở bước tiếp theo.",
+      "This feature will be implemented in the next step.",
       "info"
     );
   });
@@ -1388,12 +1376,12 @@ content.querySelectorAll("[data-security-action]").forEach(button => {
     const badge = content.querySelector("#security-vault-badge");
 
     if (status && badge) {
-      status.textContent = exists ? "Đã thiết lập" : "Chưa thiết lập";
-      badge.textContent = exists ? "Đã tạo" : "Chưa tạo";
+      status.textContent = exists ? "Established" : "Not yet set up";
+      badge.textContent = exists ? "Created" : "Not yet created";
     }
   } catch (error) {
-    console.error("Lỗi kiểm tra két:", error);
-    showToast("Không thể kiểm tra trạng thái két bảo mật.", "warning");
+    console.error("Safe check error:", error);
+    showToast("Unable to check the status of the security safe.", "warning");
   }
 }
 
@@ -1413,19 +1401,19 @@ async function showCreateVaultForm(uid, onComplete = null) {
   const content = document.getElementById("global-modal-content");
 
   if (!content) {
-    console.error("Không tìm thấy global-modal-content.");
+    console.error("global-modal-content not found.");
     return;
   }
 
   // Kiểm tra két hiện tại trước khi hiển thị biểu mẫu.
   try {
     if (await hasSavedVault({ uid })) {
-      showToast("Tài khoản đã có két bảo mật.", "info");
+      showToast("The account already has a security vault.", "info");
       return;
     }
   } catch (error) {
-    console.error("Lỗi kiểm tra két:", error);
-    showToast("Không thể kiểm tra dữ liệu két.", "warning");
+    console.error("Safe check error:", error);
+    showToast("Unable to check safe data.", "warning");
     return;
   }
 
@@ -1439,22 +1427,22 @@ async function showCreateVaultForm(uid, onComplete = null) {
         </div>
 
         <p class="page-overline">SMARTBOOK / SECURITY CENTER</p>
-        <h2>Thiết lập két bảo mật</h2>
+        <h2>Set up a security safe</h2>
 
         <p class="security-description">
-          Tạo một lớp bảo vệ độc lập cho dữ liệu cá nhân.
-          Mật khẩu két không phải mật khẩu đăng nhập Smartbook.
+          Create an independent layer of protection for personal data.
+          The safe password is not the same as the Smartbook login password.
         </p>
       </div>
 
       <div class="vault-security-notice">
         <span class="vault-notice-icon">🛡️</span>
         <div>
-          <strong>Bảo vệ bằng mã hóa đầu cuối</strong>
+          <strong>Protection via end-to-end encryption</strong>
           <p>
-            Master Key được tạo trên thiết bị.
-            Smartbook không lưu Master Key hoặc Recovery Key
-            ở dạng văn bản thuần.
+           The Master Key is created on the device.
+            Smartbook does not store the Master Key or Recovery Key
+in plain text.
           </p>
         </div>
       </div>
@@ -1463,7 +1451,7 @@ async function showCreateVaultForm(uid, onComplete = null) {
 
         <div class="vault-form-field">
           <label for="vault-password">
-            Mật khẩu bảo vệ két
+            Safe password
           </label>
 
           <input
@@ -1472,18 +1460,18 @@ async function showCreateVaultForm(uid, onComplete = null) {
             minlength="12"
             maxlength="1024"
             autocomplete="new-password"
-            placeholder="Nhập mật khẩu tối thiểu 12 ký tự"
+            placeholder="Enter a password with at least 12 characters"
             required
           />
 
           <small>
-            Nên sử dụng mật khẩu dài, riêng biệt và khó đoán.
+            You should use long, unique, and hard-to-guess passwords.
           </small>
         </div>
 
         <div class="vault-form-field">
           <label for="vault-password-confirm">
-            Xác nhận mật khẩu
+            Confirm password
           </label>
 
           <input
@@ -1492,18 +1480,18 @@ async function showCreateVaultForm(uid, onComplete = null) {
             minlength="12"
             maxlength="1024"
             autocomplete="new-password"
-            placeholder="Nhập lại mật khẩu"
+            placeholder="Confirm password"
             required
           />
         </div>
 
         <div class="vault-create-warning">
-          <strong>⚠️ Lưu ý quan trọng</strong>
+          <strong>⚠️ Important note</strong>
           <p>
-            Recovery Key là phương thức khôi phục độc lập.
-            Hãy lưu nó ở nơi an toàn. Nếu mất Recovery Key
-            và quên mật khẩu, bạn có thể mất quyền truy cập
-            dữ liệu được mã hóa.
+            A Recovery Key is an independent recovery method. 
+Keep it in a safe place. If you lose your Recovery Key
+and forget your password, you may lose access
+to your encrypted data.
           </p>
         </div>
 
@@ -1513,7 +1501,7 @@ async function showCreateVaultForm(uid, onComplete = null) {
           class="vault-primary-button"
         >
           <span>🔐</span>
-          Tạo két bảo mật
+          Create a secure vault
         </button>
 
             </form>
@@ -1527,8 +1515,8 @@ async function showCreateVaultForm(uid, onComplete = null) {
       >
         <span class="vault-loading-spinner"></span>
         <div>
-          <strong>Đang thiết lập két bảo mật...</strong>
-          <p>Vui lòng chờ trong giây lát, không đóng cửa sổ này.</p>
+          <strong>Setting up the secure vault...</strong>
+          <p>Please wait a moment; do not close this window.</p>
         </div>
       </div>
 
@@ -1542,7 +1530,7 @@ async function showCreateVaultForm(uid, onComplete = null) {
   const modal = document.getElementById("global-modal");
 
   if (!modal) {
-    console.error("Không tìm thấy global-modal.");
+    console.error("global-modal not found.");
     return;
   }
 
@@ -1572,20 +1560,20 @@ async function showCreateVaultForm(uid, onComplete = null) {
     // Kiểm tra độ dài mật khẩu Vault.
 if (password.length < 12) {
   showToast(
-    "Mật khẩu két phải có ít nhất 12 ký tự.",
+    "The safe password must be at least 12 characters long.",
     "warning"
   );
   return;
 }
 
     if (password !== confirmPassword) {
-      showToast("Hai mật khẩu không khớp.", "warning");
+      showToast("The two passwords do not match.", "warning");
       return;
     }
 
         // Khóa nút gửi và hiển thị tiến trình bên dưới biểu mẫu.
     submitButton.disabled = true;
-    submitButton.textContent = "Đang tạo két...";
+    submitButton.textContent = "Creating vault...";
 
     progress.hidden = false;
 
@@ -1609,7 +1597,7 @@ if (password.length < 12) {
         !response.recoveryKey
       ) {
         throw new Error(
-          "Không nhận được Recovery Key hợp lệ."
+          "Did not receive a valid Recovery Key."
         );
       }
 
@@ -1624,7 +1612,7 @@ if (password.length < 12) {
 
       // Không giữ nút tạo két ở trạng thái xoay.
       submitButton.disabled = true;
-      submitButton.textContent = "Đã tạo két";
+      submitButton.textContent = "Safe created";
 
       // Không lưu Recovery Key vào bộ nhớ lưu trữ trình duyệt.
       // Chỉ giữ trong bộ nhớ của hàm để hiển thị và xác minh.
@@ -1638,26 +1626,26 @@ if (password.length < 12) {
             <div class="vault-recovery-icon">🔑</div>
             <div>
               <span class="vault-step-label">
-                BƯỚC 2 / SAO LƯU KHÓA
+                STEP 2 / BACK UP KEY
               </span>
-              <h3>Két đã được tạo thành công!</h3>
+              <h3>The vault has been successfully created!</h3>
               <p>
-                Hãy sao chép Recovery Key và lưu ở nơi an toàn
-                trước khi tiếp tục.
+                Please copy the Recovery Key and store it in a safe place
+                 before continuing.
               </p>
             </div>
           </div>
 
           <div class="vault-recovery-alert">
-            <strong>Đây là lần duy nhất Recovery Key được hiển thị.</strong>
+            <strong>This is the only time the Recovery Key will be displayed.</strong>
             <p>
-              Smartbook chỉ lưu Recovery Envelope đã mã hóa.
-              Không thể xem lại Recovery Key gốc sau khi rời màn hình này.
+              Smartbook only stores the encrypted Recovery Envelope. 
+The original Recovery Key cannot be viewed again after leaving this screen
             </p>
           </div>
 
           <label class="vault-recovery-label">
-            Recovery Key của bạn
+            Your Recovery Key
           </label>
 
           <textarea
@@ -1674,19 +1662,19 @@ if (password.length < 12) {
             class="vault-copy-button"
           >
             <span>📋</span>
-            Sao chép Recovery Key
+            Copy Recovery Key
           </button>
 
           <div class="vault-save-instructions">
-            <strong>Gợi ý nơi lưu an toàn</strong>
+            <strong>Suggestions for safe places to stay</strong>
             <ul>
-              <li>Trình quản lý mật khẩu đáng tin cậy.</li>
-              <li>Bản lưu ngoại tuyến được bảo vệ.</li>
-              <li>Thiết bị lưu trữ cá nhân an toàn.</li>
+              <li>Reliable password manager.</li>
+              <li>Protected offline copy.</li>
+              <li>Secure personal storage device.</li>
             </ul>
             <p>
-              Không gửi Recovery Key qua tin nhắn hoặc
-              chia sẻ với người khác.
+              Do not send your Recovery Key via text message or
+              share it with others.
             </p>
           </div>
 
@@ -1694,10 +1682,10 @@ if (password.length < 12) {
             <div class="vault-verify-title">
               <span>✓</span>
               <div>
-                <strong>Xác minh đã sao lưu</strong>
+                <strong>Backup verified</strong>
                 <p>
-                  Đánh dấu đã lưu và nhập lại Recovery Key
-                  để kiểm tra.
+                  Locate your saved Recovery Key and re-enter it
+                  to verify.
                 </p>
               </div>
             </div>
@@ -1708,8 +1696,8 @@ if (password.length < 12) {
                 id="vault-recovery-saved"
               />
               <span>
-                Tôi đã sao chép và lưu Recovery Key
-                ở nơi an toàn.
+                I have copied and saved the Recovery Key
+                in a safe place.
               </span>
             </label>
 
@@ -1726,14 +1714,14 @@ if (password.length < 12) {
               rows="3"
               spellcheck="false"
               autocomplete="off"
-              placeholder="Dán Recovery Key đã lưu vào đây..."
+              placeholder="Paste the saved Recovery Key here..."
             ></textarea>
 
             <p
               id="vault-recovery-verify-message"
               class="vault-verify-message"
             >
-              Chưa xác minh Recovery Key.
+              Recovery Key not verified.
             </p>
 
             <button
@@ -1742,7 +1730,7 @@ if (password.length < 12) {
               class="vault-primary-button"
               disabled
             >
-              Xác nhận hoàn tất
+              Confirmation of completion
             </button>
           </div>
 
@@ -1780,7 +1768,7 @@ if (password.length < 12) {
           if (navigator.clipboard?.writeText) {
             await navigator.clipboard.writeText(recoveryKey);
             showToast(
-              "Đã sao chép Recovery Key.",
+              "Recovery Key copied.",
               "success"
             );
           } else {
@@ -1788,7 +1776,7 @@ if (password.length < 12) {
             recoveryInput.select();
 
             showToast(
-              "Trình duyệt không hỗ trợ sao chép tự động. Hãy nhấn Ctrl+C.",
+              "Your browser does not support automatic copying. Please press Ctrl+C.",
               "info"
             );
           }
@@ -1797,7 +1785,7 @@ if (password.length < 12) {
           recoveryInput.select();
 
           showToast(
-            "Hãy nhấn Ctrl+C để sao chép Recovery Key.",
+            "Press Ctrl+C to copy the Recovery Key.",
             "info"
           );
         }
@@ -1815,7 +1803,7 @@ if (password.length < 12) {
 
         if (!saved) {
           verifyMessage.textContent =
-            "Bạn cần xác nhận đã lưu Recovery Key.";
+            "You need to confirm that you have saved your Recovery Key..";
 
           verifyMessage.className =
             "vault-verify-message is-warning";
@@ -1826,7 +1814,7 @@ if (password.length < 12) {
 
         if (!enteredKey) {
           verifyMessage.textContent =
-            "Vui lòng nhập lại Recovery Key.";
+            "Please re-enter the Recovery Key.";
 
           verifyMessage.className =
             "vault-verify-message is-warning";
@@ -1837,7 +1825,7 @@ if (password.length < 12) {
 
         if (!matched) {
           verifyMessage.textContent =
-            "Recovery Key chưa chính xác. Hãy kiểm tra lại.";
+            "The Recovery Key is incorrect. Please check it again.";
 
           verifyMessage.className =
             "vault-verify-message is-error";
@@ -1847,7 +1835,7 @@ if (password.length < 12) {
         }
 
         verifyMessage.textContent =
-          "Recovery Key chính xác. Bạn đã hoàn thành sao lưu.";
+          "Recovery Key is correct. You have completed the backup..";
 
         verifyMessage.className =
           "vault-verify-message is-success";
@@ -1876,16 +1864,16 @@ if (password.length < 12) {
           <div class="vault-complete-panel">
             <div class="vault-complete-icon">✓</div>
 
-            <h3>Két bảo mật đã sẵn sàng!</h3>
+            <h3>The security safe is ready!</h3>
 
             <p>
-              Két đã được tạo, Recovery Key đã được xác minh
-              và bạn có thể bắt đầu sử dụng.
+              The vault has been created, the Recovery Key has been verified,
+              and you can now begin using it.
             </p>
 
             <div class="vault-complete-details">
-              <span>Trạng thái</span>
-              <strong>Đã thiết lập</strong>
+              <span>Status</span>
+              <strong>Established</strong>
             </div>
 
             <div class="vault-complete-details">
@@ -1900,9 +1888,9 @@ if (password.length < 12) {
             </div>
 
             <p class="vault-complete-note">
-              Hãy giữ Recovery Key ở nơi an toàn.
-              Smartbook không thể khôi phục bản gốc
-              nếu bạn làm mất khóa này.
+              Keep your Recovery Key in a safe place.
+               Smartbook cannot restore the original version
+               if you lose this key
             </p>
           </div>
         `;
@@ -1913,11 +1901,11 @@ if (password.length < 12) {
         const badge =
           document.getElementById("security-vault-badge");
 
-        if (status) status.textContent = "Đã thiết lập";
-        if (badge) badge.textContent = "Đã tạo";
+        if (status) status.textContent = "Established";
+        if (badge) badge.textContent = "Created";
 
         showToast(
-          "Đã xác minh Recovery Key. Két sẵn sàng sử dụng.",
+          "Recovery Key verified. Safe is ready for use.",
           "success"
         );
 
@@ -1935,11 +1923,11 @@ if (typeof onComplete === "function") {
       const badge =
         document.getElementById("security-vault-badge");
 
-      if (status) status.textContent = "Chờ sao lưu Recovery Key";
-      if (badge) badge.textContent = "Chờ xác minh";
+      if (status) status.textContent = "Waiting for Recovery Key backup";
+      if (badge) badge.textContent = "Awaiting verification";
 
       showToast(
-        "Két đã tạo. Hãy sao lưu Recovery Key.",
+        "The vault has been created. Please back up the Recovery Key.",
         "success"
       );
 
@@ -1947,7 +1935,7 @@ if (typeof onComplete === "function") {
       console.error("Lỗi tạo két:", error);
 
       showToast(
-        error.message || "Không thể tạo két bảo mật.",
+        error.message || "Unable to create a secure vault.",
         "warning"
       );
 
@@ -1956,7 +1944,7 @@ if (typeof onComplete === "function") {
 
       // Cho phép người dùng thử lại.
       submitButton.disabled = false;
-      submitButton.textContent = "🔐 Tạo két bảo mật";
+      submitButton.textContent = "🔐 Create a secure vault";
     }
   });
 }
@@ -1991,7 +1979,7 @@ function startApp(
     elements.cover.classList.remove("is-hidden");
 
     showToast(
-      "Tài khoản chưa được Admin cấp quyền truy cập trang nào.",
+      "The account has not been granted access to any pages by the Admin.",
       "warning"
     );
 
@@ -2006,11 +1994,6 @@ function startApp(
 
   document.getElementById("header-avatar").textContent =
     displayName.trim().slice(0, 1).toUpperCase() || "S";
-
-   // Khởi động Presence ở cấp toàn ứng dụng.
-  // Chỉ tài khoản được phép dùng Chat mới tham gia Presence.
-//  smartbookPresenceStopper?.();
-//  smartbookPresenceStopper = null;
 
   const currentUser = auth.currentUser;
 
@@ -2055,6 +2038,12 @@ function startApp(
 function initSmartbook() {
   navigation.init();
   bindModalEvents();
+
+  initSmartbookAI({
+    auth,
+    navigateTo: pageId => navigation.navigateTo(pageId),
+    showToast
+  });
 
   // Chế độ xem trước giao diện.
   const previewMode =

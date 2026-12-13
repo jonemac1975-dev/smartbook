@@ -9,16 +9,16 @@
     <!-- SỐ THÀNH VIÊN VÀ NÚT MỞ DANH SÁCH MOBILE -->
     <div class="chat-member-toolbar">
       <span class="chat-member-count">
-        <span id="chat-member-count">0</span> thành viên
+        <span id="chat-member-count">0</span> member
       </span>
 
       <button
         type="button"
         id="chat-toggle-members"
         class="chat-toggle-members"
-        aria-label="Hiện danh sách thành viên"
+        aria-label="member list"
         aria-expanded="false"
-        title="Hiện danh sách thành viên"
+        title="member list"
       >∆</button>
     </div>
   </div>
@@ -28,13 +28,13 @@
       type="button"
       id="chat-open-profile"
       class="chat-icon-button chat-profile-trigger"
-      title="Chỉnh sửa hồ sơ Chat"
-      aria-label="Chỉnh sửa hồ sơ Chat"
+      title="Edit profile Chat"
+      aria-label="Edit profile Chat"
     >
       <img
         id="chat-open-profile-avatar"
         src=""
-        alt="Avatar cá nhân"
+        alt="Avatar personal"
         hidden
       >
       <span id="chat-open-profile-placeholder">♙</span>
@@ -55,7 +55,7 @@
         <input
           type="search"
           id="chat-member-search"
-          placeholder="Tìm thành viên..."
+          placeholder="Search member..."
           autocomplete="off"
         >
       </div>
@@ -64,7 +64,7 @@
       <div class="chat-member-list" id="chat-member-list">
 
         <div class="chat-list-loading" id="chat-member-loading">
-          Đang tải danh sách thành viên...
+          Loading member...
         </div>
 
       </div>
@@ -81,8 +81,8 @@
   id="chat-back-general"
   class="chat-back-button"
   hidden
-  aria-label="Quay lại Chat chung"
-  title="Quay lại Chat chung"
+  aria-label="Back chat group"
+  title="Back chat group"
 >
   ←
 </button>
@@ -95,7 +95,7 @@
           <div class="chat-conversation-info">
             <h2 id="chat-current-name">Group</h2>
             <span id="chat-current-status">
-              Không gian trò chuyện chung
+              Chat Space
             </span>
           </div>
         </div>
@@ -106,30 +106,30 @@
             type="button"
             id="chat-call-group"
             class="chat-icon-button chat-call-action"
-            title="Tạo phòng họp chung"
-            aria-label="Tạo phòng họp chung"
+            title="Make room group"
+            aria-label="Make room group"
           >👥</button>
           <button
             type="button"
             id="chat-call-voice"
             class="chat-icon-button chat-call-action"
-            title="Gọi thoại thành viên này"
-            aria-label="Gọi thoại thành viên này"
+            title="Call this member"
+            aria-label="Call this member"
             hidden
           >☎</button>
           <button
             type="button"
             id="chat-call-video"
             class="chat-icon-button chat-call-action"
-            title="Gọi video thành viên này"
-            aria-label="Gọi video thành viên này"
+            title="Call video to this member"
+            aria-label="Call video to this member"
             hidden
           >▣</button>
           <button
             type="button"
             id="chat-conversation-more"
             class="chat-icon-button"
-            title="Tùy chọn"
+            title="Option"
           >⋯</button>
 
         </div>
@@ -147,12 +147,11 @@
 
           <div class="chat-welcome-icon">✦</div>
 
-          <h2>Chào mừng đến Smartbook Chat</h2>
+          <h2>Welcome Smartbook Chat</h2>
 
           <p>
-            Cùng kết nối, trò chuyện và chia sẻ
-            những khoảnh khắc với mọi người.
-          </p>
+            Connection, chat anh share to Everybody
+            </p>
 
         </div>
 
@@ -171,14 +170,14 @@
         hidden
       >
         <div>
-          <strong id="chat-reply-name">Đang trả lời</strong>
+          <strong id="chat-reply-name">Reply...</strong>
           <p id="chat-reply-content"></p>
         </div>
 
         <button
           type="button"
           id="chat-cancel-reply"
-          title="Hủy trả lời"
+          title="Cancel"
         >×</button>
       </div>
 
@@ -191,28 +190,28 @@
             type="button"
             id="chat-attach-image"
             class="chat-icon-button"
-            title="Gửi hình ảnh"
+            title="Send Image"
           >▧</button>
 
           <button
             type="button"
             id="chat-attach-video"
             class="chat-icon-button"
-            title="Gửi video"
+            title="Send video"
           >▷</button>
 
           <button
             type="button"
             id="chat-attach-file"
             class="chat-icon-button"
-            title="Gửi tệp"
+            title="Send file"
           >📎</button>
 
           <button
             type="button"
             id="chat-record-voice"
             class="chat-icon-button"
-            title="Ghi âm"
+            title="Record"
           >♬</button>
 
         </div>
@@ -243,7 +242,7 @@
           <textarea
             id="chat-message-input"
             rows="1"
-            placeholder="Nhập tin nhắn..."
+            placeholder="input message..."
           ></textarea>
         </div>
 
@@ -252,8 +251,8 @@
   type="button"
   id="chat-sticker-toggle"
   class="chat-sticker-button"
-  title="Chọn Sticker"
-  aria-label="Chọn Sticker"
+  title="Choose Sticker"
+  aria-label="Choose Sticker"
   aria-expanded="false"
 >☺</button>
 
@@ -262,7 +261,7 @@
   type="button"
   id="chat-send-message"
   class="chat-send-button"
-  title="Gửi tin nhắn"
+  title="send message"
 >➤</button>
 
       </footer>
@@ -288,14 +287,14 @@
 
     <div class="chat-profile-heading">
       <div>
-        <h2>Hồ sơ Chat</h2>
-        <p>Thiết lập ảnh đại diện và nickname.</p>
+        <h2>Profile Chat</h2>
+        <p>Set up profile picture and nickname</p>
       </div>
 
       <button
         type="button"
         id="chat-profile-close"
-        aria-label="Đóng"
+        aria-label="close"
       >×</button>
     </div>
 
@@ -315,7 +314,7 @@
           for="chat-profile-avatar-input"
           class="chat-profile-upload-button"
         >
-          Chọn ảnh đại diện
+          choose Avata
         </label>
 
         <input
@@ -332,7 +331,7 @@
           type="text"
           id="chat-profile-nickname"
           maxlength="40"
-          placeholder="Nhập nickname..."
+          placeholder="input nickname..."
           required
         >
       </div>
@@ -348,12 +347,12 @@
         <button
           type="button"
           id="chat-profile-cancel"
-        >Hủy</button>
+        >Cancel</button>
 
         <button
           type="submit"
           id="chat-profile-save"
-        >Lưu hồ sơ</button>
+        >Save</button>
       </div>
 
     </form>

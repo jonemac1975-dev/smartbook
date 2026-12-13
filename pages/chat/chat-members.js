@@ -56,12 +56,7 @@ export function startChatMembers({
             );
 
             onUpdate?.(members);
-
-            console.log(
-                "[Chat Members] Realtime:",
-                members.length,
-                "thành viên"
-            );
+            
         },
         (error) => {
             if (!active) return;
@@ -78,7 +73,6 @@ export function startChatMembers({
     return () => {
         active = false;
         unsubscribe();
-
-        console.log("[Chat Members] Đã ngừng lắng nghe realtime.");
+        
     };
 }

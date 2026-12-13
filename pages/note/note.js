@@ -20,6 +20,74 @@ let pendingNoteFiles = [];
 let keptNoteAttachments = {};
 let removedNoteAttachments = [];
 let noteSaving = false;
+let noteLastSavedId = null;
+let activeNoteContextId = null;
+// =========================================================
+// SMARTBOOK AI - NOTE ADAPTER
+// =========================================================
+
+
+let noteAIReadyPromise = Promise.resolve(false);
+let noteAIReadyResolve = null;
+let noteAIReadyUid = null;
+let noteAIReadyFailedUid = null;
+let noteAIAdapterRef = null;
+
+function resetNoteAIReady() {
+  if (noteAIReadyResolve) noteAIReadyResolve(false);
+
+  noteAIReadyUid = null;
+  noteAIReadyFailedUid = null;
+
+  noteAIReadyPromise = new Promise(resolve => {
+    noteAIReadyResolve = resolve;
+  });
+}
+
+function finishNoteAIReady(uid, success) {
+  noteAIReadyUid = success ? uid : null;
+  noteAIReadyFailedUid = success ? null : uid;
+
+  if (noteAIReadyResolve) {
+    noteAIReadyResolve(Boolean(success));
+    noteAIReadyResolve = null;
+  }
+}
+
+async function waitForNoteAIReady(timeoutMs = 15000) {
+  const started = Date.now();
+
+  while (Date.now() - started < timeoutMs) {
+    const uid = auth.currentUser?.uid;
+
+    if (
+      uid &&
+      activeUid === uid &&
+      noteAIReadyUid === uid
+    ) {
+      return true;
+    }
+
+    if (!uid) {
+      throw new Error(
+        "Vui lòng đăng nhập trước khi sử dụng AI Note."
+      );
+    }
+
+    if (noteAIReadyFailedUid === uid) {
+      throw new Error(
+        "Không thể giải mã Note. Anh kiểm tra trạng thái mở khóa Vault và Master Key."
+      );
+    }
+
+    await new Promise(resolve => setTimeout(resolve, 100));
+  }
+
+  throw new Error(
+    "Note chưa tải xong. Anh kiểm tra kết nối và trạng thái Vault rồi thử lại."
+  );
+}
+
 
 /* =========================================================
    NOTE - MÃ HÓA NỘI DUNG BẰNG MASTER KEY CỦA VAULT
@@ -393,9 +461,17 @@ function renderNoteList(elements) {
 
   const filtered = sortNotes(notes).filter(note => {
     const title = (note.title || "").toLowerCase();
-    const body = (note.body || "").toLowerCase();
+const body = (note.body || "").toLowerCase();
+const date = String(note.date || "").toLowerCase();
+const reminder = String(note.reminderAt || "").toLowerCase();
 
-    return title.includes(keyword) || body.includes(keyword);
+return (
+  !keyword ||
+  title.includes(keyword) ||
+  body.includes(keyword) ||
+  date.includes(keyword) ||
+  reminder.includes(keyword)
+);
   });
 
   elements.count.textContent = String(notes.length);
@@ -404,8 +480,8 @@ function renderNoteList(elements) {
     elements.list.innerHTML = `
       <div class="note-empty">
         <span>📝</span>
-        <p>${keyword ? "Không tìm thấy note phù hợp" : "No notes yet."}</p>
-        <small>${keyword ? "Thử từ khóa khác nhé." : "Click Add note to create your first note."}</small>
+        <p>${keyword ? "Không tìm thấy ghi chú phù hợp" : "Chưa có ghi chú"}</p>
+        <small>${keyword ? "Anh thử từ khóa khác nhé." : "Bấm “Ghi nhanh” để tạo ghi chú đầu tiên."}</small>
       </div>
     `;
     return;
@@ -413,19 +489,23 @@ function renderNoteList(elements) {
 
   elements.list.innerHTML = filtered.map(note => {
     const expanded = expandedNoteIds.has(note.id);
-    const title = escapeNoteText(note.title || "Note chưa có tên");
+    const selected = activeNoteContextId === note.id;
+    const title = escapeNoteText(note.title || "Ghi chú chưa có tên");
     const content = escapeNoteText(note.body || "Chưa có nội dung.");
     const date = escapeNoteText(formatDate(note.date));
-
+    const previewText = String(note.body || "")
+      .replace(/\s+/g, " ")
+      .trim();
+    const preview = escapeNoteText(previewText.slice(0, 150));
     const reminder = formatReminder(note.reminderAt);
     const attachmentsHtml = renderNoteAttachments(note.attachments);
     const reminderHtml = reminder
       ? `<div class="note-reminder-display">⏰ Nhắc nhở: ${escapeNoteText(reminder)}</div>`
       : "";
-
+    const attachmentCount = Object.keys(note.attachments || {}).length;
 
     return `
-      <article class="note-card" data-note-card="${escapeNoteText(note.id)}">
+      <article class="note-card ${selected ? "is-selected" : ""}" data-note-card="${escapeNoteText(note.id)}">
         <div class="note-card-heading">
           <button
             class="note-expand-btn"
@@ -436,46 +516,32 @@ function renderNoteList(elements) {
             title="${expanded ? "Thu gọn" : "Mở nội dung"}"
           >${expanded ? "−" : "+"}</button>
 
-          <button
-            class="note-card-title"
-            type="button"
-            data-note-action="toggle"
-            data-note-id="${escapeNoteText(note.id)}"
-            aria-expanded="${expanded}"
-          >${title}</button>
+          <div class="note-card-main">
+            <button
+              class="note-card-title"
+              type="button"
+              data-note-action="toggle"
+              data-note-id="${escapeNoteText(note.id)}"
+              aria-expanded="${expanded}"
+            >${title}</button>
+            <div class="note-card-meta">📅 ${date}${reminder ? ` · ⏰ ${escapeNoteText(reminder)}` : ""}${attachmentCount ? ` · 📎 ${attachmentCount} tệp` : ""}</div>
+            ${!expanded && preview ? `<div class="note-card-preview">${preview}${previewText.length > 150 ? "…" : ""}</div>` : ""}
+          </div>
 
-          ${note.pinned ? '<span class="note-pin-label">📌</span>' : ""}
+          ${note.pinned ? '<span class="note-pin-label" title="Đã ghim">📌</span>' : ""}
 
           <div class="note-card-actions">
-  <button
-    type="button"
-    data-note-action="pin"
-    data-note-id="${escapeNoteText(note.id)}"
-    title="${note.pinned ? "cancel pin note" : "Pin note"}"
-  >${note.pinned ? "📌 Cancel pin" : "📌 Pin"}</button>
-
-  <button
-    type="button"
-    data-note-action="edit"
-              data-note-id="${escapeNoteText(note.id)}"
-            >Edit</button>
-
-            <button
-              type="button"
-              class="note-delete-action"
-              data-note-action="delete"
-              data-note-id="${escapeNoteText(note.id)}"
-            >Delete</button>
+            <button type="button" data-note-action="pin" data-note-id="${escapeNoteText(note.id)}" title="${note.pinned ? "Bỏ ghim" : "Ghim ghi chú"}">${note.pinned ? "📌" : "☆"}</button>
+            <button type="button" data-note-action="edit" data-note-id="${escapeNoteText(note.id)}" title="Sửa ghi chú">✎</button>
+            <button type="button" class="note-delete-action" data-note-action="delete" data-note-id="${escapeNoteText(note.id)}" title="Xóa ghi chú">×</button>
           </div>
         </div>
 
         ${expanded ? `
           <div class="note-card-content">
-            <div class="note-card-date">📅 Date: ${date}</div>
             <div class="note-card-body">${content}</div>
-		${reminderHtml}
-		${attachmentsHtml}
-		
+            ${reminderHtml}
+            ${attachmentsHtml}
           </div>
         ` : ""}
       </article>
@@ -795,8 +861,8 @@ function openNoteModal(elements, note = null) {
   editingNoteId = note ? note.id : null;
 
   elements.modalTitle.textContent = note
-    ? "Edit note"
-    : "Add new note";
+    ? "Sửa ghi chú"
+    : "Ghi chú mới";
 
   elements.title.value = note?.title || "";
   elements.date.value = note?.date || localDateValue();
@@ -814,7 +880,7 @@ function openNoteModal(elements, note = null) {
   elements.modal.setAttribute("aria-hidden", "false");
   document.body.classList.add("note-modal-open");
 
-  requestAnimationFrame(() => elements.title.focus());
+  requestAnimationFrame(() => (note ? elements.title : elements.body).focus());
 }
 
 function closeNoteModal(elements) {
@@ -831,19 +897,22 @@ function closeNoteModal(elements) {
 
 
 async function saveNoteFromForm(elements) {
-  if (noteSaving) return;
+  if (noteSaving) return false;
 
   if (!activeUid) {
     alert("Vui lòng đăng nhập trước khi lưu note.");
-    return;
+    return false;
   }
 
-  const title = elements.title.value.trim();
+  const bodyText = String(elements.body.value || "").trim();
+  const typedTitle = elements.title.value.trim();
+  const firstLine = bodyText.split(/\r?\n/).map(line => line.trim()).find(Boolean) || "";
+  const generatedTitle = (firstLine.replace(/^(?:[-*•]\s*|\d+[.)\-:]\s*)/, "") || "Ghi chú ngày " + formatDate(localDateValue()))
+    .replace(/\s+/g, " ")
+    .slice(0, 60);
+  const title = typedTitle || generatedTitle;
 
-  if (!title) {
-    elements.title.focus();
-    return;
-  }
+  if (!typedTitle) elements.title.value = title;
 
   const uid = activeUid;
   const now = new Date().toISOString();
@@ -854,9 +923,9 @@ async function saveNoteFromForm(elements) {
     : null;
 
   if (editingNoteId && !existingNote) {
-    closeNoteModal(elements);
-    return;
-  }
+  closeNoteModal(elements);
+  return false;
+}
 
   const values = {
   date: elements.date.value || localDateValue(),
@@ -1019,6 +1088,7 @@ if (editingNoteId) {
 }
 
     uploadCommitted = true;
+    noteLastSavedId = noteId;
 
     // 4. Chỉ xóa tệp cũ sau khi RTDB cập nhật thành công.
     let cleanupFailed = false;
@@ -1039,12 +1109,12 @@ if (editingNoteId) {
           cleanupFailed = true;
         }
       } catch (error) {
-        cleanupFailed = true;
-        console.error("Lỗi xóa tệp cũ:", error);
-      }
-    }
+  cleanupFailed = true;
+  console.error("Lỗi xóa tệp cũ:", error);
+}
+}
 
-    if (activeUid !== uid) return;
+    if (activeUid !== uid) return false;
 
     closeNoteModal(elements);
 
@@ -1053,7 +1123,7 @@ if (editingNoteId) {
         "Note đã được cập nhật, nhưng có tệp cũ chưa xóa được khỏi Cloudinary."
       );
     }
-
+return true;
     // Danh sách note vẫn do onValue() cập nhật.
 
   } catch (error) {
@@ -1080,6 +1150,7 @@ if (editingNoteId) {
         `Không thể lưu note hoặc upload tệp: ${error.message || "Lỗi không xác định"}`
       );
     }
+	return false;
 
   } finally {
     noteSaving = false;
@@ -1094,6 +1165,9 @@ if (editingNoteId) {
 }
 
 function toggleNoteExpanded(noteId, elements) {
+  if (notes.some(note => note.id === noteId)) {
+    activeNoteContextId = noteId;
+  }
   if (expandedNoteIds.has(noteId)) {
     expandedNoteIds.delete(noteId);
   } else {
@@ -1107,6 +1181,7 @@ function editNote(noteId, elements) {
   const note = notes.find(item => item.id === noteId);
 
   if (note) {
+    activeNoteContextId = note.id;
     openNoteModal(elements, note);
   }
 }
@@ -1116,6 +1191,7 @@ async function toggleNotePinned(noteId, elements) {
 
   if (!note || !activeUid) return;
 
+  activeNoteContextId = note.id;
   const uid = activeUid;
   const newPinned = !note.pinned;
 
@@ -1136,33 +1212,38 @@ async function toggleNotePinned(noteId, elements) {
   }
 }
 
-async function deleteNote(noteId, elements) {
+
+async function deleteNote(noteId, elements, options = {}) {
   const note = notes.find(item => item.id === noteId);
 
-  if (!note || !activeUid) return;
+  if (!note || !activeUid) return false;
 
-  const confirmed = window.confirm(
-    `Bạn có chắc muốn xóa note "${note.title || "Chưa có tên"}" và toàn bộ tệp đính kèm?`
-  );
+  // Xóa từ AI đã được xác nhận trong khung chat; không hỏi xác nhận lần hai.
+  const confirmed = options.skipConfirm === true
+    ? true
+    : window.confirm(
+        `Bạn có chắc muốn xóa note "${note.title || "Chưa có tên"}" và toàn bộ tệp đính kèm?`
+      );
 
-  if (!confirmed) return;
+  if (!confirmed) return false;
 
   const uid = activeUid;
 
   try {
-    // Xóa note trên RTDB trước.
+    // Xóa Note trên RTDB trước.
     await remove(ref(rtdb, `notes/${uid}/${noteId}`));
 
-    if (activeUid !== uid) return;
+    if (activeUid !== uid || auth.currentUser?.uid !== uid) {
+      return false;
+    }
 
     notes = notes.filter(item => item.id !== noteId);
-
     expandedNoteIds.delete(noteId);
+    if (activeNoteContextId === noteId) activeNoteContextId = null;
     renderNoteList(elements);
 
-    // Sau đó xóa các tệp trên Cloudinary.
+    // Sau đó mới xóa tệp đính kèm.
     const attachments = Object.values(note.attachments || {});
-
     let cleanupFailed = false;
 
     for (const asset of attachments) {
@@ -1177,9 +1258,13 @@ async function deleteNote(noteId, elements) {
           encrypted: asset.encrypted === true
         });
 
-        if (result?.success === false || result?.deleted === false) {
+        if (
+          result?.success === false ||
+          result?.deleted === false
+        ) {
           cleanupFailed = true;
         }
+
       } catch (error) {
         cleanupFailed = true;
         console.error("Lỗi xóa tệp đính kèm:", error);
@@ -1188,15 +1273,634 @@ async function deleteNote(noteId, elements) {
 
     if (cleanupFailed) {
       alert(
-        "Đã xóa ghi chú, nhưng có tệp đính kèm chưa xóa được khỏi Cloudinary."
+        "Đã xóa ghi chú, nhưng có tệp đính kèm chưa xóa được khỏi dịch vụ lưu trữ."
       );
     }
+
+    return true;
 
   } catch (error) {
     console.error("Lỗi xóa note:", error);
     alert("Không thể xóa note. Vui lòng thử lại.");
+    return false;
   }
 }
+
+
+
+
+/* =========================================================
+   SMARTBOOK AI - NOTE ADAPTER
+   Dữ liệu riêng tư chỉ xử lý trong trình duyệt.
+========================================================= */
+
+function createNoteAIAdapter(elements) {
+
+  async function ensureReady() {
+    await waitForNoteAIReady();
+  }
+
+  function findMatches(query) {
+    const keyword = String(query || "")
+      .trim()
+      .toLocaleLowerCase("vi");
+
+    if (!keyword) return [];
+
+    const exact = notes.filter(note =>
+      String(note.title || "")
+        .trim()
+        .toLocaleLowerCase("vi") === keyword
+    );
+
+    if (exact.length) return exact;
+
+    const directMatches = notes.filter(note => {
+      const haystack = [
+        note.title,
+        note.body,
+        note.date,
+        note.reminderAt
+      ].map(value => String(value || "").toLocaleLowerCase("vi"));
+      return haystack.some(value => value.includes(keyword));
+    });
+    if (directMatches.length) return directMatches;
+
+    return notes.map(note => ({
+      note,
+      score: noteMatchScore(keyword, note.title)
+    })).filter(item => item.score >= 0.55)
+      .sort((a, b) => b.score - a.score)
+      .map(item => item.note);
+  }
+
+  function normalizeNoteMatch(value) {
+    return String(value || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/đ/g, "d")
+      .toLocaleLowerCase("vi")
+      .replace(/[^a-z0-9\s]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function noteMatchScore(query, candidate) {
+    const q = normalizeNoteMatch(query);
+    const c = normalizeNoteMatch(candidate);
+    if (!q || !c) return 0;
+    if (q === c) return 1;
+    if (c.includes(q)) return 0.96;
+    if (q.includes(c)) return 0.88;
+    const qTokens = [...new Set(q.split(" ").filter(token => token.length > 1))];
+    const cTokens = new Set(c.split(" ").filter(token => token.length > 1));
+    if (!qTokens.length) return 0;
+    const overlap = qTokens.filter(token => cTokens.has(token)).length;
+    return overlap / qTokens.length;
+  }
+
+  function splitNoteBodyItems(body) {
+    const text = String(body || "")
+      .replace(/\s+(?=\d+\s*[.)\-:]\s*\S)/g, "\n")
+      .replace(/\r/g, "");
+    return text.split("\n").map(line => line.trim()).filter(Boolean);
+  }
+
+  // Tóm tắt trích xuất ngay trên trình duyệt.
+  // Không gửi nội dung Note lên OpenRouter.
+  function summarizeText(body, maxSentences = 3) {
+    const text = String(body || "")
+      .replace(/\s+/g, " ")
+      .trim();
+
+    if (!text) return "Ghi chú chưa có nội dung.";
+
+    const sentences =
+      text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text];
+
+    if (sentences.length <= maxSentences) {
+      return text.slice(0, 700);
+    }
+
+    const stopWords = new Set([
+      "của", "và", "là", "có", "cho", "với",
+      "trong", "được", "những", "các", "một",
+      "này", "đó", "thì", "mà", "để", "khi",
+      "the", "and", "for", "with", "from"
+    ]);
+
+    const words = sentence => (
+      sentence.toLocaleLowerCase("vi")
+        .match(/[\p{L}\p{N}]{3,}/gu) || []
+    ).filter(word => !stopWords.has(word));
+
+    const frequency = {};
+
+    sentences.forEach(sentence => {
+      words(sentence).forEach(word => {
+        frequency[word] = (frequency[word] || 0) + 1;
+      });
+    });
+
+    const ranked = sentences.map((sentence, index) => {
+      const tokens = words(sentence);
+
+      const score = tokens.reduce(
+        (total, word) => total + (frequency[word] || 0),
+        0
+      ) / Math.sqrt(Math.max(tokens.length, 1));
+
+      return { index, sentence: sentence.trim(), score };
+    });
+
+    return ranked
+      .sort((a, b) => b.score - a.score)
+      .slice(0, maxSentences)
+      .sort((a, b) => a.index - b.index)
+      .map(item => item.sentence)
+      .join(" ")
+      .slice(0, 700);
+  }
+
+  function summarizeMatches(items) {
+    return items.slice(0, 20).map(note => ({
+      id: note.id,
+      title: note.title || "Note chưa có tên",
+      date: note.date || "",
+      reminderAt: note.reminderAt || "",
+      excerpt: String(note.body || "")
+        .replace(/\s+/g, " ")
+        .slice(0, 180),
+      pinned: Boolean(note.pinned)
+    }));
+  }
+
+  function resolveOne(query, noteId = "") {
+    if (noteId) {
+      const byId = notes.find(note => note.id === noteId);
+
+      return byId
+        ? { ok: true, note: byId }
+        : {
+            ok: false,
+            message: "Ghi chú đã chọn không còn tồn tại."
+          };
+    }
+
+    const matches = findMatches(query);
+
+    if (!matches.length) {
+      return {
+        ok: false,
+        message: "Không tìm thấy ghi chú phù hợp."
+      };
+    }
+
+    if (matches.length > 1) {
+      return {
+        ok: false,
+        ambiguous: true,
+        message: "Có nhiều ghi chú phù hợp. Anh chọn đúng ghi chú trong danh sách nhé.",
+        choices: summarizeMatches(matches)
+      };
+    }
+
+    return {
+      ok: true,
+      note: matches[0]
+    };
+  }
+
+  async function search(query) {
+    await ensureReady();
+
+    const keyword = String(query || "").trim();
+
+    if (!keyword) {
+      return {
+        ok: false,
+        message: "Anh vui lòng cung cấp từ khóa tìm kiếm."
+      };
+    }
+
+    const matches = findMatches(keyword);
+
+    // Kết quả tìm kiếm chưa phải là một ghi chú được chọn cụ thể.
+    activeNoteContextId = null;
+    elements.search.value = keyword;
+
+    expandedNoteIds = new Set(
+      matches.slice(0, 20).map(note => note.id)
+    );
+
+    renderNoteList(elements);
+
+    return {
+      ok: true,
+      count: matches.length,
+      results: summarizeMatches(matches),
+      message: matches.length
+        ? `Tìm thấy ${matches.length} ghi chú phù hợp.`
+        : "Không tìm thấy ghi chú phù hợp."
+    };
+  }
+
+  async function read(query, noteId = "") {
+    await ensureReady();
+
+    const result = resolveOne(query, noteId);
+
+    if (!result.ok) return result;
+
+    const note = result.note;
+
+    activeNoteContextId = note.id;
+    expandedNoteIds.add(note.id);
+    renderNoteList(elements);
+
+    return {
+      ok: true,
+      note: {
+        id: note.id,
+        title: note.title,
+        date: note.date,
+        body: note.body,
+        summary: summarizeText(note.body),
+        reminderAt: note.reminderAt,
+        pinned: Boolean(note.pinned),
+        attachments: Object.values(note.attachments || {})
+          .map(item => ({
+            name: item.name || "Tệp đính kèm",
+            category: item.category || "file",
+            size: item.size || 0
+          }))
+      }
+    };
+  }
+
+  async function create(args = {}) {
+    await ensureReady();
+
+    const body = String(args.body || "").trim();
+    const firstLine = body.split(/\r?\n/).map(line => line.trim()).find(Boolean) || "";
+    const title = String(args.title || "").trim() ||
+      firstLine.replace(/^(?:[-*•]\s*|\d+[.)\-:]\s*)/, "").replace(/[.!?]+$/, "").slice(0, 60) ||
+      `Ghi chú ngày ${formatDate(localDateValue())}`;
+
+    openNoteModal(elements);
+
+    elements.title.value = title;
+    elements.body.value = body;
+    elements.date.value = localDateValue();
+    elements.reminder.value = String(args.reminderAt || "");
+
+    const saved = await saveNoteFromForm(elements);
+    if (saved === true) activeNoteContextId = noteLastSavedId;
+
+    return {
+      ok: saved === true,
+      message: saved
+        ? `Đã tạo ghi chú "${title}".`
+        : "Chưa lưu được ghi chú. Anh kiểm tra lại nội dung nhé.",
+      noteContext: saved === true ? {
+        id: noteLastSavedId,
+        title,
+        date: elements.date.value || localDateValue(),
+        body,
+        reminderAt: String(args.reminderAt || "")
+      } : null
+    };
+  }
+
+  async function updateNote(args = {}) {
+    await ensureReady();
+
+    const result = resolveOne(args.query, args.noteId);
+
+    if (!result.ok) return result;
+
+    const note = result.note;
+
+    openNoteModal(elements, note);
+
+    if (
+      Object.prototype.hasOwnProperty.call(args, "title")
+    ) {
+      const title = String(args.title || "").trim();
+
+      if (!title) {
+        return {
+          ok: false,
+          message: "Tiêu đề không được để trống."
+        };
+      }
+
+      elements.title.value = title;
+    }
+
+    if (
+      Object.prototype.hasOwnProperty.call(args, "body")
+    ) {
+      elements.body.value = String(args.body || "");
+    }
+
+    if (typeof args.appendBody === "string" && args.appendBody.trim()) {
+      const currentBody = String(elements.body.value || "").trimEnd();
+      const addition = args.appendBody.trim();
+      elements.body.value = currentBody ? `${currentBody}\n${addition}` : addition;
+    }
+
+    if (
+      Object.prototype.hasOwnProperty.call(args, "reminderAt")
+    ) {
+      elements.reminder.value = String(args.reminderAt || "");
+    }
+
+    const savedTitle = elements.title.value;
+    const savedDate = elements.date.value || localDateValue();
+    const savedBody = elements.body.value;
+    const savedReminder = elements.reminder.value || "";
+    const saved = await saveNoteFromForm(elements);
+    if (saved === true) activeNoteContextId = noteLastSavedId || note.id;
+
+    return {
+      ok: saved === true,
+      message: saved
+        ? `Đã cập nhật ghi chú "${savedTitle}".`
+        : "Chưa cập nhật được ghi chú.",
+      noteContext: saved === true ? {
+        id: noteLastSavedId || note.id,
+        title: savedTitle,
+        date: savedDate,
+        body: savedBody,
+        reminderAt: savedReminder
+      } : null
+    };
+  }
+
+  async function setReminder(args = {}) {
+    await ensureReady();
+	if (
+  !Object.prototype.hasOwnProperty.call(args, "reminderAt")
+) {
+  return {
+    ok: false,
+    message: "Chưa xác định thời gian nhắc nhở. Anh vui lòng cung cấp thời gian cụ thể."
+  };
+}
+
+    const result = resolveOne(args.query, args.noteId);
+
+    if (!result.ok) return result;
+
+    const reminderAt = String(args.reminderAt || "");
+
+    if (
+      reminderAt &&
+      !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(reminderAt)
+    ) {
+      return {
+        ok: false,
+        message: "Thời gian nhắc nhở chưa đúng định dạng ngày giờ."
+      };
+    }
+
+    const note = result.note;
+
+    openNoteModal(elements, note);
+    elements.reminder.value = reminderAt;
+
+    const saved = await saveNoteFromForm(elements);
+
+    return {
+      ok: saved === true,
+      message: saved
+        ? reminderAt
+          ? `Đã cập nhật nhắc nhở cho ghi chú "${note.title}".`
+          : `Đã bỏ nhắc nhở của ghi chú "${note.title}".`
+        : "Không thể cập nhật nhắc nhở."
+    };
+  }
+
+  async function previewDeleteTargets(args = {}) {
+    await ensureReady();
+
+    const query = String(args.query || args.itemQuery || "").trim();
+    const itemQuery = String(args.itemQuery || query)
+      .replace(/^\d+\s*[.)\-:]\s*/, "")
+      .trim();
+    const forceItem = args.targetType === "item" || args.action === "note_remove_item";
+    const noteQuery = String(args.noteQuery || (
+      forceItem && args.itemQuery && query !== args.itemQuery ? query : ""
+    )).trim();
+
+    if (!query && !itemQuery && !args.noteId) {
+      return { ok: false, message: "Anh cho em vài chữ trong tiêu đề hoặc nội dung cần xóa nhé." };
+    }
+
+    let candidateNotes = [];
+    if (args.noteId) {
+      const note = notes.find(item => item.id === args.noteId);
+      if (note) candidateNotes = [note];
+    } else if (noteQuery) {
+      const resolved = resolveOne(noteQuery);
+      if (!resolved.ok) {
+        if (resolved.ambiguous) {
+          return {
+            ok: true,
+            ambiguous: true,
+            message: resolved.message,
+            choices: (resolved.choices || []).map(choice => ({
+              ...choice,
+              kind: "note",
+              action: forceItem ? "note_remove_item" : "note_delete"
+            }))
+          };
+        }
+        return resolved;
+      }
+      candidateNotes = [resolved.note];
+    } else {
+      candidateNotes = notes.slice();
+    }
+
+    const noteCandidates = [];
+    const itemCandidates = [];
+
+    for (const note of candidateNotes) {
+      const titleScore = noteMatchScore(query, note.title);
+      if (!forceItem && (args.noteId ? note.id === args.noteId : titleScore >= 0.45)) {
+        noteCandidates.push({
+          kind: "note",
+          action: "note_delete",
+          id: note.id,
+          title: note.title || "Ghi chú chưa có tên",
+          date: note.date || "",
+          excerpt: String(note.body || "").replace(/\s+/g, " ").slice(0, 160),
+          score: titleScore
+        });
+      }
+
+      const lines = splitNoteBodyItems(note.body);
+      lines.forEach((line, index) => {
+        const itemText = line.replace(/^\d+\s*[.)\-:]\s*/, "").replace(/^[-*•]\s*/, "").trim();
+        const score = noteMatchScore(itemQuery, itemText);
+        if (itemText && score >= 0.45) {
+          itemCandidates.push({
+            kind: "item",
+            action: "note_remove_item",
+            id: note.id,
+            title: note.title || "Ghi chú chưa có tên",
+            date: note.date || "",
+            excerpt: itemText,
+            itemIndex: index,
+            itemText,
+            score
+          });
+        }
+      });
+    }
+
+    // Tìm cả tiêu đề và đầu việc; nếu nhiều kết quả gần mức phù hợp, để người dùng chọn.
+    let candidates = forceItem ? itemCandidates : [...noteCandidates, ...itemCandidates];
+    candidates.sort((a, b) => b.score - a.score);
+    candidates = candidates.filter(candidate => candidate.score >= (candidates[0]?.score || 0) - 0.12).slice(0, 10);
+
+    if (!candidates.length) {
+      return { ok: false, message: "Không tìm thấy ghi chú hoặc đầu việc phù hợp. Chưa có dữ liệu nào bị xóa." };
+    }
+
+    return {
+      ok: true,
+      ambiguous: candidates.length > 1,
+      message: candidates.length > 1
+        ? "Có nhiều mục gần giống. Anh chọn đúng mục cần xóa nhé."
+        : "Đã xác định được mục cần xóa.",
+      choices: candidates,
+      target: candidates.length === 1 ? candidates[0] : null
+    };
+  }
+
+  async function removeNoteItem(args = {}) {
+    await ensureReady();
+
+    const note = notes.find(item => item.id === args.noteId);
+    if (!note) {
+      return { ok: false, message: "Ghi chú cần sửa không còn tồn tại. Chưa có dữ liệu nào bị thay đổi." };
+    }
+
+    const lines = splitNoteBodyItems(note.body);
+    const index = Number(args.itemIndex);
+    if (!Number.isInteger(index) || index < 0 || index >= lines.length) {
+      return { ok: false, message: "Đầu việc cần xóa không còn ở vị trí đã chọn. Chưa có dữ liệu nào bị thay đổi." };
+    }
+
+    const removedLine = lines[index];
+    const removedText = removedLine.replace(/^\d+\s*[.)\-:]\s*/, "").replace(/^[-*•]\s*/, "").trim();
+    const remaining = lines.filter((_, lineIndex) => lineIndex !== index);
+    const numbered = lines.some(line => /^\d+\s*[.)\-:]/.test(line));
+    const nextBody = numbered
+      ? remaining.map((line, lineIndex) => {
+          const content = line.replace(/^\d+\s*[.)\-:]\s*/, "").trim();
+          return `${lineIndex + 1}. ${content}`;
+        }).join("\n")
+      : remaining.join("\n");
+
+    openNoteModal(elements, note);
+    elements.body.value = nextBody;
+    const saved = await saveNoteFromForm(elements);
+    if (saved === true) activeNoteContextId = note.id;
+
+    return {
+      ok: saved === true,
+      message: saved
+        ? `Đã xóa đầu việc "${removedText}" trong ghi chú "${note.title}".`
+        : "Không thể xóa đầu việc. Nội dung ghi chú vẫn được giữ nguyên.",
+      noteContext: saved === true ? {
+        id: note.id,
+        title: note.title || "",
+        date: note.date || localDateValue(),
+        body: nextBody,
+        reminderAt: note.reminderAt || ""
+      } : null
+    };
+  }
+
+  async function deleteNoteByQuery(query, noteId = "") {
+    await ensureReady();
+
+    const result = resolveOne(query, noteId);
+
+    if (!result.ok) return result;
+
+    const note = result.note;
+    const deleted = await deleteNote(note.id, elements, { skipConfirm: true });
+
+    return {
+      ok: deleted === true,
+      cancelled: deleted === false,
+      message: deleted
+        ? `Đã xóa ghi chú "${note.title}".`
+        : "Ghi chú chưa bị xóa. Có thể anh đã hủy xác nhận hoặc thao tác gặp lỗi."
+    };
+  }
+
+  async function execute(action, args = {}) {
+    switch (action) {
+      case "note_search":
+        return search(args.query);
+
+      case "note_read":
+        return read(args.query, args.noteId);
+
+      case "note_create":
+        return create(args);
+
+      case "note_update":
+        return updateNote(args);
+
+      case "note_reminder":
+        return setReminder(args);
+
+      case "note_delete":
+        return deleteNoteByQuery(args.query, args.noteId);
+
+      case "note_remove_item":
+        return removeNoteItem(args);
+
+      default:
+        return {
+          ok: false,
+          message: "Chức năng Note này chưa được hỗ trợ."
+        };
+    }
+  }
+
+  function setActiveContext(noteId) {
+    const note = notes.find(item => item.id === noteId);
+    if (!note) return null;
+    activeNoteContextId = note.id;
+    return { noteId: note.id, title: note.title || "" };
+  }
+
+  function getContext() {
+    const note = notes.find(item => item.id === activeNoteContextId);
+    return note ? { noteId: note.id, title: note.title || "" } : null;
+  }
+
+  return {
+    get ready() {
+      return waitForNoteAIReady();
+    },
+    execute,
+    search,
+    read,
+    previewDeleteTargets,
+    setActiveContext,
+    getContext
+  };
+}
+
 
 function bindEvent(target, eventName, handler) {
   if (!target) return;
@@ -1219,6 +1923,7 @@ function startNotesListener(uid, elements) {
   // Khởi tạo trạng thái Note cho tài khoản hiện tại.
   activeUid = uid;
   notes = [];
+  activeNoteContextId = null;
   expandedNoteIds = new Set();
 
   renderNoteList(elements);
@@ -1301,11 +2006,18 @@ function startNotesListener(uid, elements) {
         if (activeUid !== uid) return;
 
         notes = decryptedNotes.filter(Boolean);
+        if (activeNoteContextId && !notes.some(note => note.id === activeNoteContextId)) {
+          activeNoteContextId = null;
+        }
 
-        renderNoteList(elements);
+	// Báo cho AI biết Note đã tải và giải mã thành công
+	finishNoteAIReady(uid, true);
+	renderNoteList(elements);
+
 
       } catch (error) {
         console.error("Lỗi giải mã Note:", error);
+	finishNoteAIReady(uid, false);
 
         if (activeUid === uid) {
           elements.list.innerHTML = `
@@ -1324,7 +2036,7 @@ function startNotesListener(uid, elements) {
     // Xử lý lỗi đồng bộ Firebase.
     (error) => {
       console.error("Lỗi đọc dữ liệu Note từ RTDB:", error);
-
+      finishNoteAIReady(uid, false);
       if (activeUid === uid) {
         elements.list.innerHTML = `
           <div class="note-empty">
@@ -1349,6 +2061,13 @@ export function initPage() {
     return;
   }
 
+// Khởi tạo trạng thái sẵn sàng cho Note Adapter.
+resetNoteAIReady();
+
+// Đăng ký Note Adapter toàn cục.
+noteAIAdapterRef = createNoteAIAdapter(elements);
+window.smartbookNoteAI = noteAIAdapterRef;
+
   // Đưa modal ra body để tránh bị cắt bởi vùng chứa trang.
   if (elements.modal.parentElement !== document.body) {
     document.body.appendChild(elements.modal);
@@ -1357,6 +2076,7 @@ export function initPage() {
 
   notes = [];
   activeUid = null;
+  activeNoteContextId = null;
   expandedNoteIds = new Set();
 
   renderNoteList(elements);
@@ -1407,9 +2127,10 @@ bindEvent(elements.attachmentPreview, "click", event => {
   );
 });
 
-  bindEvent(elements.search, "input", () =>
-    renderNoteList(elements)
-  );
+  bindEvent(elements.search, "input", () => {
+    activeNoteContextId = null;
+    renderNoteList(elements);
+  });
   
   bindEvent(elements.attachments, "change", () => {
   if (!elements.attachmentSelection) return;
@@ -1455,6 +2176,7 @@ bindEvent(elements.attachmentPreview, "click", event => {
 
   // Theo dõi trạng thái đăng nhập và chuyển tài khoản.
   authUnsubscribe = onAuthStateChanged(auth, user => {
+     resetNoteAIReady();
     if (notesUnsubscribe) {
       notesUnsubscribe();
       notesUnsubscribe = null;
@@ -1462,27 +2184,46 @@ bindEvent(elements.attachmentPreview, "click", event => {
 
     activeUid = null;
     notes = [];
+    activeNoteContextId = null;
     expandedNoteIds = new Set();
 
     closeNoteModal(elements);
     renderNoteList(elements);
 
     if (!user) {
-      elements.list.innerHTML = `
-        <div class="note-empty">
-          <span>🔐</span>
-          <p>Vui lòng đăng nhập</p>
-          <small>Đăng nhập để xem và quản lý ghi chú của bạn.</small>
-        </div>
-      `;
-      return;
-    }
+  finishNoteAIReady(null, false);
+
+  elements.list.innerHTML = `
+    <div class="note-empty">
+      <span>🔐</span>
+      <p>Vui lòng đăng nhập</p>
+      <small>Đăng nhập để xem và quản lý ghi chú của bạn.</small>
+    </div>
+  `;
+  return;
+}
 
     startNotesListener(user.uid, elements);
   });
 }
 
 export function destroyPage() {
+if (
+  noteAIAdapterRef &&
+  window.smartbookNoteAI === noteAIAdapterRef
+) {
+  delete window.smartbookNoteAI;
+}
+
+noteAIAdapterRef = null;
+
+if (noteAIReadyResolve) {
+  noteAIReadyResolve(false);
+  noteAIReadyResolve = null;
+}
+
+noteAIReadyUid = null;
+noteAIReadyFailedUid = null;
   cleanupFunctions.forEach(cleanup => cleanup());
   cleanupFunctions = [];
 
@@ -1498,6 +2239,7 @@ export function destroyPage() {
 
   activeUid = null;
   notes = [];
+  activeNoteContextId = null;
 
   const modal = document.getElementById("note-modal");
   const page = document.querySelector(".note-page");
