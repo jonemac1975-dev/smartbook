@@ -1668,6 +1668,24 @@ button.security-menu-item {
     min-height: 340px;
     border-radius: 19px;
   }
+  /* Riêng trang Chat: chuyển AI lên hàng tiêu đề */
+  body:has(#active-page .chat-page) .smartbook-ai-toggle {
+    top: 66px;
+    right: 96px;
+    bottom: auto;
+
+    min-width: 52px;
+    width: 52px;
+    height: 42px;
+    padding: 0 8px;
+
+    font-size: 12px;
+    z-index: 35;
+  }
+
+  body:has(#active-page .chat-page) .smartbook-ai-toggle-icon {
+    font-size: 17px;
+  }
 }
 
 /* SMARTBOOK MOBILE REFINEMENT - 2026-12 */
