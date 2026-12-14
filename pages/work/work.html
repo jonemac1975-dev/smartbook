@@ -2,17 +2,17 @@
   <header class="work-header">
     <div>
       <h1>Work – Quản lý công việc</h1>
-      <p>Tổ chức rõ ràng theo 4 cấp: Dự án / Đề tài → Mục nhỏ → Ngày làm việc → Đầu việc.</p>
+      <p>Tổ chức rõ ràng theo 4 cấp: Dự án / Đề tài → Mục nhỏ chi tiết công việc → Ngày thực hiện → Đầu việc.</p>
     </div>
     <button type="button" class="work-primary-btn" id="work-create-btn">
-      <span>＋</span> Tạo mục lớn
+      <span>＋</span> Thêm dự án
     </button>
   </header>
 
   <section class="work-overview">
     <article class="work-stat-card">
       <span class="work-stat-icon orange">▤</span>
-      <div><small>Mục lớn</small><strong id="work-total-count">0</strong></div>
+      <div><small>Dự án</small><strong id="work-total-count">0</strong></div>
     </article>
     <article class="work-stat-card">
       <span class="work-stat-icon blue">◷</span>
@@ -24,14 +24,14 @@
     </article>
     <article class="work-stat-card">
       <span class="work-stat-icon purple">▦</span>
-      <div><small>Mục nhỏ</small><strong id="work-topic-count">0</strong></div>
+      <div><small>Chi tiết công việc</small><strong id="work-topic-count">0</strong></div>
     </article>
   </section>
 
   <section class="work-toolbar">
     <label class="work-search">
       <span>⌕</span>
-      <input id="work-search-input" type="search" placeholder="Tìm dự án, mục nhỏ, ngày hoặc đầu việc...">
+      <input id="work-search-input" type="search" placeholder="Tìm dự án, chi tiết công việc, ngày hoặc đầu việc...">
     </label>
     <select id="work-status-filter" aria-label="Lọc trạng thái">
       <option value="all">Tất cả</option>
@@ -50,18 +50,18 @@
     <aside class="work-sidebar">
       <div class="work-sidebar-heading">
         <div>
-          <h2>Cấu trúc công việc</h2>
+          <h2>Cấu trúc dự án</h2>
         </div>
         <button type="button" class="work-icon-btn" id="work-toggle-topics" title="Ẩn/hiện menu">⌃</button>
       </div>
 
       <button type="button" class="work-add-topic-btn" id="work-add-topic-btn">
-        <span>＋</span> Tạo mục lớn
+        <span>＋</span> Thêm dự án
       </button>
       <div class="work-topic-list" id="work-topic-list">
         <button type="button" class="work-topic-item active" data-topic="all">
           <span class="work-topic-symbol">▦</span>
-          <span>Tất cả mục lớn</span>
+          <span>Tất cả dự án</span>
           <b id="work-topic-all-count">0</b>
         </button>
       </div>
@@ -74,17 +74,17 @@
           <p id="work-result-count">Danh sách dự án và đề tài</p>
         </div>
         <button type="button" class="work-secondary-btn" id="work-main-add-btn">
-          ＋ Thêm mục nhỏ
+          ＋ Thêm công việc
         </button>
       </div>
 
       <div class="work-list" id="work-timeline">
         <div class="work-empty-state" id="work-empty-state">
           <div class="work-empty-icon">▤</div>
-          <h3>Chưa có mục lớn</h3>
-          <p>Bắt đầu bằng cách tạo một mục lớn, sau đó thêm các mục nhỏ, ngày và đầu việc.</p>
+          <h3>Chưa có dự án</h3>
+          <p>Bắt đầu bằng cách tạo một dự án/Đề tài, sau đó thêm các công việc, ngày và các đầu việc.</p>
           <button type="button" class="work-primary-btn" id="work-empty-create-btn">
-            ＋ Tạo mục lớn đầu tiên
+            ＋ Tạo dự án/Đề tài đầu tiên
           </button>
         </div>
       </div>
@@ -101,7 +101,7 @@
     <header class="work-modal-header">
       <div>
         <span class="work-section-kicker">WORK MANAGEMENT</span>
-        <h2 id="work-modal-title">TẠO MỤC LỚN</h2>
+        <h2 id="work-modal-title">TẠO DỰ ÁN/ĐỀ TÀI</h2>
       </div>
       <button type="button" class="work-modal-close" data-work-close aria-label="Đóng">×</button>
     </header>
@@ -109,8 +109,8 @@
     <form id="work-task-form">
       <div class="work-modal-body">
         <div class="work-form-group">
-          <label for="work-task-title">Tên mục lớn <span>*</span></label>
-          <input id="work-task-title" type="text" placeholder="Nhập tên mục lớn..." required>
+          <label for="work-task-title">Tên dự án/Đề tài <span>*</span></label>
+          <input id="work-task-title" type="text" placeholder="Nhập tên dự án/đề tài..." required>
         </div>
 
         <div class="work-form-row">
@@ -134,7 +134,7 @@
           <div>
             <span class="work-section-kicker">CẤP 3 · NGÀY LÀM VIỆC</span>
             <h3>Danh sách ngày làm việc</h3>
-            <p>Ngày và đầu việc thuộc mục nhỏ đang chỉnh sửa.</p>
+            <p>Ngày và đầu việc thuộc mục chi tiết công việc đang chỉnh sửa.</p>
           </div>
           <button type="button" class="work-secondary-btn" id="work-add-day-btn">
             ＋ Thêm ngày làm việc

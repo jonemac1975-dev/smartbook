@@ -43,7 +43,8 @@ import {
   createVault,
   unlockVaultWithPassword,
   unlockVaultWithRecoveryKey,
-  resetVaultPasswordWithRecoveryKey
+  resetVaultPasswordWithRecoveryKey,
+  createReplacementRecoveryEnvelope
 } from "./key-manager.js";
 
 import {
@@ -639,3 +640,70 @@ export async function resetSavedVaultPasswordWithRecoveryKey({
       "Khôi phục và đặt lại mật khẩu két thành công."
   };
 }
+
+// =========================================================
+// 11. THAY RECOVERY KEY KHI CÒN MẬT KHẨU BẢO MẬT
+// =========================================================
+
+export async function prepareSavedVaultRecoveryKeyRotation({ uid, password }) {
+  validateUser(uid);
+  if (typeof password !== "string" || !password) {
+    throw new Error("Vui lòng nhập mật khẩu bảo mật hiện tại.");
+  }
+
+  const record = await loadVaultRecord({ uid });
+  if (!record) throw new Error("Tài khoản chưa có két bảo mật.");
+
+  // Hàm này xác minh mật khẩu bằng Password Envelope hiện tại
+  // rồi mới tạo Recovery Key và Envelope mới trên thiết bị.
+  const prepared = await createReplacementRecoveryEnvelope({
+    uid,
+    vaultId: record.vaultId,
+    password,
+    passwordEnvelope: record.envelopes.password
+  });
+
+  return {
+    success: true,
+    uid,
+    vaultId: record.vaultId,
+    oldRecoveryEnvelope: record.envelopes.recovery,
+    passwordEnvelope: record.envelopes.password,
+    keyExchange: record.keyExchange ?? null,
+    recoveryKey: prepared.recoveryKey,
+    recoveryEnvelope: prepared.recoveryEnvelope
+  };
+}
+
+export async function commitSavedVaultRecoveryKeyRotation(prepared) {
+  if (!prepared || typeof prepared.uid !== "string" || !prepared.recoveryEnvelope) {
+    throw new Error("Thông tin thay Recovery Key không hợp lệ.");
+  }
+
+  validateUser(prepared.uid);
+  const vaultRef = getVaultDocumentRef(prepared.uid);
+
+  await runTransaction(db, async (transaction) => {
+    const snapshot = await transaction.get(vaultRef);
+    if (!snapshot.exists()) throw new Error("Vault không còn tồn tại.");
+
+    const current = snapshot.data();
+    validateVaultRecord(current, prepared.uid);
+
+    if (current.vaultId !== prepared.vaultId ||
+        stableStringify(current.envelopes?.password) !== stableStringify(prepared.passwordEnvelope) ||
+        stableStringify(current.envelopes?.recovery) !== stableStringify(prepared.oldRecoveryEnvelope) ||
+        stableStringify(current.keyExchange ?? null) !== stableStringify(prepared.keyExchange)) {
+      throw new Error("Dữ liệu Vault đã thay đổi. Recovery Key chưa được thay. Vui lòng thực hiện lại.");
+    }
+
+    // Chỉ thay Recovery Envelope. Các khóa và dữ liệu khác giữ nguyên.
+    transaction.update(vaultRef, {
+      "envelopes.recovery": prepared.recoveryEnvelope,
+      updatedAt: serverTimestamp()
+    });
+  });
+
+  return { success: true, message: "Đã thay Recovery Key thành công." };
+}
+

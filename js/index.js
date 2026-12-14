@@ -9,9 +9,10 @@ import { startChatUnreadTracker } from "./chat-unread.js";
 import { app, auth, db, rtdb} from "./firebase-config.js";
 window.smartbookAuth = auth;
 import { onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js";
-import { createAndSaveVault, hasSavedVault, resetSavedVaultPasswordWithRecoveryKey, unlockSavedVaultWithPassword} from "../scripts/vault-storage.js";
+import { createAndSaveVault, hasSavedVault, resetSavedVaultPasswordWithRecoveryKey, unlockSavedVaultWithPassword, prepareSavedVaultRecoveryKeyRotation, commitSavedVaultRecoveryKeyRotation} from "../scripts/vault-storage.js";
 import { initSmartbookAI } from "./ai-assistant.js";
-
+import { rememberVaultPassword, getRememberedVaultPassword, hasRememberedVaultPassword, forgetVaultPassword} from "../scripts/vault-remember.js";
+import { onVaultLocked} from "../scripts/vault-session.js";
 
 
 // API trung tâm Smartbook.
@@ -65,7 +66,13 @@ async function registerUserProfile(user) {
    - Giữ nguyên Master Key và dữ liệu đã mã hóa.
 ========================================================= */
 
-function showUnlockVaultForm(user, profile, checkId) {
+function showUnlockVaultForm(
+  user,
+  profile,
+  checkId,
+  options = {}
+) {
+  const allowRemembered = options.allowRemembered !== false;
   const modal = document.getElementById("global-modal");
   const content = document.getElementById("global-modal-content");
 
@@ -97,35 +104,89 @@ function showUnlockVaultForm(user, profile, checkId) {
           </p>
         </div>
 
-        <form id="vault-unlock-form">
-          <div class="form-group">
-            <label for="vault-unlock-password">
-              Vault Security Password
-            </label>
+        
+<form id="vault-unlock-form">
 
-            <input
-              type="password"
-              id="vault-unlock-password"
-              name="password"
-              autocomplete="current-password"
-              placeholder="Vault Security Password"
-              required
-              autofocus
-            />
-          </div>
+  <div class="form-group">
+    <label for="vault-unlock-password">
+      Vault Security Password
+    </label>
 
-          <button
-            type="button"
-            id="vault-forgot-password"
-            class="vault-forgot-password-link"
-          >
-            Forgot your security password?
-          </button>
+    <div style="
+      display:flex;
+      align-items:center;
+      gap:8px;
+      width:100%;
+    ">
+      <input
+        type="password"
+        id="vault-unlock-password"
+        name="password"
+        autocomplete="current-password"
+        placeholder="Vault Security Password"
+        required
+        autofocus
+        style="flex:1;min-width:0"
+      />
 
-          <button type="submit" id="vault-unlock-submit">
-            Unlock
-          </button>
-        </form>
+      <button
+        type="button"
+        id="vault-forget-remembered"
+        style="
+          display:none;
+          white-space:nowrap;
+          padding:10px 12px;
+          border:1px solid #dc3545;
+          border-radius:8px;
+          background:#fff;
+          color:#dc3545;
+          cursor:pointer;
+        "
+      >
+        Hủy nhớ pass
+      </button>
+    </div>
+  </div>
+
+  <div style="
+    display:flex;
+    gap:10px;
+    margin-top:16px;
+  ">
+    <button
+      type="submit"
+      id="vault-unlock-submit"
+      style="flex:1"
+    >
+      Unlock
+    </button>
+
+    <button
+      type="button"
+      id="vault-refresh-button"
+      style="
+        flex:1;
+        background:#e8f3ff;
+        color:#1769aa;
+        border:1px solid #90c8f5;
+        border-radius:10px;
+        cursor:pointer;
+      "
+    >
+      ↻ Refresh
+    </button>
+  </div>
+
+  <button
+    type="button"
+    id="vault-forgot-password"
+    class="vault-forgot-password-link"
+  >
+    Forgot your security password?
+  </button>
+
+</form>
+
 
         <p class="security-form-note">
           The Master Key and personal data are protected by end-to-end encryption.
@@ -136,6 +197,125 @@ function showUnlockVaultForm(user, profile, checkId) {
     const form = content.querySelector("#vault-unlock-form");
     const submitButton = content.querySelector("#vault-unlock-submit");
     const forgotButton = content.querySelector("#vault-forgot-password");
+
+	const refreshButton = content.querySelector(
+  "#vault-refresh-button"
+);
+
+const forgetButton = content.querySelector(
+  "#vault-forget-remembered"
+);
+
+
+// Kiểm tra và tự điền mật khẩu đã ghi nhớ.
+(async () => {
+  try {
+    const rememberedPassword =
+      await getRememberedVaultPassword(user.uid);
+
+    const passwordInput = content.querySelector(
+      "#vault-unlock-password"
+    );
+
+    if (rememberedPassword && passwordInput) {
+      passwordInput.value = rememberedPassword;
+
+      if (forgetButton) {
+        forgetButton.style.display = "inline-block";
+      }
+    }
+
+  } catch (error) {
+    console.error(
+      "Không thể tự điền mật khẩu Vault:",
+      error
+    );
+  }
+})();
+
+
+// Hủy ghi nhớ mật khẩu.
+forgetButton.addEventListener("click", async () => {
+  try {
+    await forgetVaultPassword(user.uid);
+
+    forgetButton.style.display = "none";
+
+    const passwordInput = content.querySelector(
+      "#vault-unlock-password"
+    );
+
+    if (passwordInput) {
+      passwordInput.value = "";
+      passwordInput.focus();
+    }
+
+    showToast(
+      "Đã hủy ghi nhớ mật khẩu trên thiết bị này.",
+      "success"
+    );
+
+  } catch (error) {
+    console.error(error);
+
+    showToast(
+      "Không thể hủy ghi nhớ mật khẩu.",
+      "error"
+    );
+  }
+});
+
+// Refresh trạng thái Vault.
+refreshButton.addEventListener("click", async () => {
+  if (
+    !auth.currentUser ||
+    auth.currentUser.uid !== user.uid ||
+    !isCurrentSession()
+  ) {
+    showToast(
+      "Phiên đăng nhập không còn hợp lệ. Vui lòng đăng nhập lại.",
+      "warning"
+    );
+
+    return;
+  }
+
+  refreshButton.disabled = true;
+  refreshButton.textContent = "Đang làm mới...";
+
+  try {
+    const exists = await hasSavedVault({
+      uid: user.uid
+    });
+
+    if (!isCurrentSession()) return;
+
+    if (!exists) {
+      throw new Error("Không tìm thấy Vault của tài khoản.");
+    }
+
+    showUnlockVaultForm(
+      user,
+      profile,
+      checkId,
+      { allowRemembered: false }
+    );
+
+    showToast(
+      "Đã làm mới trạng thái Vault.",
+      "success"
+    );
+
+  } catch (error) {
+    showToast(
+      error.message || "Không thể làm mới Vault.",
+      "error"
+    );
+
+    refreshButton.disabled = false;
+    refreshButton.textContent = "↻ Refresh";
+  }
+});
 
     // Mở biểu mẫu khôi phục mật khẩu.
     forgotButton.addEventListener("click", () => {
@@ -159,14 +339,51 @@ function showUnlockVaultForm(user, profile, checkId) {
 
       try {
         await unlockSavedVaultWithPassword({
-          uid: user.uid,
-          password
-        });
+  uid: user.uid,
+  password
+});
 
-        // Không tiếp tục nếu phiên xác thực đã thay đổi.
-        if (!isCurrentSession()) return;
+// Không tiếp tục nếu phiên xác thực đã thay đổi.
+if (!isCurrentSession()) return;
 
-        modal.classList.add("is-hidden");
+// Hỏi ghi nhớ nếu thiết bị chưa có thông tin.
+const alreadyRemembered =
+  await hasRememberedVaultPassword(user.uid);
+
+if (!alreadyRemembered) {
+  const shouldRemember = window.confirm(
+    "Bạn có muốn ghi nhớ mật khẩu bảo mật Vault trên thiết bị này không?\n\n" +
+    "Nếu đồng ý, những lần đăng nhập sau sẽ không cần nhập lại mật khẩu.\n\n" +
+    "Bạn có thể hủy ghi nhớ bất cứ lúc nào."
+  );
+
+  if (shouldRemember) {
+    try {
+      await rememberVaultPassword(
+        user.uid,
+        password
+      );
+
+      showToast(
+        "Đã ghi nhớ mật khẩu bảo mật trên thiết bị này.",
+        "success"
+      );
+
+    } catch (rememberError) {
+      console.error(
+        "Lỗi ghi nhớ mật khẩu:",
+        rememberError
+      );
+
+      showToast(
+        "Không thể ghi nhớ mật khẩu trên thiết bị này.",
+        "warning"
+      );
+    }
+  }
+}
+
+modal.classList.add("is-hidden");
 
         showToast("Vault successfully unlocked.", "success");
 
@@ -418,10 +635,10 @@ function showUnlockVaultForm(user, profile, checkId) {
     });
   }
 
-  // Hiển thị form mở khóa ban đầu.
-  renderUnlockForm();
+  // Hiển thị form trước để luôn có giao diện dự phòng.
+renderUnlockForm();
+modal.classList.remove("is-hidden");
 
-  modal.classList.remove("is-hidden");
 }
 
 /* =========================================================
@@ -685,6 +902,8 @@ const state = {
 // Đánh dấu quá trình đăng ký tài khoản
 let isRegistering = false;
 let authStateCheckId = 0;
+let vaultLockUnsubscribe = null;
+let activeVaultLockContext = null;
 // Presence được quản lý ở cấp toàn ứng dụng.
 let smartbookPresenceStopper = null;
 // Listener đếm tin nhắn Chat chưa đọc toàn ứng dụng.
@@ -762,25 +981,74 @@ navigation.setChatBadgeCount(0);
     }
 
     const isApproved = profile.status === "approved";
-    const isAdmin = profile.role === "admin";
+const isAdmin = profile.role === "admin";
 
+// Bước 2: Kiểm tra tài khoản bị tạm khóa.
+if (profile.status === "locked") {
+  showToast(
+    "TK của bạn bị tạm khóa, liên hệ với Admin",
+    "warning"
+  );
 
-    // Bước 2: Kiểm tra quyền truy cập.
-    if (!isApproved && !isAdmin) {
-      showToast(
-        "Tài khoản đang chờ quản trị viên duyệt.",
-        "warning"
-      );
+  await signOut(auth);
+  return;
+}
 
-      await signOut(auth);
-      return;
-    }
+// Kiểm tra quyền truy cập.
+if (!isApproved && !isAdmin) {
+  showToast(
+    "Tài khoản đang chờ quản trị viên duyệt.",
+    "warning"
+  );
+
+  await signOut(auth);
+  return;
+}
 
     // Chỉ sử dụng hồ sơ vừa được Worker xác minh.
     state.userProfile = {
       ...profile,
       uid: profile.uid || user.uid
     };
+
+// Đăng ký nhận sự kiện khi Vault bị khóa.
+if (vaultLockUnsubscribe) {
+  vaultLockUnsubscribe();
+  vaultLockUnsubscribe = null;
+}
+
+activeVaultLockContext = {
+  user,
+  profile: state.userProfile,
+  checkId
+};
+
+vaultLockUnsubscribe = onVaultLocked(({ reason }) => {
+  const context = activeVaultLockContext;
+
+  if (
+    !context ||
+    !auth.currentUser ||
+    auth.currentUser.uid !== context.user.uid ||
+    context.checkId !== authStateCheckId
+  ) {
+    return;
+  }
+
+  console.info(
+    "Smartbook Vault locked:",
+    reason
+  );
+
+  elements.app.classList.add("is-hidden");
+
+  showUnlockVaultForm(
+    context.user,
+    context.profile,
+    context.checkId,
+    { allowRemembered: false }
+  );
+});
 
     // Bước 3: Kiểm tra Vault.
     const vaultExists = await hasSavedVault({
@@ -1255,6 +1523,118 @@ function closeGlobalModal() {
    Hiển thị trạng thái két và xử lý các thao tác bảo mật.
    ========================================================= */
 
+async function showRecoveryKeyRotationForm(uid) {
+  const modal = document.getElementById("global-modal");
+  const content = document.getElementById("global-modal-content");
+
+  content.innerHTML = `
+    <div class="security-center">
+      <p class="page-overline">SMARTBOOK / RECOVERY</p>
+      <h2>Thay Recovery Key</h2>
+      <p class="security-description">Nhập mật khẩu bảo mật hiện tại để tạo chìa khóa dự phòng mới.</p>
+      <form id="recovery-rotation-password-form" class="security-form">
+        <label for="recovery-rotation-password">Mật khẩu bảo mật hiện tại</label>
+        <input id="recovery-rotation-password" type="password" autocomplete="current-password" required minlength="12" />
+        <button class="primary-btn" type="submit" id="recovery-rotation-prepare">Xác minh và tạo Recovery Key mới</button>
+        <button class="secondary-btn" type="button" id="recovery-rotation-cancel">Quay lại</button>
+      </form>
+      <p class="security-footer">Recovery Key cũ vẫn có hiệu lực cho đến khi anh xác nhận đã lưu và nhập đúng khóa mới.</p>
+    </div>`;
+
+  content.querySelector("#recovery-rotation-cancel").addEventListener("click", openSecurityCenter);
+  content.querySelector("#recovery-rotation-password-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const passwordInput = content.querySelector("#recovery-rotation-password");
+    const submit = content.querySelector("#recovery-rotation-prepare");
+    const password = passwordInput.value;
+    submit.disabled = true;
+    submit.textContent = "Đang xác minh...";
+
+    try {
+      const prepared = await prepareSavedVaultRecoveryKeyRotation({ uid, password });
+      passwordInput.value = "";
+      renderRecoveryKeyRotationConfirmation(uid, prepared);
+    } catch (error) {
+      console.error("Recovery Key rotation prepare failed:", error);
+      showToast(error.message || "Không thể xác minh mật khẩu bảo mật.", "error");
+      submit.disabled = false;
+      submit.textContent = "Xác minh và tạo Recovery Key mới";
+    }
+  });
+  modal.classList.remove("is-hidden");
+}
+
+function renderRecoveryKeyRotationConfirmation(uid, prepared) {
+  const content = document.getElementById("global-modal-content");
+  content.innerHTML = `
+    <div class="security-center">
+      <p class="page-overline">SMARTBOOK / RECOVERY</p>
+      <h2>Lưu Recovery Key mới</h2>
+      <p class="security-description">Sao chép và lưu khóa mới ở nơi an toàn. Khóa cũ vẫn còn hiệu lực cho đến khi xác nhận hoàn tất.</p>
+      <label for="recovery-rotation-new-key">Recovery Key mới</label>
+      <textarea id="recovery-rotation-new-key" readonly rows="4" style="width:100%;"></textarea>
+      <button type="button" class="secondary-btn" id="recovery-rotation-copy">Sao chép Recovery Key</button>
+      <label style="display:flex;gap:8px;align-items:center;margin:14px 0;"><input type="checkbox" id="recovery-rotation-saved"> Tôi đã lưu Recovery Key mới ở nơi an toàn</label>
+      <label for="recovery-rotation-confirm-key">Nhập lại Recovery Key mới để xác nhận</label>
+      <textarea id="recovery-rotation-confirm-key" rows="3" style="width:100%;" autocomplete="off"></textarea>
+      <p id="recovery-rotation-message" class="security-footer" aria-live="polite"></p>
+      <button type="button" class="primary-btn" id="recovery-rotation-confirm" disabled>Xác nhận và thay khóa cũ</button>
+      <button type="button" class="secondary-btn" id="recovery-rotation-abort">Hủy</button>
+    </div>`;
+
+  const keyInput = content.querySelector("#recovery-rotation-new-key");
+  const confirmInput = content.querySelector("#recovery-rotation-confirm-key");
+  const saved = content.querySelector("#recovery-rotation-saved");
+  const confirmButton = content.querySelector("#recovery-rotation-confirm");
+  const message = content.querySelector("#recovery-rotation-message");
+  keyInput.value = prepared.recoveryKey;
+
+  content.querySelector("#recovery-rotation-copy").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(prepared.recoveryKey);
+      showToast("Đã sao chép Recovery Key mới.", "success");
+    } catch {
+      keyInput.focus(); keyInput.select();
+      showToast("Không thể tự sao chép. Anh hãy sao chép khóa đang hiển thị.", "warning");
+    }
+  });
+
+  const validate = () => {
+    confirmButton.disabled = !(saved.checked && confirmInput.value.trim() === prepared.recoveryKey);
+    message.textContent = confirmButton.disabled
+      ? "Đánh dấu đã lưu và nhập chính xác Recovery Key mới."
+      : "Recovery Key đã khớp. Có thể hoàn tất thay khóa.";
+  };
+  saved.addEventListener("change", validate);
+  confirmInput.addEventListener("input", validate);
+
+  content.querySelector("#recovery-rotation-abort").addEventListener("click", () => {
+    prepared.recoveryKey = "";
+    prepared.recoveryEnvelope = null;
+    openSecurityCenter();
+  });
+
+  confirmButton.addEventListener("click", async () => {
+    if (confirmButton.disabled) return;
+    confirmButton.disabled = true;
+    confirmButton.textContent = "Đang cập nhật...";
+    try {
+      await commitSavedVaultRecoveryKeyRotation(prepared);
+      prepared.recoveryKey = "";
+      prepared.recoveryEnvelope = null;
+      keyInput.value = "";
+      confirmInput.value = "";
+      showToast("Đã thay Recovery Key thành công. Hãy giữ khóa mới an toàn.", "success");
+      openSecurityCenter();
+    } catch (error) {
+      console.error("Recovery Key rotation commit failed:", error);
+      showToast(error.message || "Không thể cập nhật Recovery Key.", "error");
+      confirmButton.disabled = false;
+      confirmButton.textContent = "Thử cập nhật lại";
+    }
+  });
+}
+
 async function openSecurityCenter() {
   const modal = document.getElementById("global-modal");
   const content = document.getElementById("global-modal-content");
@@ -1360,11 +1740,18 @@ content.querySelectorAll("[data-security-action]").forEach(button => {
       return;
     }
 
-    // Các chức năng chưa triển khai.
-    showToast(
-      "This feature will be implemented in the next step.",
-      "info"
-    );
+    // Thay Recovery Key khi người dùng còn mật khẩu hiện tại.
+    if (action === "recovery") {
+      const exists = await hasSavedVault({ uid });
+      if (!exists) {
+        showToast("Tài khoản chưa có két bảo mật.", "warning");
+        return;
+      }
+      await showRecoveryKeyRotationForm(uid);
+      return;
+    }
+
+    showToast("Thao tác chưa được hỗ trợ.", "info");
   });
 });
 

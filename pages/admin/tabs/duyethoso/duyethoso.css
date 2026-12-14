@@ -684,3 +684,14 @@
 .member-action-btn:hover {
   background: #f1f5f9;
 }
+
+
+.member-action-btn.warning {
+  border-color: #fed7aa;
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.member-action-btn.warning:hover {
+  background: #ffedd5;
+}

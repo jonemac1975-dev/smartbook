@@ -245,7 +245,7 @@ function workRequireUnlocked(showMessage = true) {
 
   if (!unlocked && showMessage) {
     workShowMessage(
-      "Két bảo mật đang khóa. Vui lòng mở két để tiếp tục."
+      "Đang khóa Vault. Vui lòng mở để tiếp tục."
     );
   }
 
@@ -389,8 +389,8 @@ function workHandleVaultLocked() {
   if (timeline) {
     timeline.innerHTML = `
       <div class="work-empty-state">
-        <h3>Két bảo mật đang khóa</h3>
-        <p>Mở két để xem dữ liệu công việc.</p>
+        <h3>Vault bảo mật đang khóa</h3>
+        <p>Mở Vault để xem dữ liệu công việc.</p>
       </div>
     `;
   }
@@ -508,10 +508,10 @@ function workOpenModal(taskId = null) {
   workRevokeObjectUrls();
   workAttachmentsToDelete = [];
   const task = taskId ? workTasks.find(item => item.id === taskId) : null;
-  title.textContent = task ? "CHỈNH SỬA MỤC LỚN" : "TẠO MỤC LỚN";
+  title.textContent = task ? "CHỈNH SỬA DỰ ÁN/ĐỀ TÀI" : "TẠO DỰ ÁN/ĐỀ TÀI";
   const titleLabel = document.querySelector('label[for="work-task-title"]');
-  if (titleLabel) titleLabel.innerHTML = 'Tên mục lớn <span>*</span>';
-  document.querySelector("#work-task-title").placeholder = "Nhập tên mục lớn...";
+  if (titleLabel) titleLabel.innerHTML = 'Tên dự án/đề tài <span>*</span>';
+  document.querySelector("#work-task-title").placeholder = "Nhập tên dự án/đề tài...";
   document.querySelector("#work-task-title").value = task?.title || "";
   document.querySelector("#work-task-topic").value = task?.topicId || "";
   document.querySelector("#work-task-status").value = task?.status || "pending";
@@ -533,9 +533,9 @@ function workOpenModal(taskId = null) {
 function workOpenSubtaskModal(projectId, subtaskId = null, addDay = false) {
   if (!workRequireUnlocked()) return;
   const project = workTasks.find(item => item.id === projectId);
-  if (!project) return workShowMessage("Không tìm thấy mục lớn.");
+  if (!project) return workShowMessage("Không tìm thấy dự án/đề tài.");
   const subtask = subtaskId ? (project.subtasks || []).find(item => item.id === subtaskId) : null;
-  if (subtaskId && !subtask) return workShowMessage("Không tìm thấy mục nhỏ.");
+  if (subtaskId && !subtask) return workShowMessage("Không tìm thấy mục công việc.");
   const modal = document.querySelector("#work-modal");
   const form = document.querySelector("#work-task-form");
   const dayList = document.querySelector("#work-day-list");
@@ -548,10 +548,10 @@ function workOpenSubtaskModal(projectId, subtaskId = null, addDay = false) {
   dayList.innerHTML = "";
   workRevokeObjectUrls();
   workAttachmentsToDelete = [];
-  document.querySelector("#work-modal-title").textContent = subtask ? "CHỈNH SỬA MỤC NHỎ" : "TẠO MỤC NHỎ";
+  document.querySelector("#work-modal-title").textContent = subtask ? "CHỈNH SỬA CÔNG VIỆC" : "TẠO MỤC CÔNG VIỆC";
   const titleLabel = document.querySelector('label[for="work-task-title"]');
-  if (titleLabel) titleLabel.innerHTML = 'Tên mục nhỏ <span>*</span>';
-  document.querySelector("#work-task-title").placeholder = "Nhập tên mục nhỏ...";
+  if (titleLabel) titleLabel.innerHTML = 'Tên mục công việc <span>*</span>';
+  document.querySelector("#work-task-title").placeholder = "Nhập tên mục công việc...";
   document.querySelector("#work-task-title").value = subtask?.title || "";
   document.querySelector("#work-task-status").value = subtask?.status || "pending";
   const formRow = modal.querySelector(".work-form-row");
@@ -582,18 +582,18 @@ async function workSaveSubtask(event) {
   const user = auth.currentUser;
   if (!user || user.uid !== workCurrentUid) return workShowMessage("Vui lòng đăng nhập và kiểm tra quyền Work.");
   const project = workTasks.find(item => item.id === workEditingParentId);
-  if (!project) return workShowMessage("Không tìm thấy mục lớn cần lưu.");
+  if (!project) return workShowMessage("Không tìm thấy dự án/đề tài cần lưu.");
   const title = document.querySelector("#work-task-title").value.trim();
-  if (!title) return workShowMessage("Vui lòng nhập tên mục nhỏ.");
+  if (!title) return workShowMessage("Vui lòng nhập tên mục công việc.");
   const parent = JSON.parse(JSON.stringify(project));
   parent.subtasks = Array.isArray(parent.subtasks) ? parent.subtasks : [];
   const existing = workEditingSubtaskId ? parent.subtasks.find(x => x.id === workEditingSubtaskId) : null;
-  if (workEditingSubtaskId && !existing) return workShowMessage("Mục nhỏ không còn tồn tại. Vui lòng tải lại Work.");
+  if (workEditingSubtaskId && !existing) return workShowMessage("Mục công việc không còn tồn tại. Vui lòng tải lại Work.");
   const duplicate = parent.subtasks.find(x => x.id !== workEditingSubtaskId && x.title.trim().toLocaleLowerCase("vi") === title.toLocaleLowerCase("vi"));
-  if (duplicate) return workShowMessage("Mục nhỏ này đã tồn tại trong mục lớn.");
+  if (duplicate) return workShowMessage("Mục công việc này đã tồn tại trong dự án/đề tài.");
   const uploadedDuringSave = [];
   const attachmentsToDeleteAfterSave = [...workAttachmentsToDelete];
-  workSetOperationStatus("Đang chuẩn bị lưu mục nhỏ...", true);
+  workSetOperationStatus("Đang chuẩn bị lưu mục công việc...", true);
   try {
     const days = [];
     for (const element of Array.from(document.querySelectorAll("#work-day-list .work-day-editor"))) {
@@ -628,9 +628,9 @@ async function workSaveSubtask(event) {
       ? window.smartbookWorkActiveDate
       : "";
     workCloseModal();
-    workShowMessage(existing ? "Đã cập nhật mục nhỏ và tiến trình." : "Đã tạo mục nhỏ.");
+    workShowMessage(existing ? "Đã cập nhật mục công việc và tiến trình." : "Đã tạo mục công việc.");
   } catch (error) {
-    console.error("[Smartbook Work] Lỗi lưu mục nhỏ:", error);
+    console.error("[Smartbook Work] Lỗi lưu mục công việc:", error);
     for (const media of uploadedDuringSave) { try { await deleteMedia(media); } catch {} }
     workShowMessage("Không thể lưu mục nhỏ. Vui lòng thử lại.");
   } finally {
@@ -642,8 +642,8 @@ async function workDeleteSubtask(projectId, subtaskId) {
   if (!workRequireUnlocked()) return;
   const project = workTasks.find(item => item.id === projectId);
   const subtask = project?.subtasks?.find(item => item.id === subtaskId);
-  if (!project || !subtask) return workShowMessage("Không tìm thấy mục nhỏ.");
-  if (!confirm(`Xóa mục nhỏ “${subtask.title}” trong mục lớn “${project.title}” và toàn bộ ngày/đầu việc bên trong?`)) return;
+  if (!project || !subtask) return workShowMessage("Không tìm thấy mục công việc.");
+  if (!confirm(`Xóa mục công việc “${subtask.title}” trong dự án/đề tài “${project.title}” và toàn bộ ngày/đầu việc bên trong?`)) return;
   const clone = JSON.parse(JSON.stringify(project));
   const removed = clone.subtasks.find(x => x.id === subtaskId);
   clone.subtasks = clone.subtasks.filter(x => x.id !== subtaskId);
@@ -661,10 +661,10 @@ async function workDeleteSubtask(projectId, subtaskId) {
       workActiveSubtaskId = "";
       window.smartbookWorkActiveDate = "";
     }
-    workShowMessage("Đã xóa mục nhỏ và các tiến trình bên trong.");
+    workShowMessage("Đã xóa công việc và các tiến trình bên trong.");
   } catch (error) {
-    console.error("[Smartbook Work] Xóa mục nhỏ lỗi:", error);
-    workShowMessage("Không thể xóa mục nhỏ. Dữ liệu vẫn được giữ nguyên.");
+    console.error("[Smartbook Work] Xóa công việc lỗi:", error);
+    workShowMessage("Không thể xóa công việc. Dữ liệu vẫn được giữ nguyên.");
   }
 }
 
@@ -724,7 +724,7 @@ async function workAddTopic() {
 
   if (!workRequireUnlocked()) return;
 
-  const name = prompt("Nhập tên danh mục công việc:");
+  const name = prompt("Nhập tên dự án/đề tài:");
 
   if (!name || !name.trim()) return;
   if (!workRequireUnlocked()) return;
@@ -736,7 +736,7 @@ async function workAddTopic() {
       topic => topic.name.toLowerCase() === cleanName.toLowerCase()
     )
   ) {
-    workShowMessage("Danh mục này đã tồn tại.");
+    workShowMessage("dự án/đề tài này đã tồn tại.");
     return;
   }
 
@@ -771,16 +771,16 @@ async function workAddTopic() {
 
     document.querySelector("#work-task-topic").value = topic.id;
 
-    workShowMessage("Đã lưu danh mục an toàn.");
+    workShowMessage("Đã lưu dự án/đề tài an toàn.");
 
   } catch (error) {
     console.error(
-      "[Smartbook Work] Lỗi thêm danh mục:",
+      "[Smartbook Work] Lỗi thêm dự án/đề tài:",
       error
     );
 
     workShowMessage(
-      "Không thể lưu danh mục. Kiểm tra trạng thái két và thử lại."
+      "Không thể lưu dự án/đề tài. Kiểm tra trạng thái Vault và thử lại."
     );
   }
 }
@@ -826,11 +826,11 @@ async function workDeleteTopic(topicId) {
     workRenderTasks();
     workRenderStatistics();
 
-    workShowMessage("Đã xóa danh mục.");
+    workShowMessage("Đã xóa dự án/đề tài.");
 
   } catch (error) {
-    console.error("[Smartbook Work] Lỗi xóa danh mục:", error);
-    workShowMessage("Không thể xóa danh mục. Vui lòng thử lại.");
+    console.error("[Smartbook Work] Lỗi xóa dự án/đề tài:", error);
+    workShowMessage("Không thể xóa dự án/đề tài. Vui lòng thử lại.");
   }
 }
 
@@ -844,7 +844,7 @@ function workRenderTopics() {
   const collapsed = list.dataset.collapsed === "true";
   list.innerHTML = `
     <button type="button" class="work-topic-item ${workActiveProjectId === "all" ? "active" : ""}" data-project-select="all">
-      <span class="work-topic-symbol">▦</span><span>Tất cả mục lớn</span><b>${workTasks.length}</b>
+      <span class="work-topic-symbol">▦</span><span>Tất cả dự án</span><b>${workTasks.length}</b>
       <span class="work-topic-arrow" id="work-topic-arrow">${collapsed ? "▶" : "▼"}</span>
     </button>
     <div id="work-topic-children" ${collapsed ? "hidden" : ""}>
@@ -852,16 +852,16 @@ function workRenderTopics() {
         <section class="work-tree-project ${workActiveProjectId === project.id ? "active" : ""}">
           <div class="work-tree-project-row">
             <button type="button" class="work-tree-select" data-project-select="${workEscape(project.id)}">
-              <span>📁</span><span>${workEscape(project.title || "Mục lớn chưa có tên")}</span>
+              <span>📁</span><span>${workEscape(project.title || "dự án/đề tài chưa có tên")}</span>
               <b>${(project.subtasks || []).length}</b>
             </button>
-            <button type="button" class="work-tree-add" data-add-subtask="${workEscape(project.id)}" title="Thêm mục nhỏ">＋</button>
+            <button type="button" class="work-tree-add" data-add-subtask="${workEscape(project.id)}" title="Thêm công việc">＋</button>
           </div>
           ${(project.subtasks || []).map(subtask => {
             const childItems = (subtask.days || []).flatMap(day => workAIEnsureProgressItems(day));
             const childDone = childItems.filter(item => item.completed).length;
             return `<button type="button" class="work-tree-subtask ${workActiveSubtaskId === subtask.id ? "active" : ""}" data-subtask-select="${workEscape(subtask.id)}" data-project-id="${workEscape(project.id)}">
-              <span>📂</span><span>${workEscape(subtask.title || "Mục nhỏ")}</span><small>${childDone}/${childItems.length}</small>
+              <span>📂</span><span>${workEscape(subtask.title || "công việc")}</span><small>${childDone}/${childItems.length}</small>
             </button>`;
           }).join("")}
         </section>
@@ -918,7 +918,7 @@ function workGetFilteredTasks() {
 
 function workExportProjectPdf(projectId) {
   const project = workTasks.find(item => item.id === projectId);
-  if (!project) return workShowMessage("Không tìm thấy mục lớn cần xuất PDF.");
+  if (!project) return workShowMessage("Không tìm thấy dự án/đề tài cần xuất PDF.");
   const printWindow = window.open("", "_blank");
   if (!printWindow) return workShowMessage("Trình duyệt đang chặn cửa sổ xuất PDF. Hãy cho phép pop-up rồi thử lại.");
   const statusLabel = workStatusLabels[project.status] || workStatusLabels.pending;
@@ -939,13 +939,13 @@ function workExportProjectPdf(projectId) {
   };
   const subtaskHtml = subtasks.length ? subtasks.map(subtask => {
     const days = Array.isArray(subtask.days) ? [...subtask.days].sort((a,b) => String(a.date || "").localeCompare(String(b.date || ""))) : [];
-    return `<section class="subtask"><h3>${workEscape(subtask.title || "Mục nhỏ")}</h3>${days.length ? days.map(renderDay).join("") : `<p class="empty">Chưa có ngày làm việc.</p>`}</section>`;
+    return `<section class="subtask"><h3>${workEscape(subtask.title || "công việc")}</h3>${days.length ? days.map(renderDay).join("") : `<p class="empty">Chưa có ngày làm việc.</p>`}</section>`;
   }).join("") : `<p class="empty">Mục lớn chưa có mục nhỏ.</p>`;
   const legacyDays = Array.isArray(project.days) ? [...project.days].sort((a,b) => String(a.date || "").localeCompare(String(b.date || ""))) : [];
   printWindow.document.open();
   printWindow.document.write(`<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>${workEscape(project.title || "Mục lớn")}</title><style>
     @page{size:A4;margin:18mm}*{box-sizing:border-box}body{font:13px/1.55 Arial,sans-serif;color:#17243a;margin:0}h1{font-size:23px;color:#173a60;margin:0 0 6px}h2{font-size:16px;margin:20px 0 8px;color:#173a60}h3{font-size:15px;margin:0 0 10px;color:#24547c}h4{font-size:13px;margin:0 0 7px;color:#315d80}.meta{color:#66778a;margin-bottom:18px}.subtask{margin:14px 0 18px;padding:12px;border:1px solid #dce5ef;border-radius:8px;break-inside:avoid}.day{margin:9px 0;padding:10px 12px;background:#f7f9fc;border-left:3px solid #ed8a24;break-inside:avoid}ul{margin:6px 0 0;padding-left:22px}li{margin:4px 0}.done{text-decoration:line-through;color:#7b8794}.empty{color:#7b8794;font-style:italic}.attachments{margin-top:8px;font-size:11px;color:#496987;overflow-wrap:anywhere}footer{margin-top:24px;padding-top:8px;border-top:1px solid #dce5ef;color:#8793a2;font-size:10px}@media print{a{color:inherit;text-decoration:none}}
-    </style></head><body><h1>${workEscape(project.title || "Mục lớn")}</h1><div class="meta">Trạng thái: ${workEscape(statusLabel)} · ${subtasks.length} mục nhỏ · Xuất ngày ${workEscape(workToday())}</div>${legacyDays.length ? `<h2>Tiến trình cũ chưa phân vào mục nhỏ</h2>${legacyDays.map(renderDay).join("")}` : ""}<h2>Các mục nhỏ</h2>${subtaskHtml}<footer>Smartbook Work · ${workEscape(project.title || "Mục lớn")}</footer><script>window.addEventListener('load',()=>{setTimeout(()=>window.print(),300)});</script></body></html>`);
+    </style></head><body><h1>${workEscape(project.title || "Dự án/đề tài")}</h1><div class="meta">Trạng thái: ${workEscape(statusLabel)} · ${subtasks.length} Công việc · Xuất ngày ${workEscape(workToday())}</div>${legacyDays.length ? `<h2>Tiến trình cũ chưa phân vào mục nhỏ</h2>${legacyDays.map(renderDay).join("")}` : ""}<h2>Các mục nhỏ</h2>${subtaskHtml}<footer>Smartbook Work · ${workEscape(project.title || "Mục lớn")}</footer><script>window.addEventListener('load',()=>{setTimeout(()=>window.print(),300)});</script></body></html>`);
   printWindow.document.close();
 }
 
@@ -956,12 +956,12 @@ function workRenderTasks() {
   const projects = workGetFilteredTasks();
   const selectedProject = workTasks.find(x => x.id === workActiveProjectId);
   const selectedSubtask = selectedProject?.subtasks?.find(x => x.id === workActiveSubtaskId);
-  resultCount.textContent = workActiveSubtaskId ? "Đầu việc của mục nhỏ" : workActiveProjectId !== "all" ? "Các mục nhỏ trong mục lớn" : `${projects.length} mục lớn`;
+  resultCount.textContent = workActiveSubtaskId ? "Đầu việc của công việc" : workActiveProjectId !== "all" ? "Các công việc trong dự án/đề tài" : `${projects.length} mục dự án/đề tài`;
   const mainAddButton = document.querySelector("#work-main-add-btn");
-  if (mainAddButton) mainAddButton.textContent = workActiveProjectId === "all" ? "＋ Tạo mục lớn" : workActiveSubtaskId ? (window.smartbookWorkActiveDate ? "＋ Thêm đầu việc" : "＋ Thêm ngày") : "＋ Thêm mục nhỏ";
+  if (mainAddButton) mainAddButton.textContent = workActiveProjectId === "all" ? "＋ Tạo dự án" : workActiveSubtaskId ? (window.smartbookWorkActiveDate ? "＋ Thêm đầu việc" : "＋ Thêm ngày") : "＋ Thêm công việc";
 
   if (!projects.length) {
-    container.innerHTML = `<div class="work-empty-state"><div class="work-empty-icon">▤</div><h3>Chưa có mục phù hợp</h3><p>Tạo mục lớn đầu tiên để bắt đầu quản lý công việc theo 4 cấp.</p><button type="button" class="work-primary-btn" id="work-empty-create-btn">＋ Tạo mục lớn</button></div>`;
+    container.innerHTML = `<div class="work-empty-state"><div class="work-empty-icon">▤</div><h3>Chưa có mục phù hợp</h3><p>Tạo dự án/đề tài đầu tiên để bắt đầu quản lý công việc theo 4 cấp.</p><button type="button" class="work-primary-btn" id="work-empty-create-btn">＋ Tạo dự án</button></div>`;
     return;
   }
 
@@ -1000,10 +1000,10 @@ function workRenderTasks() {
             <span><span class="work-task-title">${workEscape(project.title)}</span><span class="work-task-category">Mục lớn · ${subtasks.length} mục nhỏ · ${done}/${total} đầu việc hoàn thành</span></span>
           </button>
           <span class="work-status ${project.status}">${workStatusLabels[project.status] || workStatusLabels.pending}</span>
-          <div class="work-task-actions"><button type="button" data-preview-project="${workEscape(project.id)}">${workPreviewProjectIds.has(project.id) ? "Đóng preview" : "Xem trước"}</button><button type="button" data-export-project-pdf="${workEscape(project.id)}">PDF</button><button type="button" data-add-subtask="${workEscape(project.id)}">＋ Mục nhỏ</button><button type="button" data-edit-task="${workEscape(project.id)}">Sửa</button><button type="button" data-delete-task="${workEscape(project.id)}">Xóa</button></div>
+          <div class="work-task-actions"><button type="button" data-preview-project="${workEscape(project.id)}">${workPreviewProjectIds.has(project.id) ? "Đóng preview" : "Xem trước"}</button><button type="button" data-export-project-pdf="${workEscape(project.id)}">PDF</button><button type="button" data-add-subtask="${workEscape(project.id)}">＋ công việc</button><button type="button" data-edit-task="${workEscape(project.id)}">Sửa</button><button type="button" data-delete-task="${workEscape(project.id)}">Xóa</button></div>
         </div>
         <div class="work-task-details">
-          ${legacyDays.length ? `<section class="work-legacy-progress"><h4>Tiến trình cũ chưa phân vào mục nhỏ</h4>${legacyDays.map((day,index)=>renderDay(project,day,index,null)).join("")}</section>` : ""}
+          ${legacyDays.length ? `<section class="work-legacy-progress"><h4>Tiến trình cũ chưa phân vào công việc</h4>${legacyDays.map((day,index)=>renderDay(project,day,index,null)).join("")}</section>` : ""}
           ${subtasks.length ? subtasks.map(subtask => {
             const childItems = (subtask.days || []).flatMap(day => workAIEnsureProgressItems(day));
             const childDone = childItems.filter(item => item.completed).length;
@@ -1028,7 +1028,7 @@ function workRenderTasks() {
                 return dayList;
               })() : `<p class="work-no-day">Chưa có ngày tiến trình. Chọn “＋ Ngày” để thêm.</p>`}
             </section>`;
-          }).join("") : (workActiveSubtaskId ? `<p class="work-no-day">Không tìm thấy mục nhỏ.</p>` : `<p class="work-no-day">Chưa có mục nhỏ. Bấm “＋ Mục nhỏ” để tạo.</p>`)}
+          }).join("") : (workActiveSubtaskId ? `<p class="work-no-day">Không tìm thấy công việc.</p>` : `<p class="work-no-day">Chưa có mục nhỏ. Bấm “＋ công việc” để tạo.</p>`)}
         </div>
       </article>`;
   }).join("");
@@ -1994,7 +1994,7 @@ async function workAIWaitReady(timeoutMs = 15000) {
     throw new Error("Tài khoản chưa được cấp quyền Work hoặc quyền chưa đồng bộ.");
   }
 
-  throw new Error("Work chưa tải xong dữ liệu. Anh kiểm tra Vault và kết nối rồi thử lại.");
+  throw new Error("Work chưa tải xong dữ liệu.Kiểm tra Vault và kết nối rồi thử lại.");
 }
 
 function workAIPlainText(html = "") {
@@ -2072,7 +2072,7 @@ function workAIChoice(task, dayIndex = null, subtask = null) {
 function workAIResolveTask(args = {}) {
   if (args.taskId) {
     const task = workTasks.find(item => item.id === args.taskId);
-    return task ? { task } : { error: "Không tìm thấy mục lớn được chọn." };
+    return task ? { task } : { error: "Không tìm thấy dự án/đề tài được chọn." };
   }
 
   const query = String(args.query || args.projectTitle || "").trim().toLocaleLowerCase("vi");
@@ -2087,7 +2087,7 @@ function workAIResolveTask(args = {}) {
     const haystack = [task.title, workAITopicName(task), ...(task.days || []).flatMap(day => [day.date, workAIPlainText(day.content)]), childText].join(" ").toLocaleLowerCase("vi");
     return haystack.includes(query);
   });
-  if (!matches.length) return { error: `Không tìm thấy mục lớn phù hợp với “${args.query || args.projectTitle}”.` };
+  if (!matches.length) return { error: `Không tìm thấy dự án/đề tài phù hợp với “${args.query || args.projectTitle}”.` };
   if (matches.length > 1) return { ambiguous: true, choices: matches.slice(0, 10).map(task => workAIChoice(task)) };
   return { task: matches[0] };
 }
@@ -2098,7 +2098,7 @@ function workAIResolveSubtask(task, args = {}) {
   const title = String(args.subtaskTitle || args.subtask || "").trim();
 
   if (!id && !title) {
-    return { error: `Anh chọn mục nhỏ trong mục lớn “${task.title}” trước khi thao tác với ngày và đầu việc nhé.` };
+    return { error: `Bạn chọn công việc trong dự án/đề tài “${task.title}” trước khi thao tác với ngày và đầu việc.` };
   }
 
   let matches = id
@@ -2113,10 +2113,10 @@ function workAIResolveSubtask(task, args = {}) {
   if (matches.length !== 1) {
     return {
       error: matches.length > 1
-        ? `Có nhiều mục nhỏ gần giống “${title}”. Anh chọn đúng mục nhé.`
-        : `Không tìm thấy mục nhỏ “${title || id}” trong mục lớn “${task.title}”.`,
+        ? `Có nhiều công việc gần giống “${title}”. Bạn chọn đúng công việc nhé.`
+        : `Không tìm thấy công việc “${title || id}” trong dự án/đề tài “${task.title}”.`,
       ambiguous: matches.length > 1,
-      choices: matches.map(item => ({ id: item.id, taskId: task.id, title: item.title, excerpt: `Mục lớn: ${task.title}`, subtaskId: item.id, subtaskTitle: item.title }))
+      choices: matches.map(item => ({ id: item.id, taskId: task.id, title: item.title, excerpt: `Dự án/đề tài: ${task.title}`, subtaskId: item.id, subtaskTitle: item.title }))
     };
   }
 
@@ -2263,8 +2263,8 @@ function workAIResolveTopic(args, currentTopicId = "") {
     if (found.length !== 1) {
       return {
         error: found.length
-          ? "Có nhiều danh mục trùng tên."
-          : `Không tìm thấy danh mục “${name}”.`
+          ? "Có nhiều dự án trùng tên."
+          : `Không tìm thấy dự án “${name}”.`
       };
     }
 
@@ -2352,7 +2352,7 @@ async function workAISearch(args = {}) {
 async function workAIRead(args = {}) {
   await workAIWaitReady();
   const found = workAIResolveTask(args);
-  if (found.ambiguous) return { ok: false, ambiguous: true, message: "Có nhiều mục lớn phù hợp. Anh chọn một mục nhé.", choices: found.choices };
+  if (found.ambiguous) return { ok: false, ambiguous: true, message: "Có nhiều dự án phù hợp. Bạn chọn một dự án nhé.", choices: found.choices };
   if (!found.task) return { ok: false, message: found.error };
   const task = workAIFormatTask(found.task);
   let selectedSubtask = null;
@@ -2362,13 +2362,13 @@ async function workAIRead(args = {}) {
     selectedSubtask = task.subtasks.find(x => x.id === scope.subtask.id) || null;
     if (args.date && selectedSubtask) {
       selectedSubtask.days = selectedSubtask.days.filter(day => day.date === args.date);
-      if (!selectedSubtask.days.length) return { ok: false, message: `Mục nhỏ “${selectedSubtask.title}” chưa có tiến trình ngày ${args.date}.` };
+      if (!selectedSubtask.days.length) return { ok: false, message: `công việc “${selectedSubtask.title}” chưa có tiến trình ngày ${args.date}.` };
     }
   }
   if (args.date && !selectedSubtask) {
-    return { ok: false, message: `Mục lớn “${task.title}” có các mục nhỏ bên dưới. Anh chọn mục nhỏ cần xem ngày ${args.date} nhé.` };
+    return { ok: false, message: `dự án “${task.title}” có các công việc bên dưới. Bạn chọn công việc cần xem ngày ${args.date} nhé.` };
   }
-  return { ok: true, message: selectedSubtask ? `Đây là mục nhỏ “${selectedSubtask.title}” trong “${task.title}”.` : "Đây là cấu trúc mục lớn và các mục nhỏ.", task, subtask: selectedSubtask ? { id: selectedSubtask.id, title: selectedSubtask.title } : null, date: args.date || "" };
+  return { ok: true, message: selectedSubtask ? `Đây là công việc “${selectedSubtask.title}” trong “${task.title}”.` : "Đây là cấu trúc dự án và các công việc.", task, subtask: selectedSubtask ? { id: selectedSubtask.id, title: selectedSubtask.title } : null, date: args.date || "" };
 }
 
 async function workAICreate(args = {}) {
@@ -2379,7 +2379,7 @@ async function workAICreate(args = {}) {
   if (!title) {
     return {
       ok: false,
-      message: "Anh cho em tên công việc cần tạo nhé."
+      message: "Bạn cho biết tên công việc cần tạo nhé."
     };
   }
 
@@ -2390,7 +2390,7 @@ async function workAICreate(args = {}) {
   if (duplicate) {
     return {
       ok: true,
-      message: `Công việc “${duplicate.title}” đã tồn tại nên em không tạo bản trùng.`,
+      message: `Công việc “${duplicate.title}” đã tồn tại nên mình không tạo bản trùng.`,
       task: workAIFormatTask(duplicate)
     };
   }
@@ -2537,7 +2537,7 @@ async function workAIUpdate(args = {}) {
   if (!changed) {
     return {
       ok: false,
-      message: "Anh cho biết trường cần sửa: tên, danh mục hoặc trạng thái."
+      message: "Bạn cho biết trường cần sửa: tên, dự án hoặc trạng thái."
     };
   }
 
@@ -2563,18 +2563,18 @@ async function workAIUpdate(args = {}) {
 async function workAIAddProgress(args = {}) {
   await workAIWaitReady();
   const found = workAIResolveTask(args);
-  if (found.ambiguous) return { ok: false, ambiguous: true, message: "Có nhiều mục lớn phù hợp. Anh chọn một mục nhé.", choices: found.choices };
+  if (found.ambiguous) return { ok: false, ambiguous: true, message: "Có nhiều dự án/đề tài phù hợp. Bạn chọn một mục nhé.", choices: found.choices };
   if (!found.task) return { ok: false, message: found.error };
 
   const content = String(args.content || "").trim();
-  if (!content && args.createDay !== true) return { ok: false, message: "Anh cung cấp đầu việc hoặc nói rõ ngày cần tạo nhé." };
+  if (!content && args.createDay !== true) return { ok: false, message: "Bạn cung cấp đầu việc hoặc nói rõ ngày cần tạo nhé." };
 
   const task = JSON.parse(JSON.stringify(found.task));
   const scope = workAIResolveSubtask(task, args);
   if (scope.error) return { ok: false, ambiguous: scope.ambiguous, choices: scope.choices, message: scope.error };
   let days = scope.days || [];
   if (scope.subtask && !args.date) {
-    return { ok: false, message: `Mục nhỏ “${scope.subtask.title}” đã được chọn. Anh cho em ngày cần thêm đầu việc nhé.` };
+    return { ok: false, message: `công việc “${scope.subtask.title}” đã được chọn. Bạn cho mình ngày cần thêm đầu việc nhé.` };
   }
   const datedDays = days.filter(day => workAIIsValidDate(day.date)).sort((a, b) => b.date.localeCompare(a.date));
   const latestActive = datedDays.find(day => {
@@ -2583,16 +2583,16 @@ async function workAIAddProgress(args = {}) {
   });
   let date = latestActive?.date || datedDays[0]?.date || "";
   if (args.date) {
-    if (!workAIIsValidDate(args.date)) return { ok: false, message: "Ngày không hợp lệ. Anh kiểm tra lại nhé." };
+    if (!workAIIsValidDate(args.date)) return { ok: false, message: "Ngày không hợp lệ. Bạn kiểm tra lại nhé." };
     date = args.date;
   }
-  if (!date) return { ok: false, message: "Anh cho em ngày cần thêm đầu việc trong mục nhỏ này nhé." };
+  if (!date) return { ok: false, message: "Bạn cho mình ngày cần thêm đầu việc trong công việc này nhé." };
 
   const matches = days.map((day, index) => ({ day, index })).filter(x => x.day.date === date);
-  if (matches.length > 1) return { ok: false, message: `Mục nhỏ đang có nhiều bản ghi ngày ${date}. Em chưa thêm để tránh ghi nhầm.` };
+  if (matches.length > 1) return { ok: false, message: `công việc này đang có nhiều bản ghi ngày ${date}. mình chưa thêm để tránh ghi nhầm.` };
   const html = content ? workAITextToHtml(content) : "";
   if (matches.length === 1) {
-    if (args.createDay === true && !content) return { ok: false, message: `Ngày ${date} đã tồn tại trong mục nhỏ này.` };
+    if (args.createDay === true && !content) return { ok: false, message: `Ngày ${date} đã tồn tại trong công việc này.` };
     const day = days[matches[0].index];
     if (content) {
       const oldItems = workAIEnsureProgressItems(day);
@@ -2610,7 +2610,7 @@ async function workAIAddProgress(args = {}) {
   try {
     await workAISaveTaskObject(task, auth.currentUser.uid);
     const subtask = scope.subtask ? (task.subtasks || []).find(x => x.id === scope.subtask.id) : null;
-    const scopeLabel = subtask ? ` trong mục nhỏ “${subtask.title}”` : ` trong mục lớn “${task.title}”`;
+    const scopeLabel = subtask ? ` trong công việc “${subtask.title}”` : ` trong dự án “${task.title}”`;
     const message = content
       ? `Đã thêm đầu việc vào ngày ${date}${scopeLabel}.`
       : `Đã tạo ngày ${date}${scopeLabel}.`;
@@ -2630,7 +2630,7 @@ async function workAIAddProgressDays(args = {}) {
     return {
       ok: false,
       ambiguous: true,
-      message: "Có nhiều mục lớn phù hợp. Anh chọn đúng mục nhé.",
+      message: "Có nhiều dự án phù hợp. Bạn chọn đúng dự án nhé.",
       choices: found.choices
     };
   }
@@ -2649,7 +2649,7 @@ async function workAIAddProgressDays(args = {}) {
   if (!dates.length) {
     return {
       ok: false,
-      message: "Em chưa xác định được ngày hợp lệ cần tạo."
+      message: "Mình chưa xác định được ngày hợp lệ cần tạo."
     };
   }
 
@@ -2700,7 +2700,7 @@ async function workAIAddProgressDays(args = {}) {
   if (!created.length) {
     return {
       ok: true,
-      message: `Các ngày được yêu cầu đã tồn tại trong mục nhỏ “${scope.subtask.title}”.`,
+      message: `Các ngày được yêu cầu đã tồn tại trong công việc “${scope.subtask.title}”.`,
       task: workAIFormatTask(task),
       subtask: {
         id: scope.subtask.id,
@@ -2727,7 +2727,7 @@ async function workAIAddProgressDays(args = {}) {
 
     return {
       ok: true,
-      message: `Đã tạo ${created.length} ngày trong mục nhỏ “${scope.subtask.title}”: ${created.join(", ")}.${skippedText}`,
+      message: `Đã tạo ${created.length} ngày trong công việc “${scope.subtask.title}”: ${created.join(", ")}.${skippedText}`,
       task: workAIFormatTask(task),
       subtask: {
         id: scope.subtask.id,
@@ -2753,7 +2753,7 @@ async function workAIAddProgressDays(args = {}) {
 async function workAIUpdateProgress(args = {}) {
   await workAIWaitReady();
   const found = workAIResolveTask(args);
-  if (found.ambiguous) return { ok: false, ambiguous: true, message: "Có nhiều mục lớn phù hợp. Anh chọn đúng mục nhé.", choices: found.choices };
+  if (found.ambiguous) return { ok: false, ambiguous: true, message: "Có nhiều dự án/đề tài phù hợp. Bạn chọn đúng mục nhé.", choices: found.choices };
   if (!found.task) return { ok: false, message: found.error };
   const task = JSON.parse(JSON.stringify(found.task));
   const scope = workAIResolveSubtask(task, args);
@@ -2766,7 +2766,7 @@ async function workAIUpdateProgress(args = {}) {
     if (matches.length !== 1) return { ok: false, ambiguous: matches.length > 1, message: matches.length > 1 ? "Có nhiều tiến trình cùng ngày. Anh chọn đúng tiến trình nhé." : `Không tìm thấy ngày ${args.date} trong mục đã chọn.` };
     index = matches[0].i;
   }
-  if (index < 0 || index >= days.length) return { ok: false, message: "Không tìm thấy ngày cần sửa. Anh chọn hoặc cung cấp ngày nhé." };
+  if (index < 0 || index >= days.length) return { ok: false, message: "Không tìm thấy ngày cần sửa. Bạn chọn hoặc cung cấp ngày nhé." };
   const day = days[index];
   let changed = false;
   if (typeof args.content === "string" && args.content.trim()) {
@@ -2783,18 +2783,18 @@ async function workAIUpdateProgress(args = {}) {
   }
   if (typeof args.newDate === "string" && args.newDate.trim()) {
     if (!workAIIsValidDate(args.newDate)) return { ok: false, message: "Ngày mới không hợp lệ. Dùng YYYY-MM-DD nhé." };
-    if (days.some((item, dayIndex) => dayIndex !== index && item.date === args.newDate)) return { ok: false, message: `Mục nhỏ đã có ngày ${args.newDate}. Không thể tạo ngày trùng.` };
+    if (days.some((item, dayIndex) => dayIndex !== index && item.date === args.newDate)) return { ok: false, message: `công việc đã có ngày ${args.newDate}. Không thể tạo ngày trùng.` };
     day.date = args.newDate;
     changed = true;
   }
-  if (!changed) return { ok: false, message: "Anh cho biết nội dung mới hoặc trạng thái của ngày cần sửa nhé." };
+  if (!changed) return { ok: false, message: "Bạn cho biết nội dung mới hoặc trạng thái của ngày cần sửa nhé." };
   days.sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")));
   workAISetProgressScope(task, scope, days);
   workAIRefreshTaskStatus(task);
   try {
     await workAISaveTaskObject(task, auth.currentUser.uid);
     const subtask = scope.subtask ? { id: scope.subtask.id, title: scope.subtask.title } : null;
-    return { ok: true, message: `Đã cập nhật ngày ${day.date || "đã chọn"}${subtask ? ` trong mục nhỏ “${subtask.title}”` : ""}.`, task: workAIFormatTask(task), subtask, date: day.date || "" };
+    return { ok: true, message: `Đã cập nhật ngày ${day.date || "đã chọn"}${subtask ? ` trong công việc “${subtask.title}”` : ""}.`, task: workAIFormatTask(task), subtask, date: day.date || "" };
   } catch (error) {
     console.error("[Smartbook Work AI] Update day failed:", error);
     return { ok: false, message: error?.message || "Không thể cập nhật ngày." };
@@ -2804,7 +2804,7 @@ async function workAIUpdateProgress(args = {}) {
 async function workAIUpdateProgressItem(args = {}) {
   await workAIWaitReady();
   const found = workAIResolveTask(args);
-  if (found.ambiguous) return { ok: false, ambiguous: true, message: "Có nhiều mục lớn phù hợp. Anh chọn đúng mục nhé.", choices: found.choices };
+  if (found.ambiguous) return { ok: false, ambiguous: true, message: "Có nhiều dự án phù hợp. Bạn chọn đúng mục nhé.", choices: found.choices };
   if (!found.task) return { ok: false, message: found.error };
   const task = JSON.parse(JSON.stringify(found.task));
   const scope = workAIResolveSubtask(task, args);
@@ -2835,7 +2835,7 @@ async function workAIUpdateProgressItem(args = {}) {
     }
     matches.forEach(item => candidates.push({ dayIndex, day, item }));
   });
-  if (!targetText && !itemId && !itemNumber) return { ok: false, message: "Anh nêu số thứ tự hoặc nội dung đầu việc nhé." };
+  if (!targetText && !itemId && !itemNumber) return { ok: false, message: "Bạn nêu số thứ tự hoặc nội dung đầu việc nhé." };
   if (candidates.length !== 1) {
     if (candidates.length > 1) return { ok: false, ambiguous: true, message: "Đầu việc xuất hiện ở nhiều ngày. Anh chọn ngày cần cập nhật nhé.", choices: candidates.map(c => ({ ...workAIChoice(task, c.dayIndex, scope.subtask), subtaskId: scope.subtask?.id || "", subtaskTitle: scope.subtask?.title || "", title: `${task.title} · ${scope.subtask?.title || "Tiến trình chung"} · ${c.day.date} · ${c.item.text}` })) };
     return { ok: false, message: "Không tìm thấy đầu việc cần cập nhật. Không có dữ liệu nào bị thay đổi." };
@@ -2848,7 +2848,7 @@ async function workAIUpdateProgressItem(args = {}) {
     changed = true;
   }
   if (typeof args.completed === "boolean") { item.completed = args.completed; changed = true; }
-  if (!changed) return { ok: false, message: "Anh cho biết cần đánh dấu hoàn thành hay sửa nội dung đầu việc nhé." };
+  if (!changed) return { ok: false, message: "Bạn cho biết cần đánh dấu hoàn thành hay sửa nội dung đầu việc nhé." };
   day.items = workAIEnsureProgressItems(day);
   workAISyncProgressContent(day);
   workAISetProgressScope(task, scope, days);
@@ -2915,12 +2915,12 @@ function workAIEditDistance(a = "", b = "") {
 async function workAIRemoveProgressItem(args = {}) {
   await workAIWaitReady();
   const found = workAIResolveTask(args);
-  if (found.ambiguous) return { ok: false, ambiguous: true, message: "Có nhiều mục lớn phù hợp. Anh chọn đúng mục nhé.", choices: found.choices };
+  if (found.ambiguous) return { ok: false, ambiguous: true, message: "Có nhiều dự án phù hợp. Bạn chọn đúng mục nhé.", choices: found.choices };
   if (!found.task) return { ok: false, message: found.error };
   const target = workAINormalizeProgressText(args.itemText || "");
   const itemId = String(args.itemId || "").trim();
   const itemNumber = Number.isInteger(args.itemNumber) && args.itemNumber > 0 ? args.itemNumber : 0;
-  if (!target && !itemNumber && !itemId) return { ok: false, message: "Anh cho biết số thứ tự hoặc nội dung đầu việc cần xóa nhé." };
+  if (!target && !itemNumber && !itemId) return { ok: false, message: "Bạn cho biết số thứ tự hoặc nội dung đầu việc cần xóa nhé." };
   const task = JSON.parse(JSON.stringify(found.task));
   const scope = workAIResolveSubtask(task, args);
   if (scope.error) return { ok: false, ambiguous: scope.ambiguous, choices: scope.choices, message: scope.error };
@@ -2972,7 +2972,7 @@ async function workAIRemoveProgressItem(args = {}) {
 async function workAIDeleteProgress(args = {}) {
   await workAIWaitReady();
   const found = workAIResolveTask(args);
-  if (found.ambiguous) return { ok: false, ambiguous: true, message: "Có nhiều mục lớn phù hợp. Anh chọn đúng mục nhé.", choices: found.choices };
+  if (found.ambiguous) return { ok: false, ambiguous: true, message: "Có nhiều dự án phù hợp. Bạn chọn đúng mục nhé.", choices: found.choices };
   if (!found.task) return { ok: false, message: found.error };
   const task = JSON.parse(JSON.stringify(found.task));
   const scope = workAIResolveSubtask(task, args);
@@ -3009,13 +3009,13 @@ async function workAIDeleteProgress(args = {}) {
 async function workAICreateSubtask(args = {}) {
   await workAIWaitReady();
   const found = workAIResolveTask(args);
-  if (found.ambiguous) return { ok: false, ambiguous: true, message: "Có nhiều mục lớn phù hợp. Anh chọn mục lớn nhé.", choices: found.choices };
+  if (found.ambiguous) return { ok: false, ambiguous: true, message: "Có nhiều dự án phù hợp. Bạn chọn mục lớn nhé.", choices: found.choices };
   if (!found.task) return { ok: false, message: found.error };
 
   const requestedTitles = Array.isArray(args.titles)
     ? args.titles.map(value => String(value || "").trim()).filter(Boolean).slice(0, 30)
     : [String(args.title || args.subtaskTitle || "").trim()].filter(Boolean);
-  if (!requestedTitles.length) return { ok: false, message: "Anh cho em tên mục nhỏ cần tạo nhé." };
+  if (!requestedTitles.length) return { ok: false, message: "Bạn cho mình tên công việc cần tạo nhé." };
 
   const task = JSON.parse(JSON.stringify(found.task));
   task.subtasks = Array.isArray(task.subtasks) ? task.subtasks : [];
@@ -3028,40 +3028,40 @@ async function workAICreateSubtask(args = {}) {
     task.subtasks.push(subtask);
     created.push({ id: subtask.id, title: subtask.title });
   }
-  if (!created.length) return { ok: false, message: `Các mục nhỏ ${duplicates.map(x => `“${x}”`).join(", ")} đã tồn tại trong mục lớn “${task.title}”.`, task: workAIFormatTask(task) };
+  if (!created.length) return { ok: false, message: `Các công việc ${duplicates.map(x => `“${x}”`).join(", ")} đã tồn tại trong dự án “${task.title}”.`, task: workAIFormatTask(task) };
   try {
     await workAISaveTaskObject(task, auth.currentUser.uid);
-    const message = `Đã tạo ${created.length} mục nhỏ trong mục lớn “${task.title}”${duplicates.length ? `. Bỏ qua mục đã tồn tại: ${duplicates.join(", ")}` : ""}.`;
+    const message = `Đã tạo ${created.length} công việc trong dự án “${task.title}”${duplicates.length ? `. Bỏ qua mục đã tồn tại: ${duplicates.join(", ")}` : ""}.`;
     return { ok: true, message, task: workAIFormatTask(task), subtask: created.length === 1 ? created[0] : null, subtasks: created };
-  } catch (error) { return { ok: false, message: error?.message || "Không thể tạo mục nhỏ." }; }
+  } catch (error) { return { ok: false, message: error?.message || "Không thể tạo công việc." }; }
 }
 
 async function workAIUpdateSubtask(args = {}) {
   await workAIWaitReady();
   const found = workAIResolveTask(args);
-  if (found.ambiguous) return { ok: false, ambiguous: true, message: "Có nhiều mục lớn phù hợp. Anh chọn mục lớn nhé.", choices: found.choices };
+  if (found.ambiguous) return { ok: false, ambiguous: true, message: "Có nhiều dự án phù hợp. Bạn chọn dự án nhé.", choices: found.choices };
   if (!found.task) return { ok: false, message: found.error };
   const task = JSON.parse(JSON.stringify(found.task));
   const scope = workAIResolveSubtask(task, args);
-  if (scope.error || !scope.subtask) return { ok: false, ambiguous: scope.ambiguous, choices: scope.choices, message: scope.error || "Anh cho biết mục nhỏ cần sửa nhé." };
+  if (scope.error || !scope.subtask) return { ok: false, ambiguous: scope.ambiguous, choices: scope.choices, message: scope.error || "Bạn cho biết công việc cần sửa nhé." };
   const title = String(args.title || args.newTitle || "").trim();
-  if (!title) return { ok: false, message: "Anh cung cấp tên mới của mục nhỏ nhé." };
+  if (!title) return { ok: false, message: "Bạn cung cấp tên mới của công việc nhé." };
   scope.subtask.title = title;
   scope.subtask.updatedAt = Date.now();
   try {
     await workAISaveTaskObject(task, auth.currentUser.uid);
-    return { ok: true, message: `Đã đổi tên mục nhỏ thành “${title}”.`, task: workAIFormatTask(task), subtask: { id: scope.subtask.id, title: scope.subtask.title } };
-  } catch (error) { return { ok: false, message: error?.message || "Không thể sửa mục nhỏ." }; }
+    return { ok: true, message: `Đã đổi tên công việc thành “${title}”.`, task: workAIFormatTask(task), subtask: { id: scope.subtask.id, title: scope.subtask.title } };
+  } catch (error) { return { ok: false, message: error?.message || "Không thể sửa công việc." }; }
 }
 
 async function workAIDeleteSubtask(args = {}) {
   await workAIWaitReady();
   const found = workAIResolveTask(args);
-  if (found.ambiguous) return { ok: false, ambiguous: true, message: "Có nhiều mục lớn phù hợp. Anh chọn mục lớn nhé.", choices: found.choices };
+  if (found.ambiguous) return { ok: false, ambiguous: true, message: "Có nhiều dự án phù hợp. Bạn chọn dự án nhé.", choices: found.choices };
   if (!found.task) return { ok: false, message: found.error };
   const task = JSON.parse(JSON.stringify(found.task));
   const scope = workAIResolveSubtask(task, args);
-  if (scope.error || !scope.subtask) return { ok: false, ambiguous: scope.ambiguous, choices: scope.choices, message: scope.error || "Không tìm thấy mục nhỏ cần xóa." };
+  if (scope.error || !scope.subtask) return { ok: false, ambiguous: scope.ambiguous, choices: scope.choices, message: scope.error || "Không tìm thấy công việc cần xóa." };
   const removed = scope.subtask;
   const media = [];
   for (const day of removed.days || []) {
@@ -3075,8 +3075,8 @@ async function workAIDeleteSubtask(args = {}) {
     await workAISaveTaskObject(task, auth.currentUser.uid);
     let failed = 0;
     for (const item of media) { try { await deleteMedia(item); } catch { failed++; } }
-    return { ok: true, message: failed ? `Đã xóa mục nhỏ “${removed.title}”, còn ${failed} tệp chưa xóa được.` : `Đã xóa mục nhỏ “${removed.title}” trong mục lớn “${task.title}”.`, task: workAIFormatTask(task) };
-  } catch (error) { return { ok: false, message: error?.message || "Không thể xóa mục nhỏ." }; }
+    return { ok: true, message: failed ? `Đã xóa mục nhỏ “${removed.title}”, còn ${failed} tệp chưa xóa được.` : `Đã xóa mục nhỏ “${removed.title}” trong dự án “${task.title}”.`, task: workAIFormatTask(task) };
+  } catch (error) { return { ok: false, message: error?.message || "Không thể xóa công việc." }; }
 }
 
 async function workAIComplete(args = {}) {
@@ -3088,7 +3088,7 @@ async function workAIComplete(args = {}) {
     return {
       ok: false,
       ambiguous: true,
-      message: "Có nhiều công việc phù hợp. Anh chọn một công việc nhé.",
+      message: "Có nhiều công việc phù hợp. bạn chọn một công việc nhé.",
       choices: found.choices
     };
   }
@@ -3141,7 +3141,7 @@ async function workAIDelete(args = {}) {
     return {
       ok: false,
       ambiguous: true,
-      message: "Có nhiều công việc phù hợp. Anh chọn một công việc nhé.",
+      message: "Có nhiều công việc phù hợp. Bạn chọn một công việc nhé.",
       choices: found.choices
     };
   }
@@ -3163,7 +3163,7 @@ async function workAIDelete(args = {}) {
   if (deleted !== true) {
     return {
       ok: false,
-      message: "Không thể xóa công việc. Anh kiểm tra Vault và kết nối rồi thử lại."
+      message: "Không thể xóa công việc. Bạn kiểm tra Vault và kết nối rồi thử lại."
     };
   }
 
@@ -3177,7 +3177,7 @@ async function workAIPreview(action, args = {}) {
   await workAIWaitReady();
   if (["work_delete", "work_delete_subtask", "work_remove_progress_item", "work_delete_progress"].includes(action)) {
     const found = workAIResolveTask(args);
-    if (found.ambiguous) return { ok: false, ambiguous: true, message: "Có nhiều mục lớn phù hợp. Anh chọn đúng mục trước khi xác nhận nhé.", choices: found.choices };
+    if (found.ambiguous) return { ok: false, ambiguous: true, message: "Có nhiều dự án phù hợp. Bạn chọn đúng mục trước khi xác nhận nhé.", choices: found.choices };
     if (!found.task) return { ok: false, message: found.error };
 
     if (action === "work_delete") {
@@ -3194,16 +3194,16 @@ async function workAIPreview(action, args = {}) {
 
     const days = scope.subtask.days || [];
     if (action === "work_delete_progress") {
-      if (!args.date) return { ok: false, message: `Anh cho em ngày cần xóa trong mục nhỏ “${scope.subtask.title}” nhé.` };
+      if (!args.date) return { ok: false, message: `Anh cho em ngày cần xóa trong công việc “${scope.subtask.title}” nhé.` };
       const matches = days.filter(day => day.date === args.date);
-      if (matches.length !== 1) return { ok: false, message: matches.length ? `Có nhiều tiến trình ngày ${args.date}. Anh cần xác định rõ hơn.` : `Không tìm thấy ngày ${args.date} trong mục nhỏ “${scope.subtask.title}”.` };
-      return { ok: true, args: baseArgs, task: workAIFormatTask(found.task), subtask: { id: scope.subtask.id, title: scope.subtask.title }, day: { date: matches[0].date }, message: `Em sẽ xóa ngày ${matches[0].date} và các đầu việc trong ngày đó.` };
+      if (matches.length !== 1) return { ok: false, message: matches.length ? `Có nhiều tiến trình ngày ${args.date}. Anh cần xác định rõ hơn.` : `Không tìm thấy ngày ${args.date} trong công việc “${scope.subtask.title}”.` };
+      return { ok: true, args: baseArgs, task: workAIFormatTask(found.task), subtask: { id: scope.subtask.id, title: scope.subtask.title }, day: { date: matches[0].date }, message: `Mình sẽ xóa ngày ${matches[0].date} và các đầu việc trong ngày đó.` };
     }
 
     const query = workAINormalizeProgressText(args.itemText || "");
     const itemId = String(args.itemId || "").trim();
     const itemNumber = Number.isInteger(args.itemNumber) && args.itemNumber > 0 ? args.itemNumber : 0;
-    if (!query && !itemId && !itemNumber) return { ok: false, message: "Anh cho biết số thứ tự hoặc nội dung đầu việc cần xóa nhé." };
+    if (!query && !itemId && !itemNumber) return { ok: false, message: "Bạn cho biết số thứ tự hoặc nội dung đầu việc cần xóa nhé." };
     let dayEntries = days.map((day, dayIndex) => ({ day, dayIndex }));
     if (args.date) dayEntries = dayEntries.filter(entry => entry.day.date === args.date);
     const candidates = [];
@@ -3215,12 +3215,12 @@ async function workAIPreview(action, args = {}) {
       else if (itemNumber) matches = items[itemNumber - 1] ? [items[itemNumber - 1]] : [];
       matches.forEach(item => candidates.push({ ...entry, item }));
     }
-    if (!candidates.length) return { ok: false, message: "Không tìm thấy đầu việc cần xóa trong mục nhỏ đã chọn." };
+    if (!candidates.length) return { ok: false, message: "Không tìm thấy đầu việc cần xóa trong công việc đã chọn." };
     if (candidates.length > 1) {
       return {
         ok: false,
         ambiguous: true,
-        message: "Có nhiều đầu việc phù hợp. Anh chọn đúng dòng cần xóa nhé.",
+        message: "Có nhiều đầu việc phù hợp. Bạn chọn đúng dòng cần xóa nhé.",
         choices: candidates.map(entry => ({
           id: entry.item.id,
           taskId: found.task.id,
@@ -3242,7 +3242,7 @@ async function workAIPreview(action, args = {}) {
       subtask: { id: scope.subtask.id, title: scope.subtask.title },
       day: { date: match.day.date },
       item: { id: match.item.id, text: match.item.text },
-      message: `Em sẽ xóa riêng đầu việc “${match.item.text}” trong mục nhỏ “${scope.subtask.title}”, ngày ${match.day.date}.`
+      message: `Mình sẽ xóa riêng đầu việc “${match.item.text}” trong công việc “${scope.subtask.title}”, ngày ${match.day.date}.`
     };
   }
   return { ok: true, args };
@@ -4186,7 +4186,7 @@ function workStartRealtime() {
                 if (timeline) {
                   timeline.innerHTML = `
                     <div class="work-empty-state">
-                      <h3>Két bảo mật đang khóa</h3>
+                      <h3>Vault bảo mật đang khóa</h3>
                       <p>Mở két để xem dữ liệu công việc.</p>
                     </div>
                   `;
@@ -4317,8 +4317,8 @@ export function initPage() {
     if (timeline) {
       timeline.innerHTML = `
         <div class="work-empty-state">
-          <h3>Két bảo mật đang khóa</h3>
-          <p>Mở két để xem dữ liệu công việc.</p>
+          <h3>Vault bảo mật đang khóa</h3>
+          <p>Mở Vault để xem dữ liệu công việc.</p>
         </div>
       `;
     }

@@ -322,6 +322,7 @@ function renderMemberTable() {
                 Chi tiết
               </button>
 
+		
               ${
                 status === "pending"
                   ? `
@@ -330,22 +331,73 @@ function renderMemberTable() {
                       class="member-action-btn approve"
                       data-member-action="approve"
                       data-member-uid="${escapeMemberHtml(user.uid)}"
-                    >
-                      Duyệt
-                    </button>
+                    >Duyệt</button>
 
                     <button
                       type="button"
                       class="member-action-btn danger"
                       data-member-action="reject"
                       data-member-uid="${escapeMemberHtml(user.uid)}"
-                    >
-                      Từ chối
-                    </button>
+                    >Từ chối</button>
+
+                    <button
+                      type="button"
+                      class="member-action-btn warning"
+                      data-member-action="lock"
+                      data-member-uid="${escapeMemberHtml(user.uid)}"
+                    >Tạm khóa</button>
                   `
                   : ""
               }
+
+              ${
+                status === "approved"
+                  ? `
+                    <button
+                      type="button"
+                      class="member-action-btn warning"
+                      data-member-action="lock"
+                      data-member-uid="${escapeMemberHtml(user.uid)}"
+                    >Tạm khóa</button>
+                  `
+                  : ""
+              }
+
+              ${
+                status === "locked"
+                  ? `
+                    <button
+                      type="button"
+                      class="member-action-btn approve"
+                      data-member-action="unlock"
+                      data-member-uid="${escapeMemberHtml(user.uid)}"
+                    >Mở khóa</button>
+                  `
+                  : ""
+              }
+
+              ${
+                status === "rejected"
+                  ? `
+                    <button
+                      type="button"
+                      class="member-action-btn approve"
+                      data-member-action="approve"
+                      data-member-uid="${escapeMemberHtml(user.uid)}"
+                    >Duyệt lại</button>
+                  `
+                  : ""
+              }
+
+              <button
+                type="button"
+                class="member-action-btn danger"
+                data-member-action="delete"
+                data-member-uid="${escapeMemberHtml(user.uid)}"
+              >Xóa</button>
+
             </div>
+
           </td>
         </tr>
       `;
@@ -446,6 +498,149 @@ async function updateMemberStatus(uid, status) {
   }
 }
 
+
+// ========================================
+// TẠM KHÓA / MỞ KHÓA THÀNH VIÊN
+// ========================================
+
+async function toggleMemberLock(uid, action) {
+  const user = memberUsers.find(item => item.uid === uid);
+
+  if (!user || user.role !== "user") {
+    showMemberMessage(
+      "Không được phép thao tác với tài khoản này.",
+      "error"
+    );
+    return;
+  }
+
+  const locking = action === "lock";
+
+  const confirmed = window.confirm(
+    locking
+      ? `Tạm khóa tài khoản ${user.email || uid}?\n\nTài khoản sẽ không thể sử dụng các chức năng cần quyền thành viên. Dữ liệu vẫn được giữ nguyên.`
+      : `Mở khóa tài khoản ${user.email || uid}?\n\nHệ thống sẽ khôi phục trạng thái trước khi khóa.`
+  );
+
+  if (!confirmed) return;
+
+  try {
+    showMemberMessage(
+      locking
+        ? "Đang tạm khóa tài khoản..."
+        : "Đang mở khóa tài khoản...",
+      "info"
+    );
+
+    const result = await memberApiRequest(
+      "/admin/users/lock",
+      {
+        method: "POST",
+        body: JSON.stringify({ uid, action })
+      }
+    );
+
+    showMemberMessage(
+      result.message ||
+        (locking
+          ? "Đã tạm khóa tài khoản."
+          : "Đã mở khóa tài khoản."),
+      "success"
+    );
+
+    await loadMemberUsers();
+
+  } catch (error) {
+    console.error("Toggle member lock error:", error);
+
+    showMemberMessage(
+      error.message || "Không thể cập nhật trạng thái khóa.",
+      "error"
+    );
+
+    await loadMemberUsers();
+  }
+}
+
+
+// ========================================
+// XÓA TÀI KHOẢN - Data vẫn còn
+// ========================================
+
+async function deleteMemberAccount(uid) {
+  const user = memberUsers.find(item => item.uid === uid);
+
+  if (!user || user.role !== "user") {
+    showMemberMessage(
+      "Không được phép xóa tài khoản này.",
+      "error"
+    );
+    return;
+  }
+
+  const identity = user.email || user.uid;
+
+  const confirmed = window.confirm(
+    `ANH CÓ CHẮC MUỐN XÓA TÀI KHOẢN NÀY?\n\n` +
+    `Email: ${user.email || "Không có"}\n` +
+    `UID: ${user.uid}\n\n` +
+    `Tài khoản đăng nhập, hồ sơ Firestore, quyền RTDB và thành viên Chat sẽ bị xóa.\n\n` +
+    `Note, Work, Vault, Map, tin nhắn và các dữ liệu cá nhân khác vẫn được giữ nguyên.\n\n` +
+    `Thao tác này không thể hoàn tác.`
+  );
+
+  if (!confirmed) return;
+
+  const typed = window.prompt(
+    `Để xác nhận xóa, vui lòng nhập chính xác:\n${identity}`
+  );
+
+  if (typed === null) return;
+
+  if (typed.trim() !== identity) {
+    showMemberMessage(
+      "Thông tin xác nhận không khớp. Tài khoản chưa bị xóa.",
+      "error"
+    );
+    return;
+  }
+
+  try {
+    showMemberMessage(
+      "Đang xóa tài khoản và gỡ quyền truy cập...",
+      "info"
+    );
+
+    const result = await memberApiRequest(
+      "/admin/users/delete",
+      {
+        method: "POST",
+        body: JSON.stringify({ uid })
+      }
+    );
+
+    showMemberMessage(
+      result.message || "Đã xóa tài khoản thành công.",
+      "success"
+    );
+
+    await loadMemberUsers();
+
+  } catch (error) {
+    console.error("Delete member account error:", error);
+
+    showMemberMessage(
+      error.message || "Không thể xóa tài khoản.",
+      "error"
+    );
+
+    // Tải lại để phản ánh trạng thái thực tế,
+    // kể cả khi Worker báo lỗi giữa các bước.
+    await loadMemberUsers();
+  }
+}
+
+
 // ========================================
 // GẮN SỰ KIỆN
 // ========================================
@@ -501,6 +696,20 @@ function bindMemberEvents() {
     if (action === "reject") {
       updateMemberStatus(uid, "rejected");
     }
+
+    
+    if (action === "delete") {
+      deleteMemberAccount(uid);
+    }
+
+        if (action === "lock") {
+      toggleMemberLock(uid, "lock");
+    }
+
+    if (action === "unlock") {
+      toggleMemberLock(uid, "unlock");
+    }
+
   });
 
   memberElements.modalClose.addEventListener("click", closeMemberModal);

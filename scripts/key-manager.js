@@ -601,3 +601,66 @@ export async function resetVaultPasswordWithRecoveryKey({
     clearKeyBytes(masterKeyBytes);
   }
 }
+
+/* =========================================================
+   THAY RECOVERY KEY KHI NGƯỜI DÙNG CÒN MẬT KHẨU
+   - Xác minh mật khẩu bằng Password Envelope hiện tại.
+   - Giải mã Master Key chỉ trên thiết bị.
+   - Sinh Recovery Key mới và Recovery Envelope mới.
+   - Không thay Master Key, Password Envelope hoặc Vault ID.
+   ========================================================= */
+
+export async function createReplacementRecoveryEnvelope({
+  uid,
+  vaultId,
+  password,
+  passwordEnvelope
+}) {
+  validateContext(uid, vaultId);
+  const normalizedPassword = validatePassword(password);
+  const salt = validateEnvelope(
+    passwordEnvelope,
+    "password",
+    "Argon2id"
+  );
+
+  let masterKeyBytes = null;
+  let recoveryKeyBytes = null;
+
+  try {
+    const passwordWrappingKey = await derivePasswordKey(
+      normalizedPassword,
+      salt,
+      passwordEnvelope.params
+    );
+    validateWrappingKey(passwordWrappingKey);
+
+    masterKeyBytes = await decryptBytes(
+      passwordEnvelope.wrappedMasterKey,
+      passwordWrappingKey,
+      createEnvelopeAad(uid, vaultId, "password")
+    );
+
+    if (!(masterKeyBytes instanceof Uint8Array) || masterKeyBytes.length !== 32) {
+      throw new Error("Master Key xác minh không hợp lệ.");
+    }
+
+    recoveryKeyBytes = generateRandomBytes(RECOVERY_KEY_LENGTH);
+    const recoveryEnvelope = await createRecoveryEnvelope({
+      uid,
+      vaultId,
+      masterKeyBytes,
+      recoveryKeyBytes
+    });
+
+    return {
+      recoveryKey: bytesToBase64(recoveryKeyBytes),
+      recoveryEnvelope
+    };
+  } finally {
+    clearKeyBytes(salt);
+    clearKeyBytes(masterKeyBytes);
+    clearKeyBytes(recoveryKeyBytes);
+  }
+}
+

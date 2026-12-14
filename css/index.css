@@ -1776,3 +1776,73 @@ button.security-menu-item {
 @media (prefers-reduced-motion: reduce) {
   .content-page { animation: none !important; }
 }
+
+/* Recovery Key rotation */
+#recovery-rotation-password-form,
+#recovery-rotation-confirm {
+  display: grid;
+  gap: 12px;
+}
+
+#recovery-rotation-password-form label,
+#global-modal-content .security-center label[for^="recovery-rotation"] {
+  display: block;
+  margin: 12px 0 7px;
+  color: #354158;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+#recovery-rotation-password,
+#recovery-rotation-new-key,
+#recovery-rotation-confirm-key {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #DDE3ED;
+  border-radius: 12px;
+  background: #FAFBFD;
+  color: #253047;
+  font: inherit;
+  font-size: 13px;
+}
+
+#recovery-rotation-new-key,
+#recovery-rotation-confirm-key {
+  min-height: 88px;
+  resize: vertical;
+  overflow-wrap: anywhere;
+}
+
+#recovery-rotation-password-form button,
+#recovery-rotation-copy,
+#recovery-rotation-confirm,
+#recovery-rotation-abort,
+#recovery-rotation-cancel {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 11px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 750;
+}
+
+#recovery-rotation-prepare,
+#recovery-rotation-confirm {
+  background: var(--security-purple, #7651B5);
+  color: #fff;
+}
+
+#recovery-rotation-copy,
+#recovery-rotation-abort,
+#recovery-rotation-cancel {
+  margin-top: 9px;
+  background: #EEF2F8;
+  color: #354158;
+}
+
+#recovery-rotation-confirm:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}

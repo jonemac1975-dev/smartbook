@@ -932,7 +932,28 @@ const EX_RADIO_STATIONS = [
     frequency: "Phát thanh quốc tế",
     description: "Tin tức, thời sự và phân tích quốc tế bằng tiếng Anh.",
     url: "https://www.bbc.com/audio",
+    stream: "https://stream.live.vc.bbcmedia.co.uk/bbc_world_service",
     icon: "BBC"
+  },
+  {
+    id: "rfa-vietnamese",
+    name: "RFA Tiếng Việt",
+    group: "international",
+    country: "Hoa Kỳ",
+    frequency: "Chương trình âm thanh trực tuyến",
+    description: "Các chương trình phát thanh, tin tức và phóng sự của Ban Việt ngữ Đài Á Châu Tự Do. RFA hiện cung cấp chương trình âm thanh theo yêu cầu, không có luồng radio trực tiếp tiếng Việt được xác nhận.",
+    url: "https://www.rfa.org/vietnamese/audio/",
+    icon: "RFA"
+  },
+  {
+    id: "voa-vietnamese",
+    name: "VOA Tiếng Việt",
+    group: "international",
+    country: "Hoa Kỳ",
+    frequency: "Chương trình âm thanh trực tuyến",
+    description: "Tin tức, thời sự quốc tế và các chương trình của Đài Tiếng nói Hoa Kỳ. Trang phát thanh chính thức hiện chưa cung cấp live stream khả dụng.",
+    url: "https://www.voatiengviet.com/live/audio/59",
+    icon: "VOA"
   },
   {
     id: "bbc-radio4",
