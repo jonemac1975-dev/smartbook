@@ -2232,3 +2232,47 @@
   .work-stat-card small { font-size: 10px; }
   .work-stat-card strong { font-size: 18px; }
 }
+
+
+/* MOBILE: bố trí các nút Work thành lưới dễ chạm, không ép chữ */
+@media (max-width: 760px) {
+  .work-task-card-header { flex-wrap: wrap; gap: 10px; }
+  .work-task-expand { flex: 1 1 100%; width: 100%; }
+  .work-task-card-header > .work-status { margin-left: 0; }
+  .work-task-actions, .work-subtask-actions {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%; gap: 8px; min-width: 0;
+  }
+  .work-task-actions button, .work-subtask-actions button {
+    width: 100%; min-width: 0; min-height: 44px; padding: 9px 7px;
+    white-space: normal; overflow-wrap: anywhere; line-height: 1.25;
+    font-size: 12px;
+  }
+  .work-subtask-header { display: flex; flex-wrap: wrap; gap: 9px; }
+  .work-subtask-title-btn { flex: 1 1 100%; width: 100%; }
+}
+
+/* Trình xem PDF có thanh quay lại cố định, phù hợp màn hình điện thoại */
+.work-pdf-viewer {
+  display: none; position: fixed; inset: 0; z-index: 100500;
+  background: #fff; flex-direction: column;
+  padding-top: env(safe-area-inset-top);
+}
+.work-pdf-viewer.show { display: flex; }
+.work-pdf-viewer-header {
+  display: flex; align-items: center; gap: 10px; min-height: 54px;
+  padding: 7px 12px; border-bottom: 1px solid #e5eaf0;
+  background: #fff; box-shadow: 0 2px 8px #17243a12;
+}
+.work-pdf-viewer-header strong { flex: 1; min-width: 0; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: #244768; }
+.work-pdf-back { border: 0; border-radius: 9px; padding: 10px 12px;
+  background: #edf5fb; color: #1769aa; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.work-pdf-close { width: 38px; height: 38px; border: 0; border-radius: 9px;
+  background: #f4f5f7; color: #596575; font-size: 25px; cursor: pointer; }
+.work-pdf-viewer iframe { flex: 1; width: 100%; min-height: 0; border: 0; background: #f3f5f8; }
+body.work-pdf-open { overflow: hidden; }
+@media (max-width: 420px) {
+  .work-pdf-viewer-header { gap: 7px; padding-inline: 8px; }
+  .work-pdf-back { padding: 10px 9px; font-size: 12px; }
+}

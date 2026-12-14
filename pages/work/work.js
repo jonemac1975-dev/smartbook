@@ -1064,9 +1064,7 @@ function workRenderSavedAttachments(day) {
         📎
         <a
           href="${workEscape(item.displayUrl || item.url)}"
-          target="_blank"
-          rel="noopener noreferrer"
-          download="${workEscape(item.name || "")}"
+          ${/\.pdf(?:$|[?#])/i.test(`${item.name || ""} ${item.url || ""}`) ? `data-work-pdf-preview="${workEscape(item.displayUrl || item.url)}" data-work-pdf-name="${workEscape(item.name || "Tài liệu PDF")}"` : `target="_blank" rel="noopener noreferrer" download="${workEscape(item.name || "")}"`}
         >
           ${workEscape(item.name || "Tải tệp")}
         </a>
@@ -4380,3 +4378,37 @@ workAIAdapterRef = null;
 
   workTaskSaveQueues.clear();
 }
+
+
+// WORK PDF VIEWER: mở PDF ngay trong Work để luôn có nút quay lại.
+(function initWorkPdfViewer() {
+  if (window.__smartbookWorkPdfViewerReady) return;
+  window.__smartbookWorkPdfViewerReady = true;
+  document.addEventListener("click", event => {
+    const link = event.target.closest("[data-work-pdf-preview]");
+    if (link) {
+      event.preventDefault();
+      const modal = document.getElementById("work-pdf-viewer");
+      const frame = document.getElementById("work-pdf-frame");
+      const title = document.getElementById("work-pdf-title");
+      if (!modal || !frame) return;
+      title.textContent = link.dataset.workPdfName || "Xem tài liệu PDF";
+      frame.src = link.dataset.workPdfPreview || link.href;
+      modal.classList.add("show");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("work-pdf-open");
+      return;
+    }
+    if (event.target.closest("[data-work-pdf-close]")) {
+      const modal = document.getElementById("work-pdf-viewer");
+      const frame = document.getElementById("work-pdf-frame");
+      if (frame) frame.src = "about:blank";
+      modal?.classList.remove("show");
+      modal?.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("work-pdf-open");
+    }
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") document.querySelector("[data-work-pdf-close]")?.click();
+  });
+})();

@@ -234,3 +234,13 @@
     </div>
   </article>
 </template>
+
+<!-- Trình xem PDF nội bộ: đóng lại sẽ quay đúng trang Work đang mở -->
+<div class="work-pdf-viewer" id="work-pdf-viewer" aria-hidden="true">
+  <header class="work-pdf-viewer-header">
+    <button type="button" class="work-pdf-back" data-work-pdf-close>← Quay lại Work</button>
+    <strong id="work-pdf-title">Tài liệu PDF</strong>
+    <button type="button" class="work-pdf-close" data-work-pdf-close aria-label="Đóng">×</button>
+  </header>
+  <iframe id="work-pdf-frame" title="Trình xem PDF" src="about:blank"></iframe>
+</div>
