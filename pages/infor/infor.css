@@ -2000,3 +2000,16 @@
   .ex-radio-player, .ex-radio-audio-wrap { min-width: 0; }
   .explore-clean img, .explore-clean video, .explore-clean iframe { max-width: 100%; }
 }
+
+.ex-zalo .ex-zalo-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    background: #0068ff;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    font-family: Arial, sans-serif;
+    box-shadow: 0 4px 10px rgba(0, 104, 255, .2);
+}
